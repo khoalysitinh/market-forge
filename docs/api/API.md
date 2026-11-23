@@ -28,6 +28,20 @@ Luôn `200 {"status":"ok"}` khi process sống (không kiểm tra DB).
 
 ---
 
+## Public markets
+
+### `GET /markets/{symbol}/orderbook`
+
+Khách có thể lấy snapshot 20 mức giá mua và 20 mức giá bán từ Binance USDⓈ-M cho hợp đồng được chọn. Giá và khối lượng là chuỗi thập phân. `lastUpdateId` xác định snapshot này, nhưng endpoint không phát sự kiện cập nhật liên tục.
+
+`200 { "symbol": "BTCUSDT", "lastUpdateId": 123, "bids": [{ "price": "1", "quantity": "2" }], "asks": [{ "price": "3", "quantity": "4" }] }` · `400 INVALID_MARKET_SYMBOL`.
+
+### `GET /markets/{symbol}/trades`
+
+Khách có thể lấy tối đa 20 mục giao dịch gộp gần nhất của một hợp đồng Binance USDⓈ-M, mới nhất trước. Mỗi mục có `id` dạng chuỗi, `price` và `quantity` dạng chuỗi thập phân từ sàn, `time` là Unix timestamp theo mili giây và `side` là `buy` hoặc `sell` theo phía chủ động khớp.
+
+`200 {"trades":[...]}` · `400 INVALID_MARKET_SYMBOL`.
+
 ## Auth
 
 ### `POST /auth/register`

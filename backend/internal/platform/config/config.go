@@ -26,6 +26,8 @@ type Config struct {
 	BcryptCost int
 	// LogLevel: debug, info, warn, error.
 	LogLevel string
+
+	BinanceBaseURL string
 }
 
 // Load reads configuration from the environment.
@@ -35,6 +37,7 @@ func Load() (Config, error) {
 		DatabaseDSN:  os.Getenv("MF_DATABASE_DSN"),
 		CookieSecure: getenv("MF_COOKIE_SECURE", "false") == "true",
 		LogLevel:     getenv("MF_LOG_LEVEL", "info"),
+		BinanceBaseURL: os.Getenv("MF_BINANCE_BASE_URL"),
 	}
 	if cfg.DatabaseDSN == "" {
 		return Config{}, errors.New("MF_DATABASE_DSN is required (see .env.example)")

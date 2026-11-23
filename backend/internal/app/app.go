@@ -17,18 +17,20 @@ import (
 	"github.com/khoalysitinh/market-forge/backend/internal/platform/clock"
 	"github.com/khoalysitinh/market-forge/backend/internal/platform/httpserver"
 	"github.com/khoalysitinh/market-forge/backend/migrations"
+	"github.com/khoalysitinh/market-forge/backend/internal/markets"
 )
 
 // Deps are the inputs needed to build the HTTP handler. Tests pass their
 // own clock, seed source and a low bcrypt cost.
 type Deps struct {
-	DB           *sql.DB
-	Log          *slog.Logger
-	Now          clock.Func
-	Seed         trials.SeedFunc
-	BcryptCost   int
-	SessionTTL   time.Duration
-	CookieSecure bool
+	DB           		*sql.DB
+	Log          		*slog.Logger
+	Now          		clock.Func
+	Seed         		trials.SeedFunc
+	BcryptCost   		int
+	SessionTTL   		time.Duration
+	CookieSecure 		bool
+	BinanceBaseURL 	string
 }
 
 // NewHandler builds services and handlers and returns the root http.Handler.
@@ -78,10 +80,22 @@ func NewHandler(d Deps) (http.Handler, error) {
 	mux.Handle("POST /api/v1/rounds/{id}/reveal", auth(trialH.Transition(trials.ActionReveal)))
 	mux.Handle("POST /api/v1/rounds/{id}/complete", auth(trialH.Transition(trials.ActionComplete)))
 
+	marketH := markets.NewHandler(&http.Client{
+	Timeout: 5 * time.Second,
+	}, d.BinanceBaseURL)
+
+	mux.HandleFunc("GET /api/v1/markets/{symbol}", marketH.GetTicker)
+
 	// Anything else under /api/ is a JSON 404.
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
 		httpserver.WriteError(w, r, apperr.New(apperr.KindNotFound, "ROUTE_NOT_FOUND", "No such endpoint"))
 	})
+
+	mux.HandleFunc("GET /api/v1/markets", marketH.ListMarkets)
+	mux.HandleFunc("GET /api/v1/markets/{symbol}/trades", marketH.ListRecentTrades)
+	mux.HandleFunc("GET /api/v1/markets/{symbol}/orderbook", marketH.GetOrderBook)
+
+
 
 	return httpserver.Chain(mux,
 		httpserver.RequestContext(d.Log),

@@ -1,4 +1,4 @@
-import type { ApiErrorBody, RequestOptions } from "./types";
+import type { ApiErrorBody, RequestOptions, MarketTicker, MarketsResponse, OrderBookSnapshot, RecentTradesResponse } from "./types";
 
 const API_BASE = "/api/v1";
 
@@ -39,4 +39,28 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   }
 
   return payload as T;
+}
+
+export function getMarketTicker(symbol: string, signal: AbortSignal) {
+  return request<MarketTicker>(`/markets/${encodeURIComponent(symbol)}`, {
+    signal,
+  })
+}
+
+export function getMarkets(signal: AbortSignal) {
+  return request<MarketsResponse>('/markets', { signal })
+}
+
+export function getRecentTrades(symbol: string, signal: AbortSignal) {
+  return request<RecentTradesResponse>(
+    `/markets/${encodeURIComponent(symbol)}/trades`,
+    { signal },
+  )
+}
+
+export function getOrderBook(symbol: string, signal: AbortSignal) {
+  return request<OrderBookSnapshot>(
+    `/markets/${encodeURIComponent(symbol)}/orderbook`,
+    { signal },
+  )
 }
