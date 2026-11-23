@@ -3,23 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 type HeaderTheme = 'light' | 'dark'
 
 // ─── Community dropdown items ───────────────────────────────────────────────
-type DropdownItem =
-  { label: string; desc: string; href: string; icon: string; accent?: 'blue' }
-
-const COMMUNITY_ITEMS: DropdownItem[] = [
-  {
-    label: 'Docs',
-    desc: 'Hướng dẫn tính năng · Room · Trading Dojo',
-    href: '/community/docs',
-    icon: '📖',
-    accent: 'blue',
-  },
-  {
-    label: 'Community',
-    desc: 'Phòng chat · kênh · phòng luyện tập nhóm',
-    href: '/community',
-    icon: '🏛',
-  },
+const COMMUNITY_ITEMS = [
+  { label: 'Docs', href: '/community/docs' },
+  { label: 'Community', href: '/community' },
 ]
 
 // ─── Dropdown component ──────────────────────────────────────────────────────
@@ -30,8 +16,6 @@ function CommunityDropdown({
   open: boolean
   onClose: () => void
 }) {
-  const ref = useRef<HTMLDivElement>(null)
-
   // Close on Escape
   useEffect(() => {
     if (!open) return
@@ -42,71 +26,27 @@ function CommunityDropdown({
     return () => document.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
-  // Close on outside click
-  useEffect(() => {
-    if (!open) return
-    function onPointer(e: PointerEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) onClose()
-    }
-    // slight delay so the trigger click doesn't immediately close it
-    const id = window.setTimeout(() => document.addEventListener('pointerdown', onPointer), 50)
-    return () => {
-      window.clearTimeout(id)
-      document.removeEventListener('pointerdown', onPointer)
-    }
-  }, [open, onClose])
-
   return (
     <div
-      ref={ref}
       role="menu"
       aria-label="Community menu"
       hidden={!open}
-      className={`absolute left-1/2 top-[calc(100%+8px)] z-50 w-[280px] -translate-x-1/2 rounded-xl border border-[#DBF2FC]/10 bg-[#0A0A0A]/95 p-2 shadow-[0_8px_32px_rgba(0,0,0,0.5)] backdrop-blur-md transition-[opacity,transform] duration-150 motion-reduce:transition-none ${
+      className={`absolute left-1/2 top-full z-[1010] w-[340px] -translate-x-1/2 rounded-xl border border-[#DBF2FC]/15 bg-[#0A0A0A] p-3 shadow-[0_18px_48px_rgba(0,0,0,0.75)] ring-1 ring-black/70 transition-[opacity,transform] duration-150 motion-reduce:transition-none ${
         open
           ? 'pointer-events-auto translate-y-0 opacity-100'
           : 'pointer-events-none -translate-y-1 opacity-0'
       }`}
     >
-      {/* Arrow */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-[5px] left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-sm border-l border-t border-[#DBF2FC]/10 bg-[#0A0A0A]"
-      />
-
       {COMMUNITY_ITEMS.map((item) => {
-        const hoverAccent = item.accent === 'blue'
-          ? 'hover:bg-[#007BA7]/[0.08] focus-visible:outline-[#007BA7]'
-          : 'hover:bg-[#DBF2FC]/[0.05] focus-visible:outline-[#DBF2FC]'
-
         return (
           <a
             key={item.href}
             href={item.href}
             role="menuitem"
             onClick={onClose}
-            className={`group flex items-center gap-3 rounded-lg px-2.5 py-2 transition focus-visible:outline-2 focus-visible:outline-offset-1 motion-reduce:transition-none ${hoverAccent}`}
+            className="flex min-h-14 items-center rounded-lg px-5 text-base font-semibold text-[#DBF2FC] transition-colors hover:bg-[#007BA7]/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007BA7] motion-reduce:transition-none"
           >
-            <span
-              aria-hidden="true"
-              className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#DBF2FC]/[0.06] text-base"
-            >
-              {item.icon}
-            </span>
-            <span className="min-w-0 flex-1">
-              <b className="block text-[12px] font-bold text-[#DBF2FC] group-hover:text-[#DBF2FC]">
-                {item.label}
-              </b>
-              <small className="mt-0.5 block truncate text-[9px] leading-normal text-[#DBF2FC]/55">
-                {item.desc}
-              </small>
-            </span>
-            <span
-              aria-hidden="true"
-              className="shrink-0 text-[10px] text-[#DBF2FC]/30 transition group-hover:translate-x-0.5 group-hover:text-[#007BA7] motion-reduce:transition-none"
-            >
-              →
-            </span>
+            {item.label}
           </a>
         )
       })}
@@ -117,7 +57,6 @@ function CommunityDropdown({
 // ─── Navigation links ────────────────────────────────────────────────────────
 function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   const [communityOpen, setCommunityOpen] = useState(false)
-  const triggerRef = useRef<HTMLButtonElement>(null)
 
   const baseNavClass =
     'group/nav relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-forge-ice transition-opacity duration-200 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forge-coral motion-reduce:transition-none sm:px-3 sm:text-sm'
@@ -142,23 +81,24 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
       </a>
 
       {/* Community — dropdown trigger */}
-      <div className="relative">
+      <div
+        className="relative z-[1010]"
+        onMouseEnter={() => setCommunityOpen(true)}
+        onMouseLeave={() => setCommunityOpen(false)}
+        onFocus={() => setCommunityOpen(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setCommunityOpen(false)
+          }
+        }}
+      >
         <button
-          ref={triggerRef}
           type="button"
           aria-haspopup="menu"
           aria-expanded={communityOpen}
-          onClick={() => setCommunityOpen((o) => !o)}
-          onMouseEnter={() => setCommunityOpen(true)}
           className={`${baseNavClass} cursor-pointer select-none`}
         >
           Community
-          <span
-            aria-hidden="true"
-            className={`text-[8px] transition-transform duration-150 motion-reduce:transition-none ${communityOpen ? 'rotate-180' : ''}`}
-          >
-            ▾
-          </span>
           {underline}
         </button>
 
@@ -210,10 +150,10 @@ function MobileCommunityLinks({ onNavigate }: { onNavigate?: () => void }) {
           Community
         </span>
         <a href="/community/docs" onClick={onNavigate} className={`${baseLinkClass} pl-5 text-[11px]`}>
-          📖 Docs
+          Docs
         </a>
         <a href="/community" onClick={onNavigate} className={`${baseLinkClass} pl-5 text-[11px]`}>
-          🏛 Community
+          Community
         </a>
       </div>
       <a href="/about" onClick={onNavigate} className={baseLinkClass}>
@@ -321,7 +261,7 @@ export function AppHeader() {
   }
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 bg-[#0A0A0A]/85 px-3 backdrop-blur-md sm:px-6 lg:px-8">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-[1000] bg-[#0A0A0A]/95 px-3 backdrop-blur-md sm:px-6 lg:px-8">
       <div
         className={`pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent ${
           theme === 'light' ? 'via-forge-coral/50' : 'via-forge-ice/45'
