@@ -27,17 +27,19 @@ type Config struct {
 	// LogLevel: debug, info, warn, error.
 	LogLevel string
 
-	BinanceBaseURL string
+	BinanceBaseURL  string
+	MarketauxAPIKey string
 }
 
 // Load reads configuration from the environment.
 func Load() (Config, error) {
 	cfg := Config{
-		HTTPAddr:     getenv("MF_HTTP_ADDR", ":8080"),
-		DatabaseDSN:  os.Getenv("MF_DATABASE_DSN"),
-		CookieSecure: getenv("MF_COOKIE_SECURE", "false") == "true",
-		LogLevel:     getenv("MF_LOG_LEVEL", "info"),
-		BinanceBaseURL: os.Getenv("MF_BINANCE_BASE_URL"),
+		HTTPAddr:        getenv("MF_HTTP_ADDR", ":8080"),
+		DatabaseDSN:     os.Getenv("MF_DATABASE_DSN"),
+		CookieSecure:    getenv("MF_COOKIE_SECURE", "false") == "true",
+		LogLevel:        getenv("MF_LOG_LEVEL", "info"),
+		BinanceBaseURL:  os.Getenv("MF_BINANCE_BASE_URL"),
+		MarketauxAPIKey: os.Getenv("MF_MARKETAUX_API_KEY"),
 	}
 	if cfg.DatabaseDSN == "" {
 		return Config{}, errors.New("MF_DATABASE_DSN is required (see .env.example)")

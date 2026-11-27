@@ -1,4 +1,4 @@
-import type { ApiErrorBody, RequestOptions, MarketTicker, MarketsResponse, OrderBookSnapshot, RecentTradesResponse } from "./types";
+import type { ApiErrorBody, RequestOptions, MarketTicker, MarketsResponse, OrderBookSnapshot, RecentTradesResponse, NewsCategory, NewsResponse } from "./types";
 
 const API_BASE = "/api/v1";
 
@@ -63,4 +63,10 @@ export function getOrderBook(symbol: string, signal: AbortSignal) {
     `/markets/${encodeURIComponent(symbol)}/orderbook`,
     { signal },
   )
+}
+
+export function getNews(category: NewsCategory, search: string, page: number, signal: AbortSignal) {
+  const params = new URLSearchParams({ category, page: String(page) })
+  if (search.trim()) params.set('search', search.trim())
+  return request<NewsResponse>(`/news?${params.toString()}`, { signal })
 }

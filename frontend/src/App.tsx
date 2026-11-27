@@ -8,8 +8,9 @@ import { AboutPage } from './pages/AboutPage'
 import { CommunityPage } from './pages/CommunityPage'
 import { CommunityDocsPage } from './pages/CommunityDocsPage'
 import { ProfilePage } from './pages/ProfilePage'
+import { NewsPage } from './pages/NewsPage'
 
-type Route = 'home' | 'trade' | 'login' | 'signup' | 'about' | 'community' | 'community-docs' | 'profile'
+type Route = 'home' | 'trade' | 'login' | 'signup' | 'about' | 'community' | 'community-docs' | 'profile' | 'news'
 
 function getRoute(): Route {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -22,6 +23,7 @@ function getRoute(): Route {
   if (path === '/community/docs') return 'community-docs'
   if (path === '/community') return 'community'
   if (path === '/profile') return 'profile'
+  if (path === '/news') return 'news'
   return 'home'
 }
 
@@ -62,6 +64,8 @@ export function App() {
           <CommunityDocsPage />
         ) : route === 'profile' ? (
           <ProfilePage />
+        ) : route === 'news' ? (
+          <NewsPage />
         ) : route === 'login' || route === 'signup' ? (
           <AuthPage key={route} mode={route} />
         ) : route === 'about' ? (

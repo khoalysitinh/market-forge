@@ -30,6 +30,21 @@ Luôn `200 {"status":"ok"}` khi process sống (không kiểm tra DB).
 
 ## Public markets
 
+### `GET /news`
+
+Public financial headlines supplied by Marketaux; no login is required. The API key stays on the backend and is read from `MF_MARKETAUX_API_KEY`. If it is not configured, the endpoint returns `503 NEWS_PROVIDER_NOT_CONFIGURED`.
+
+Optional query parameters: `category` (`all`, `macro`, `stocks`, `forex`, `crypto`, `commodities`; default `all`), `search` (up to 100 characters), and `page` (1–100; 20 articles per page). Responses are cached by the backend briefly to reduce provider requests.
+
+```json
+{ "articles": [{ "id": "provider-id", "title": "...", "summary": "...", "source": "...",
+  "sourceUrl": "https://...", "publishedAt": "2026-11-27T10:00:00Z", "category": "all",
+  "entities": [{ "symbol": "BTC", "name": "Bitcoin", "type": "cryptocurrency" }] }],
+  "page": 1, "hasMore": false, "updatedAt": "2026-11-27T10:01:00Z" }
+```
+
+The endpoint can also return `400 INVALID_NEWS_CATEGORY | NEWS_SEARCH_TOO_LONG | INVALID_NEWS_PAGE`, `429 NEWS_PROVIDER_RATE_LIMITED`, or `502 NEWS_PROVIDER_UNAVAILABLE`. A provider credential failure returns `503 NEWS_PROVIDER_AUTH_FAILED`.
+
 ### `GET /markets/{symbol}/orderbook`
 
 Khách có thể lấy snapshot 20 mức giá mua và 20 mức giá bán từ Binance USDⓈ-M cho hợp đồng được chọn. Giá và khối lượng là chuỗi thập phân. `lastUpdateId` xác định snapshot này, nhưng endpoint không phát sự kiện cập nhật liên tục.

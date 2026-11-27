@@ -42,6 +42,7 @@ services:
       MF_COOKIE_SECURE: "false" # local http only
       MF_LOG_LEVEL: ${MF_LOG_LEVEL:-info}
       MF_BINANCE_BASE_URL: ${MF_BINANCE_BASE_URL}
+      MF_MARKETAUX_API_KEY: ${MF_MARKETAUX_API_KEY:-}
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:

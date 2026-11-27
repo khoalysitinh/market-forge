@@ -49,3 +49,31 @@ export interface OrderBookSnapshot {
   bids: DepthLevel[]
   asks: DepthLevel[]
 }
+
+export type NewsCategory = 'all' | 'macro' | 'stocks' | 'forex' | 'crypto' | 'commodities'
+
+export interface NewsEntity {
+  symbol: string
+  name: string
+  type: string
+}
+
+export interface NewsArticle {
+  id: string
+  title: string
+  summary: string
+  source: string
+  sourceUrl: string
+  imageUrl?: string
+  language?: string
+  publishedAt: string
+  category: string
+  entities: NewsEntity[]
+}
+
+export interface NewsResponse {
+  articles: NewsArticle[]
+  page: number
+  hasMore: boolean
+  updatedAt: string
+}

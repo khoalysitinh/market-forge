@@ -97,6 +97,7 @@ docker compose up --build
 - UI: http://localhost:5180
 - API: http://localhost:8080/api/v1/health và `/api/v1/ready`
 - Compose chạy: `mariadb` (có healthcheck, volume) → `migrate` (một lần) → `api` → `web`.
+- Trang `/news` lấy tin tài chính từ Marketaux. Để bật dữ liệu, tạo API key, đặt `MF_MARKETAUX_API_KEY` trong `.env`, rồi chạy lại `docker compose up --build`; không có key thì trang sẽ báo cách cấu hình.
 - Script `scripts/mariadb-init/01-test-database.sh` tạo sẵn database `marketforge_test` cho integration test (chỉ chạy lần đầu tạo volume).
 - Xoá sạch dữ liệu local: `docker compose down -v` (**xoá volume**, cẩn thận).
 

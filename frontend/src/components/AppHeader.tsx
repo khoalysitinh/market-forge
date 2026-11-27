@@ -121,14 +121,13 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
         {underline}
       </a>
 
-      {/* New */}
+      {/* News */}
       <a
-        href="/#how-it-works"
+        href="/news"
         onClick={onNavigate}
         className={baseNavClass}
       >
-        New
-        <span aria-hidden="true" className="size-2 rounded-full bg-forge-coral" />
+        News
         {underline}
       </a>
     </>
@@ -159,9 +158,8 @@ function MobileCommunityLinks({ onNavigate }: { onNavigate?: () => void }) {
       <a href="/about" onClick={onNavigate} className={baseLinkClass}>
         About
       </a>
-      <a href="/#how-it-works" onClick={onNavigate} className={baseLinkClass}>
-        New
-        <span aria-hidden="true" className="size-2 rounded-full bg-forge-coral" />
+      <a href="/news" onClick={onNavigate} className={baseLinkClass}>
+        News
       </a>
     </>
   )

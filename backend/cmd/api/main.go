@@ -35,11 +35,11 @@ func main() {
 
 func run() error {
 	cfg, err := config.Load()
-	if cfg.BinanceBaseURL == "" {
-	return errors.New("MF_BINANCE_BASE_URL is required (see .env.example)")
-	}
 	if err != nil {
 		return err
+	}
+	if cfg.BinanceBaseURL == "" {
+		return errors.New("MF_BINANCE_BASE_URL is required (see .env.example)")
 	}
 	log := logging.New(cfg.LogLevel)
 
@@ -56,7 +56,8 @@ func run() error {
 	handler, err := app.NewHandler(app.Deps{
 		DB: db, Log: log, Now: clock.System, Seed: trials.CryptoSeed,
 		BcryptCost: cfg.BcryptCost, SessionTTL: cfg.SessionTTL, CookieSecure: cfg.CookieSecure,
-		BinanceBaseURL: cfg.BinanceBaseURL,
+		BinanceBaseURL:  cfg.BinanceBaseURL,
+		MarketauxAPIKey: cfg.MarketauxAPIKey,
 	})
 	if err != nil {
 		return err
