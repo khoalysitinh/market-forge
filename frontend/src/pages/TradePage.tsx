@@ -491,7 +491,7 @@ function ChartPanel({ market }: { market: Market }) {
 
   return (
     <section
-      className={`${cardClass} flex min-h-[360px] min-w-0 flex-col lg:col-start-2 lg:row-start-1`}
+      className={`${cardClass} flex min-h-[360px] min-w-0 flex-col xl:col-start-1 xl:row-start-1`}
       aria-label="Chart workspace"
     >
       <div className="flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-3 sm:px-4">
@@ -576,7 +576,7 @@ function OrderBook({ market, markets, onSelect }: MarketSelectionProps) {
 
   return (
     <section
-      className={`${cardClass} flex min-h-[360px] min-w-0 flex-col lg:col-start-3 lg:row-start-1 lg:row-span-2`}
+      className={`${cardClass} flex min-h-[360px] min-w-0 flex-col xl:col-start-2 xl:row-start-1`}
       aria-label="Market depth and watchlist"
     >
       <div
@@ -762,7 +762,7 @@ function OrderEntry({
 
   return (
     <section
-      className={`${cardClass} flex min-h-[390px] min-w-0 flex-col overflow-y-auto p-3 lg:col-start-1 lg:row-start-1 lg:row-span-2`}
+      className={`${cardClass} flex min-h-[390px] min-w-0 flex-col overflow-y-auto p-3 xl:col-start-3 xl:row-start-1`}
       aria-label="Order entry"
     >
       <div className="mb-3 flex items-center justify-between">
@@ -980,7 +980,7 @@ function PortfolioDock() {
 
   return (
     <section
-      className={`${cardClass} flex min-h-[190px] min-w-0 flex-col lg:col-start-2 lg:row-start-2`}
+      className={`${cardClass} flex min-h-[190px] min-w-0 shrink-0 flex-col`}
       aria-label="Portfolio"
     >
       <div
@@ -1042,7 +1042,10 @@ type CatalogState =
   | { status: "ready"; markets: Market[] };
 
 export function TradePage() {
-  const [selectedSymbol, setSelectSymbol] = useState("");
+  const [selectedSymbol, setSelectSymbol] = useState(() => {
+    const symbol = new URLSearchParams(window.location.search).get("symbol");
+    return symbol?.trim().toUpperCase() ?? "";
+  });
   const [notice, setNotice] = useState("");
   const [catalog, setCatalog] = useState<CatalogState>({ status: "loading" });
 
@@ -1111,15 +1114,17 @@ export function TradePage() {
         onSelect={selectMarket}
         onNotice={setNotice}
       />
-      <main className="grid min-h-0 flex-1 grid-cols-1 gap-2 overflow-y-auto pb-1 lg:grid-cols-[290px_minmax(0,1fr)_270px] lg:grid-rows-[minmax(0,2.6fr)_minmax(190px,1fr)] lg:overflow-hidden">
-        <ChartPanel market={market} />
-        <OrderEntry
-          market={market}
-          onConnect={() =>
-            setNotice("Paper mode: no wallet connected and no order was sent.")
-          }
-        />
-        <OrderBook market={market} markets={markets} onSelect={selectMarket} />
+      <main className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-1">
+        <div className="grid flex-none grid-cols-1 gap-2 xl:h-[calc(100dvh-5rem)] xl:min-h-[560px] xl:grid-cols-[minmax(0,4fr)_minmax(280px,0.9fr)_minmax(300px,0.95fr)] xl:grid-rows-[minmax(0,1fr)]">
+          <ChartPanel market={market} />
+          <OrderEntry
+            market={market}
+            onConnect={() =>
+              setNotice("Paper mode: no wallet connected and no order was sent.")
+            }
+          />
+          <OrderBook market={market} markets={markets} onSelect={selectMarket} />
+        </div>
         <PortfolioDock />
       </main>
       {notice && (
