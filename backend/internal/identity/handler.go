@@ -19,12 +19,21 @@ const (
 
 // Handler exposes identity over HTTP.
 type Handler struct {
-	svc          *Service
-	cookieSecure bool
+	svc                  *Service
+	mailer               SignupMailer
+	signupCodeHMACSecret string
+	cookieSecure         bool
+	limiter              *attemptLimiter
 }
 
-func NewHandler(svc *Service, cookieSecure bool) *Handler {
-	return &Handler{svc: svc, cookieSecure: cookieSecure}
+func NewHandler(svc *Service, mailer SignupMailer, signupCodeHMACSecret string, cookieSecure bool) *Handler {
+	return &Handler{
+		svc:                  svc,
+		mailer:               mailer,
+		signupCodeHMACSecret: signupCodeHMACSecret,
+		cookieSecure:         cookieSecure,
+		limiter:              newAttemptLimiter(),
+	}
 }
 
 // meResponse is returned by login and /auth/me. The CSRF token is readable
@@ -42,6 +51,9 @@ func (h *Handler) Register(w http.ResponseWriter, r *http.Request) {
 		httpserver.WriteError(w, r, err)
 		return
 	}
+	if !h.allowAuthAttempt(w, r, "register", 10, in.Username, 5) {
+		return
+	}
 	user, err := h.svc.Register(r.Context(), in)
 	if err != nil {
 		httpserver.WriteError(w, r, err)
@@ -57,11 +69,21 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 		httpserver.WriteError(w, r, err)
 		return
 	}
+	if !h.allowAuthAttempt(w, r, "login", 20, in.Identifier, 10) {
+		return
+	}
 	res, err := h.svc.Login(r.Context(), in)
 	if err != nil {
 		httpserver.WriteError(w, r, err)
 		return
 	}
+	w.Header().Set("Cache-Control", "no-store")
+	if res.NextStep != "" {
+		http.SetCookie(w, &http.Cookie{Name: SignupCookieName, Value: res.Token, Path: "/api/", HttpOnly: true, Secure: h.cookieSecure, SameSite: http.SameSiteLaxMode, Expires: res.ExpiresAt, MaxAge: int(signupSessionTTL.Seconds())})
+		httpserver.WriteJSON(w, http.StatusOK, signupStartResponse{NextStep: res.NextStep})
+		return
+	}
+	http.SetCookie(w, &http.Cookie{Name: SignupCookieName, Path: "/api/", HttpOnly: true, Secure: h.cookieSecure, SameSite: http.SameSiteLaxMode, MaxAge: -1})
 	http.SetCookie(w, &http.Cookie{
 		Name:     CookieName,
 		Value:    res.Token,
@@ -90,6 +112,7 @@ func (h *Handler) Logout(w http.ResponseWriter, r *http.Request) {
 
 // Me handles GET /api/v1/auth/me (behind RequireAuth).
 func (h *Handler) Me(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
 	a := mustAuth(r.Context())
 	httpserver.WriteJSON(w, http.StatusOK, meResponse{User: a.user, CSRFToken: a.session.CSRFToken, ExpiresAt: a.session.ExpiresAt})
 }

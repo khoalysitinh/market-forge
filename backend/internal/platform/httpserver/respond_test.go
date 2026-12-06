@@ -83,3 +83,15 @@ func TestWriteErrorHidesInternalDetails(t *testing.T) {
 		t.Fatalf("internal error leaked: %s", w.Body.String())
 	}
 }
+
+func TestWriteRateLimited(t *testing.T) {
+	w := httptest.NewRecorder()
+	WriteRateLimited(w, httptest.NewRequest(http.MethodPost, "/api/v1/auth/login", nil))
+	if w.Code != http.StatusTooManyRequests || w.Header().Get("Retry-After") != "60" {
+		t.Fatalf("got status %d and Retry-After %q", w.Code, w.Header().Get("Retry-After"))
+	}
+	var body errorBody
+	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || body.Error.Code != "RATE_LIMITED" {
+		t.Fatalf("unexpected response: %s", w.Body.String())
+	}
+}

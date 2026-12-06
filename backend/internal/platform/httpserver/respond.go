@@ -54,6 +54,14 @@ func WriteError(w http.ResponseWriter, r *http.Request, err error) {
 	}})
 }
 
+// WriteRateLimited returns a uniform auth throttling response.
+func WriteRateLimited(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Retry-After", "60")
+	WriteJSON(w, http.StatusTooManyRequests, errorBody{Error: errorDetail{
+		Code: "RATE_LIMITED", Message: "Too many requests. Try again later.",
+	}})
+}
+
 func statusFor(k apperr.Kind) int {
 	switch k {
 	case apperr.KindInvalid:
