@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"time"
 	"unicode"
 	"unicode/utf8"
 
@@ -24,6 +25,7 @@ type signupCompleteInput struct {
 	CountryCode    string `json:"country_code"`
 	DisplayName    string `json:"display_name"`
 	Phone          string `json:"phone"`
+	Birthday       string `json:"birthday"`
 	AcceptTerms    bool   `json:"accept_terms"`
 	TermsVersion   string `json:"terms_version"`
 	PrivacyVersion string `json:"privacy_version"`
@@ -40,6 +42,7 @@ func (h *Handler) SignupComplete(w http.ResponseWriter, r *http.Request) {
 	}
 	in.DisplayName = strings.TrimSpace(in.DisplayName)
 	in.CountryCode = strings.ToUpper(strings.TrimSpace(in.CountryCode))
+	in.Birthday = strings.TrimSpace(in.Birthday)
 	if n := utf8.RuneCountInString(in.DisplayName); n < 1 || n > maxDisplayNameLen {
 		httpserver.WriteError(w, r, ErrInvalidDisplayName)
 		return
@@ -52,6 +55,15 @@ func (h *Handler) SignupComplete(w http.ResponseWriter, r *http.Request) {
 	if err != nil || !phonenumbers.IsValidNumberForRegion(phone, in.CountryCode) || phone.GetExtension() != "" {
 		httpserver.WriteError(w, r, apperr.New(apperr.KindInvalid, "INVALID_PHONE", "Enter a valid phone number for the selected country"))
 		return
+	}
+	var birthday any
+	if in.Birthday != "" {
+		parsedBirthday, parseErr := time.Parse("2006-01-02", in.Birthday)
+		if parseErr != nil || parsedBirthday.Format("2006-01-02") != in.Birthday || parsedBirthday.After(h.svc.now().UTC().Truncate(24*time.Hour)) {
+			httpserver.WriteError(w, r, apperr.New(apperr.KindInvalid, "INVALID_BIRTHDAY", "Enter a valid birthday that is not in the future"))
+			return
+		}
+		birthday = in.Birthday
 	}
 	if !in.AcceptTerms || in.TermsVersion != signupTermsVersion || in.PrivacyVersion != signupPrivacyVersion {
 		httpserver.WriteError(w, r, apperr.New(apperr.KindInvalid, "TERMS_ACCEPTANCE_REQUIRED", "Accept the current terms and privacy policy"))
@@ -111,7 +123,7 @@ func (h *Handler) SignupComplete(w http.ResponseWriter, r *http.Request) {
 		httpserver.WriteError(w, r, fmt.Errorf("create signup user: %w", err))
 		return
 	}
-	_, err = tx.ExecContext(r.Context(), `UPDATE users SET email=?,email_canonical=?,email_verified_at=?,country_code=?,phone_e164=?,terms_version=?,privacy_version=?,accepted_at=?,last_login_at=? WHERE id=?`, email, canonical, verified.Time, in.CountryCode, phonenumbers.Format(phone, phonenumbers.E164), signupTermsVersion, signupPrivacyVersion, now, now, userID)
+	_, err = tx.ExecContext(r.Context(), `UPDATE users SET email=?,email_canonical=?,email_verified_at=?,country_code=?,phone_e164=?,birthday=?,terms_version=?,privacy_version=?,accepted_at=?,last_login_at=? WHERE id=?`, email, canonical, verified.Time, in.CountryCode, phonenumbers.Format(phone, phonenumbers.E164), birthday, signupTermsVersion, signupPrivacyVersion, now, now, userID)
 	if database.IsDuplicateKey(err) {
 		httpserver.WriteError(w, r, apperr.New(apperr.KindConflict, "EMAIL_ALREADY_REGISTERED", "This email is already registered"))
 		return

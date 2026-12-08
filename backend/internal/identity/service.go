@@ -61,40 +61,11 @@ func (s *Service) Register(ctx context.Context, in RegisterInput) (User, error) 
 // LoginResult is returned after a successful login. Token goes into the
 // HttpOnly cookie and must never be logged or put in a JSON body.
 type LoginResult struct {
+	NextStep  string
 	User      User
 	Token     string
 	CSRFToken string
 	ExpiresAt time.Time
-}
-
-// Login verifies credentials and creates a new server-side session.
-func (s *Service) Login(ctx context.Context, in LoginInput) (LoginResult, error) {
-	user, hash, err := getCredentials(ctx, s.db, normalizeUsername(in.Username))
-	if errors.Is(err, errNoRows) {
-		_ = bcrypt.CompareHashAndPassword(s.dummyHash, []byte(in.Password))
-		return LoginResult{}, ErrInvalidCredentials
-	}
-	if err != nil {
-		return LoginResult{}, err
-	}
-	if bcrypt.CompareHashAndPassword([]byte(hash), []byte(in.Password)) != nil {
-		return LoginResult{}, ErrInvalidCredentials
-	}
-
-	token, err := randomToken(32)
-	if err != nil {
-		return LoginResult{}, err
-	}
-	csrfBytes := make([]byte, 32)
-	if _, err := rand.Read(csrfBytes); err != nil {
-		return LoginResult{}, fmt.Errorf("generate csrf token: %w", err)
-	}
-	now := s.now()
-	sess := Session{UserID: user.ID, CSRFToken: hex.EncodeToString(csrfBytes), ExpiresAt: now.Add(s.sessionTTL)}
-	if err := insertSession(ctx, s.db, hashToken(token), sess, now); err != nil {
-		return LoginResult{}, err
-	}
-	return LoginResult{User: user, Token: token, CSRFToken: sess.CSRFToken, ExpiresAt: sess.ExpiresAt}, nil
 }
 
 // Authenticate resolves a session cookie value to its user and session.

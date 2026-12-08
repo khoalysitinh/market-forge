@@ -24,7 +24,7 @@ Mã trạng thái: `200` OK · `201` Created · `204` No Content · `400` input 
 Luôn `200 {"status":"ok"}` khi process sống (không kiểm tra DB).
 
 ### `GET /ready`
-`200 {"status":"ready","migrations":6}` khi DB trả lời và mọi migration đã chạy; ngược lại `503 {"status":"not_ready","reason":"..."}`.
+`200 {"status":"ready","migrations":8}` khi DB trả lời và mọi migration đã chạy; ngược lại `503 {"status":"not_ready","reason":"..."}`.
 
 ---
 
@@ -59,6 +59,38 @@ Khách có thể lấy tối đa 20 mục giao dịch gộp gần nhất của m
 
 ## Auth
 
+### `POST /auth/signup/start`
+Bắt đầu đăng ký bằng Gmail hoặc gửi lại mã khi hồ sơ còn ở bước xác nhận email. Body:
+```json
+{ "email": "you@gmail.com" }
+```
+- Chỉ chấp nhận địa chỉ `@gmail.com`. Mã xác nhận có 6 chữ số, hiệu lực 10 phút; mỗi email chỉ gửi lại sau ít nhất 60 giây.
+- `202 { "next_step": "VERIFY_EMAIL" }` và đặt cookie đăng ký `mf_signup` (HttpOnly, Path `/api/`, hết hạn sau 24 giờ).
+- `400 INVALID_GMAIL` · `409 SIGNUP_CODE_WAIT` nếu gửi quá sớm · `409 SIGNUP_ALREADY_ADVANCED` nếu hồ sơ đã qua bước nhập mật khẩu.
+- Cần cấu hình SMTP Gmail và `MF_SIGNUP_CODE_HMAC_SECRET` (ít nhất 32 bytes). Mã chỉ lưu dưới dạng HMAC trong DB.
+
+### `POST /auth/signup/verify-email`
+Body `{ "code": "123456" }`. Yêu cầu cookie `mf_signup` được cấp bởi `/auth/signup/start`.
+- Mã có tối đa 5 lần nhập. Khi hợp lệ, đánh dấu email đã xác nhận, cập nhật bước sang `PENDING_PASSWORD`, và trả `200 { "next_step": "PENDING_PASSWORD" }`. Nếu đã xác nhận trước đó, trả bước đang làm để tiếp tục.
+- `400 INVALID_PASSCODE` · `401 SIGNUP_SESSION_INVALID` · `409 PASSCODE_EXPIRED | PASSCODE_ATTEMPTS_EXCEEDED`.
+
+### `POST /auth/signup/password`
+Body `{ "password": "..." }`. Yêu cầu cookie `mf_signup` và email đã xác nhận.
+- Mật khẩu phải dài 8–64 ký tự, tối đa 72 bytes (giới hạn bcrypt), có chữ hoa, chữ thường, số và ký tự đặc biệt.
+- Lưu mật khẩu dạng bcrypt, cập nhật bước sang `PENDING_PROFILE`, trả `200 { "next_step": "PENDING_PROFILE" }`. Nếu request lặp sau khi đã lưu mật khẩu, trả bước hiện tại.
+- `400 INVALID_PASSWORD` · `401 SIGNUP_SESSION_INVALID` · `409 SIGNUP_STEP_CONFLICT`.
+
+### `POST /auth/signup/complete`
+Yêu cầu cookie `mf_signup` còn hạn và hồ sơ ở `PENDING_PROFILE`.
+```json
+{ "country_code": "VN", "display_name": "Nguyễn Văn An", "phone": "0912345678", "birthday": "1995-04-23",
+  "accept_terms": true, "terms_version": "2026-12-04", "privacy_version": "2026-12-04" }
+```
+- Kiểm tra số điện thoại theo quốc gia, lưu E.164; số điện thoại chưa được xác nhận SMS. Tên dài 1–64 ký tự. `birthday` tùy chọn, theo định dạng `YYYY-MM-DD` và không được là ngày trong tương lai. Phiên bản điều khoản và quyền riêng tư phải khớp phiên bản server; đây là mã phiên bản ban đầu, cần gắn với nội dung pháp lý được hiển thị trước khi công bố.
+- Tạo user với role `USER`, username tự sinh từ tên kèm hậu tố ngẫu nhiên, UUID công khai. Chỉ lưu hash mật khẩu, xóa hash khỏi hồ sơ tạm sau khi tạo user.
+- Tạo phiên thành viên và thu hồi các phiên đăng ký trong cùng transaction. `201` trả cùng cấu trúc login (`user`, `csrf_token`, `expires_at`), đặt cookie `mf_session`, xóa cookie `mf_signup`. Request lặp bằng cookie đăng ký cũ trả `401 SIGNUP_SESSION_INVALID`; kiểm tra `/auth/me` nếu mất phản hồi sau khi commit.
+- `400 INVALID_COUNTRY | INVALID_PHONE | INVALID_BIRTHDAY | INVALID_DISPLAY_NAME | TERMS_ACCEPTANCE_REQUIRED` · `401 SIGNUP_SESSION_INVALID` · `409 SIGNUP_STEP_CONFLICT | EMAIL_ALREADY_REGISTERED`.
+
 ### `POST /auth/register`
 ```json
 { "username": "khoa_01", "password": "at least 10 chars", "display_name": "Khoa" }
@@ -66,15 +98,19 @@ Khách có thể lấy tối đa 20 mục giao dịch gộp gần nhất của m
 - `username`: 3–32 ký tự `[a-z0-9_]` (tự chuyển chữ thường). `password`: ≥10 ký tự, ≤72 byte. `display_name`: 1–64, mặc định = username.
 - `201 {"user": User}` · `400 INVALID_USERNAME | INVALID_PASSWORD | INVALID_DISPLAY_NAME` · `409 USERNAME_TAKEN`.
 
+### `GET /auth/signup/status`
+Yêu cầu cookie `mf_signup`. Trả `{ "next_step": "VERIFY_EMAIL | PENDING_PASSWORD | PENDING_PROFILE", "email": "..." }` theo cả tiến độ hồ sơ và bằng chứng của phiên. Phiên chưa xác nhận không được đi thẳng tới bước đặt mật khẩu dù hồ sơ đã xác nhận từ trước. Phiên hết hạn, bị thu hồi, đã hoàn tất hoặc thiếu quyền bước thông tin: `401 SIGNUP_SESSION_INVALID`.
+
 ### `POST /auth/login`
 ```json
-{ "username": "khoa_01", "password": "..." }
+{ "identifier": "you@gmail.com", "password": "..." }
 ```
-- `200` + `Set-Cookie: mf_session=...; HttpOnly; SameSite=Lax; Path=/api/`
-```json
-{ "user": User, "csrf_token": "64 hex", "expires_at": "..." }
-```
-- `401 INVALID_CREDENTIALS` (giống nhau cho sai user và sai mật khẩu).
+Hoặc số điện thoại đã xác nhận SMS dạng E.164; số nội địa cần thêm `country_code`, ví dụ `VN`. Không nhận username.
+- User `ACTIVE`, email đã xác nhận và mật khẩu đúng: `200` + cookie `mf_session`; body `{ "user": User, "csrf_token": "...", "expires_at": "..." }`. Cập nhật `last_login_at`.
+- Hồ sơ `PENDING_PROFILE`: chỉ Gmail và mật khẩu đúng mới cấp cookie `mf_signup` có quyền tiếp tục form thông tin, body `200 { "next_step": "PENDING_PROFILE" }`. Không cấp phiên thành viên.
+- Hai bước chưa đặt mật khẩu tiếp tục qua mã Gmail từ liên kết luôn xuất hiện khi nhập Gmail. Mất phiên ở bước mật khẩu phải xác nhận mã mới; không chỉ dựa vào `email_verified_at` của hồ sơ.
+- `401 INVALID_CREDENTIALS` cho sai mật khẩu, không có tài khoản, số chưa xác nhận hoặc tài khoản bị vô hiệu hóa. Không trả tiến độ đăng ký khi chưa chứng minh quyền sở hữu.
+- Frontend giữ `returnTo` nội bộ xuyên suốt login/signup và quay lại sau khi cấp phiên thành viên; URL ngoài hoặc trang auth được thay bằng `/`.
 
 ### `POST /auth/logout` 🔒
 Thu hồi session, xoá cookie. `204`.
@@ -82,7 +118,26 @@ Thu hồi session, xoá cookie. `204`.
 ### `GET /auth/me` 🔒
 `200` cùng shape với login (dùng để lấy lại `csrf_token` sau khi tải lại trang).
 
-`User = { id, username, display_name, created_at }`
+`User = { public_id, username, display_name, created_at }` — `public_id` là UUID ngẫu nhiên; ID số nội bộ không được trả trong đối tượng user.
+
+### `GET /me/profile` 🔒
+
+`200` trả thông tin liên hệ của tài khoản đang đăng nhập. Phản hồi có `Cache-Control: no-store`.
+
+```json
+{
+  "public_id": "e388f9ad-e59b-48ee-88e0-01a18d9da935",
+  "email": "user@example.com",
+  "email_verified": true,
+  "phone_e164": "+84912345678",
+  "phone_verified": false,
+  "country_code": "VN",
+  "birthday": null,
+  "bio": null
+}
+```
+
+`email`, `phone_e164`, `country_code`, `birthday` và `bio` có thể là `null`. Trạng thái xác minh dựa trên dữ liệu đã lưu. Phiên thiếu hoặc hết hạn trả `401 UNAUTHENTICATED`.
 
 ---
 
@@ -221,6 +276,7 @@ Outcome  = { from_clock_index, to_clock_index, decision_close, reveal_close, win
 ```bash
 B=http://127.0.0.1:8080/api/v1
 curl -s -c jar -H 'Content-Type: application/json' -d '{"username":"khoa","password":"correct horse battery"}' $B/auth/register
-CSRF=$(curl -s -c jar -H 'Content-Type: application/json' -d '{"username":"khoa","password":"correct horse battery"}' $B/auth/login | sed 's/.*"csrf_token":"\([0-9a-f]*\)".*/\1/')
+# Với tài khoản Gmail đã hoàn tất signup:
+CSRF=$(curl -s -c jar -H 'Content-Type: application/json' -d '{"identifier":"you@gmail.com","password":"correct horse battery"}' $B/auth/login | sed 's/.*"csrf_token":"\([0-9a-f]*\)".*/\1/')
 curl -s -b jar -H "X-CSRF-Token: $CSRF" -H 'Content-Type: application/json' -H 'Idempotency-Key: demo-1' -d '{"name":"Dojo"}' $B/rooms
 ```

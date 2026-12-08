@@ -1,5 +1,8 @@
 import type { ApiErrorBody, RequestOptions, MarketTicker, MarketsResponse, OrderBookSnapshot, RecentTradesResponse, NewsCategory, NewsResponse } from "./types";
 
+let csrfToken = "";
+export function setCSRFToken(value: string) { csrfToken = value; }
+
 const API_BASE = "/api/v1";
 
 export class ApiError extends Error {
@@ -21,6 +24,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     credentials: "same-origin",
     headers: {
       ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      ...(csrfToken && init.method && !["GET", "HEAD", "OPTIONS"].includes(init.method.toUpperCase()) ? { "X-CSRF-Token": csrfToken } : {}),
       ...headers,
     },
     body: body === undefined ? undefined : JSON.stringify(body),

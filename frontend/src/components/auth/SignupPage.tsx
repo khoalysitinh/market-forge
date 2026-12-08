@@ -1,17 +1,32 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { getSignupStatus, startSignup, signupError } from "../../api/signup";
+import { SignupDetailsForm } from "./SignupDetailsForm";
 import { SignupPasscodeForm } from "./SignupPasscodeForm";
-import { navigateSignup, signupButtonClass, signupInputClass, type AuthMode } from "./shared";
+import { navigateSignup, navigateSignupStep, signupButtonClass, signupInputClass, type AuthMode } from "./shared";
 
 export function SignupPage({ mode }: { mode: Exclude<AuthMode, "login"> }) {
-  const [email, setEmail] = useState("");
-  const [hasError, setHasError] = useState(false);
-  const verifying = mode === "signup-verify-email" && email !== "";
-
+  const [readyMode, setReadyMode] = useState<string>('');
+  const [statusError, setStatusError] = useState('');
   useEffect(() => {
-    if (mode === "signup-verify-email" && !email) navigateSignup("/signup", true);
-  }, [mode, email]);
+    if (mode === 'signup') return;
+    const controller = new AbortController();
+    setStatusError('');
+    getSignupStatus(controller.signal).then(result => {
+      if (controller.signal.aborted) return;
+      setEmail(result.email);
+      const expected = result.next_step === 'PENDING_PROFILE' ? 'signup-profile' : result.next_step === 'PENDING_PASSWORD' ? 'signup-password' : 'signup-verify-email';
+      if (mode !== expected) navigateSignupStep(result.next_step, true);
+      else setReadyMode(mode);
+    }).catch(error => { if (!controller.signal.aborted) setStatusError(signupError(error)); });
+    return () => controller.abort();
+  }, [mode]);
+  const [email, setEmail] = useState("");
+  const [pending, setPending] = useState(false);
+  const [message, setMessage] = useState("");
+  const [hasError, setHasError] = useState(false);
+  const verifying = mode === "signup-verify-email";
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const emailInput = event.currentTarget.elements.namedItem("email");
     if (!(emailInput instanceof HTMLInputElement)) return;
@@ -20,9 +35,15 @@ export function SignupPage({ mode }: { mode: Exclude<AuthMode, "login"> }) {
       emailInput.focus();
       return;
     }
-    setEmail(emailInput.value);
-    setHasError(false);
-    navigateSignup("/signup/verify-email");
+    if (pending) return;
+    const submittedEmail = emailInput.value.trim();
+    setPending(true); setMessage("");
+    try {
+      const result = await startSignup(submittedEmail);
+      setEmail(submittedEmail); setHasError(false);
+      navigateSignupStep(result.next_step);
+    } catch (error) { setMessage(signupError(error)); }
+    finally { setPending(false); }
   }
 
   return (
@@ -39,15 +60,19 @@ export function SignupPage({ mode }: { mode: Exclude<AuthMode, "login"> }) {
           <div aria-hidden="true" className="h-0.5 bg-linear-to-r from-tech-blue via-tech-blue/65 to-tech-pink/65" />
           <div className="px-6 pt-8 pb-6 sm:px-9 sm:pt-9 sm:pb-7">
             <h1 id="signup-title" className="text-[2rem] leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
-              {verifying ? "Xác nhận Gmail" : "Tạo tài khoản"}
+              {mode === "signup-profile" ? "Thông tin của bạn" : mode === "signup-password" ? "Tạo mật khẩu" : verifying ? "Xác nhận Gmail" : "Tạo tài khoản"}
             </h1>
 
-            {verifying ? <SignupPasscodeForm email={email} /> : <form onSubmit={submit} noValidate className="mt-7 space-y-5">
+            {mode !== 'signup' && (readyMode !== mode || statusError) ? <div className="mt-7 space-y-4">
+              <p role={statusError ? 'alert' : 'status'} className="text-sm leading-6">{statusError || 'Đang kiểm tra tiến độ đăng ký…'}</p>
+              {statusError && <><button type="button" onClick={() => navigateSignup('/signup', true)} className={signupButtonClass}>Tiếp tục bằng mã Gmail</button><a href="/login" className="block min-h-11 text-sm underline">Đã đặt mật khẩu? Đăng nhập để tiếp tục</a></>}
+            </div> : mode === "signup-password" || mode === "signup-profile" ? <SignupDetailsForm key={mode} mode={mode} email={email} /> : verifying ? <SignupPasscodeForm email={email} /> : <form onSubmit={submit} noValidate className="mt-7 space-y-5">
               <div className="grid gap-2">
                 <label htmlFor="signup-email" className="text-sm font-medium">Email Address</label>
                 <input
                   id="signup-email"
                   name="email"
+                  disabled={pending}
                   type="email"
                   autoComplete="email"
                   inputMode="email"
@@ -68,7 +93,8 @@ export function SignupPage({ mode }: { mode: Exclude<AuthMode, "login"> }) {
                   </p>
                 )}
               </div>
-              <button type="submit" className={signupButtonClass}>Đăng ký</button>
+              {message && <p role="alert" className="text-sm text-tech-pink">{message}</p>}
+              <button type="submit" disabled={pending} className={signupButtonClass}>{pending ? "Đang gửi mã…" : "Đăng ký"}</button>
             </form>}
 
             <p className="mt-7 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-tech-ice/12 pt-5 text-sm text-tech-ice/70">

@@ -105,9 +105,10 @@ func startEnv(t *testing.T) *env {
 		Log: slog.New(slog.NewTextHandler(io.Discard, nil)),
 		Now: clock.System,
 		// Deterministic, distinct seeds so failures are reproducible.
-		Seed:       func() (uint64, error) { return 10_000 + seedSeq.Add(1), nil },
-		BcryptCost: 4, // bcrypt.MinCost: fast tests. Production uses 12.
-		SessionTTL: time.Hour,
+		Seed:                 func() (uint64, error) { return 10_000 + seedSeq.Add(1), nil },
+		BcryptCost:           4, // bcrypt.MinCost: fast tests. Production uses 12.
+		SessionTTL:           time.Hour,
+		SignupCodeHMACSecret: "integration-only-code-secret-32-bytes",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -206,7 +207,13 @@ func (e *env) newUser(name string) *client {
 		"username": c.username, "password": password, "display_name": name})
 	expectStatus(e.t, r, 201)
 
-	r = c.do("POST", "/api/v1/auth/login", map[string]string{"username": c.username, "password": password})
+	// Legacy register is retained for fixtures; give the fixture a verified
+	// email before exercising the new login contract.
+	email := c.username + "@gmail.com"
+	if _, err := e.db.Exec("UPDATE users SET email=?,email_canonical=?,email_verified_at=UTC_TIMESTAMP(6) WHERE username=?", email, email, c.username); err != nil {
+		e.t.Fatal(err)
+	}
+	r = c.do("POST", "/api/v1/auth/login", map[string]string{"identifier": email, "password": password})
 	expectStatus(e.t, r, 200)
 	for _, ck := range (&http.Response{Header: r.header}).Cookies() {
 		if ck.Name == "mf_session" {
@@ -221,7 +228,10 @@ func (e *env) newUser(name string) *client {
 		CSRFToken string             `json:"csrf_token"`
 	}
 	r.decode(e.t, &me)
-	c.userID, c.csrf = me.User.ID, me.CSRFToken
+	c.csrf = me.CSRFToken
+	if err := e.db.QueryRow("SELECT id FROM users WHERE username=?", c.username).Scan(&c.userID); err != nil {
+		e.t.Fatal(err)
+	}
 	if c.session == "" || c.csrf == "" {
 		e.t.Fatal("login did not return a session cookie and csrf token")
 	}

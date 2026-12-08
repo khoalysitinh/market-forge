@@ -15,7 +15,6 @@ import (
 	"net/mail"
 	"strings"
 	"time"
-	"unicode/utf8"
 
 	"github.com/khoalysitinh/market-forge/backend/internal/platform/apperr"
 	"github.com/khoalysitinh/market-forge/backend/internal/platform/httpserver"
@@ -368,8 +367,8 @@ func (h *Handler) SignupSetPassword(w http.ResponseWriter, r *http.Request) {
 	if !h.allowAuthAttempt(w, r, "signup-password", 10, "", 0) {
 		return
 	}
-	if utf8.RuneCountInString(in.Password) < minPasswordLen || len(in.Password) > maxPasswordBytes {
-		httpserver.WriteError(w, r, ErrInvalidPassword)
+	if !validSignupPassword(in.Password) {
+		httpserver.WriteError(w, r, errInvalidSignupPassword)
 		return
 	}
 	cookie, err := r.Cookie(SignupCookieName)

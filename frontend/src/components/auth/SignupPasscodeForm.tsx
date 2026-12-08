@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from "react";
-import { signupButtonClass } from "./shared";
+import { startSignup, verifySignup, signupError } from "../../api/signup";
+import { navigateSignupStep, signupButtonClass } from "./shared";
 
 export function SignupPasscodeForm({ email }: { email: string }) {
   const [passcode, setPasscode] = useState("");
-  const [feedback, setFeedback] = useState<"invalid" | "preview" | null>(null);
-  const [secondsLeft, setSecondsLeft] = useState(30);
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState(60);
+  const [pending, setPending] = useState(false);
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
-  const hasError = feedback === "invalid";
+  const hasError = feedback !== null;
   const maskedEmail = email.slice(0, Math.min(2, email.indexOf("@"))) + "•••@gmail.com";
 
   useEffect(() => {
@@ -53,21 +55,26 @@ export function SignupPasscodeForm({ email }: { email: string }) {
     updatePasscode(pasted, index);
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (passcode.length !== 6 || !/^\d{6}$/.test(passcode)) {
-      setFeedback("invalid");
+      setFeedback("Nhập đủ 6 chữ số.");
       const firstEmptyIndex = passcode.split("").findIndex((digit) => !/\d/.test(digit));
       inputRefs.current[firstEmptyIndex < 0 ? 0 : firstEmptyIndex]?.focus();
       return;
     }
-    setFeedback("preview");
+    if (pending) return;
+    setPending(true); setFeedback(null);
+    try { const result = await verifySignup(passcode); navigateSignupStep(result.next_step); }
+    catch (error) { setFeedback(signupError(error)); }
+    finally { setPending(false); }
   }
 
   return <>
     <p className="mt-3 text-sm leading-relaxed text-tech-ice/75">
-      Nhập mã 6 chữ số cho <strong className="font-medium text-tech-ice">{maskedEmail}</strong>.
+      Nhập mã 6 chữ số cho <strong className="font-medium text-tech-ice">{email ? maskedEmail : "Gmail đã đăng ký"}</strong>.
     </p>
+    {!email && <p className="mt-3 text-sm leading-6 text-tech-ice/70">Bạn có thể nhập mã đã nhận. Nếu cần mã mới, chọn “Đổi email” bên dưới và nhập lại Gmail.</p>}
     <form onSubmit={submit} noValidate className="mt-7 space-y-5">
       <div className="grid gap-2">
         <span id="signup-passcode-label" className="text-sm font-medium">Mã xác nhận</span>
@@ -96,23 +103,23 @@ export function SignupPasscodeForm({ email }: { email: string }) {
             />
           ))}
         </div>
-        <p className="min-h-5 text-sm text-tech-ice/70" aria-live="polite">
+        <p className="min-h-5 text-sm text-tech-ice/70">
           Bạn chưa nhận được mã?{" "}
           {secondsLeft > 0 ? (
-            <span className="font-mono tabular-nums">Gửi lại sau 00:{String(secondsLeft).padStart(2, "0")}</span>
+            <span className="font-mono tabular-nums">Gửi lại sau {String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:{String(secondsLeft % 60).padStart(2, "0")}</span>
           ) : (
-            <button type="button" onClick={() => { setSecondsLeft(30); setFeedback(null); }} className="font-semibold text-tech-ice underline decoration-tech-blue underline-offset-4 hover:decoration-tech-ice focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tech-ice">
+            <button type="button" disabled={pending || !email} onClick={async () => { if (pending) return; setPending(true); try { await startSignup(email); setSecondsLeft(60); setPasscode(""); setFeedback(null); } catch (error) { setFeedback(signupError(error)); } finally { setPending(false); } }} className="font-semibold text-tech-ice underline decoration-tech-blue underline-offset-4 hover:decoration-tech-ice focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tech-ice">
               Gửi lại mã
             </button>
           )}
         </p>
         {feedback && (
           <p id="passcode-feedback" role={hasError ? "alert" : "status"} className="text-sm leading-relaxed text-tech-ice/85">
-            {hasError ? "Nhập đủ 6 chữ số." : "Tính năng gửi và xác thực mã Gmail sẽ được kết nối sau."}
+            {feedback}
           </p>
         )}
       </div>
-      <button type="submit" className={signupButtonClass}>Xác nhận</button>
+      <button type="submit" disabled={pending} className={signupButtonClass}>{pending ? "Đang xác nhận…" : "Xác nhận"}</button>
     </form>
   </>;
 }

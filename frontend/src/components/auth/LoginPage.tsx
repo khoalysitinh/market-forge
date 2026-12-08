@@ -1,4 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { ApiError } from "../../api/client";
+import { acceptSession, login } from "../../api/auth";
+import { getSignupStatus, startSignup, signupError } from "../../api/signup";
+import { finishLogin, getReturnTo } from "../../lib/authNavigation";
+import { navigateSignup, navigateSignupStep } from "./shared";
+import { useEffect, useState, type FormEvent } from "react";
 import { LoginProviders } from "./LoginProviders";
 
 type AuthStep = "identifier" | "password";
@@ -9,27 +14,35 @@ function isVietnamPhonePrefix(value: string): boolean {
 }
 
 export function LoginPage() {
+  const [checking, setChecking] = useState(true);
+  const [pending, setPending] = useState(false);
   const [step, setStep] = useState<AuthStep>("identifier");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    getSignupStatus(controller.signal).then(result => {
+      if (!controller.signal.aborted && result.next_step !== 'VERIFY_EMAIL') navigateSignupStep(result.next_step, true);
+    }).catch(() => { /* No usable signup session: keep the normal login form. */ }).finally(() => { if (!controller.signal.aborted) setChecking(false); });
+    return () => controller.abort();
+  }, []);
   const isVNPhone = isVietnamPhonePrefix(identifier.trim());
 
-  function goBack() {
-    if (window.history.length > 1) window.history.back();
-    else window.location.assign("/");
+  function goBack() { window.location.replace(getReturnTo()); }
+  function openSignup() { navigateSignup('/signup'); }
+  async function resumeSignup() {
+    if (pending || checking) return;
+    setPending(true); setMessage('');
+    try { const result = await startSignup(identifier.trim()); navigateSignupStep(result.next_step); }
+    catch (error) { setMessage(signupError(error)); }
+    finally { setPending(false); }
   }
 
-  function openSignup() {
-    const nextUrl = new URL(window.location.href);
-    nextUrl.hash = "/signup";
-    window.history.replaceState(window.history.state, "", nextUrl);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-  }
-
-  function handleContinue(event: FormEvent<HTMLFormElement>) {
+  async function handleContinue(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending || checking) return;
     setMessage("");
     if (step === "identifier") {
       const value = identifier.trim();
@@ -43,11 +56,17 @@ export function LoginPage() {
       setStep("password");
       return;
     }
-    if (password.length < 10) {
-      setMessage("Your password must be at least 10 characters.");
-      return;
-    }
-    setMessage("Sign-in is ready to connect to the Market Forge account service.");
+    if (!password) { setMessage('Enter your password.'); return; }
+    setPending(true);
+    try {
+      const result = await login({ identifier: identifier.trim(), password, ...(isVNPhone ? { country_code: 'VN' } : {}) });
+      setPassword('');
+      if ('next_step' in result) { navigateSignupStep(result.next_step); }
+      else { acceptSession(result); finishLogin(); }
+    } catch (error) {
+      setMessage(error instanceof ApiError && error.code === 'INVALID_CREDENTIALS'
+        ? 'Email/số điện thoại hoặc mật khẩu không đúng.' : signupError(error));
+    } finally { setPending(false); }
   }
 
   function providerNotice(provider: string) {
@@ -85,29 +104,31 @@ export function LoginPage() {
               <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{step === "password" ? "Enter your password" : "Log in to Market Forge"}</h2>
               <p className="mt-2 text-base leading-6 text-slate-500">{step === "password" ? identifier : "Continue with your email or phone number."}</p>
             </div>
-            {step === "password" && <button type="button" onClick={() => { setStep("identifier"); setPassword(""); setMessage(""); }} className="rounded-full px-3 py-2 text-xs font-semibold text-[#26658c] hover:bg-slate-100">Change</button>}
+            {step === "password" && <button type="button" disabled={pending || checking} onClick={() => { setStep("identifier"); setPassword(""); setMessage(""); }} className="rounded-full px-3 py-2 text-xs font-semibold text-[#26658c] hover:bg-slate-100">Change</button>}
           </div>
 
           {step === "identifier" && <LoginProviders onProviderClick={providerNotice} />}
 
-          <form onSubmit={handleContinue} className="mt-5 space-y-4" noValidate>
+          <form aria-busy={pending} onSubmit={handleContinue} className="mt-5 space-y-4" noValidate>
             {step === "identifier" ? <>
               <label htmlFor="auth-identifier" className="block text-sm font-medium text-slate-600">Email or phone number</label>
               <div className="flex h-16 items-center rounded-xl border border-transparent bg-slate-100 transition focus-within:border-[#54acbf] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#54acbf]/15">
                 {isVNPhone && <span className="shrink-0 pl-4 text-sm text-slate-500" aria-label="Việt Nam"><span aria-hidden="true">🇻🇳</span></span>}
-                <input id="auth-identifier" type="text" inputMode={isVNPhone ? "tel" : "email"} autoComplete="username" value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="Enter your email or phone number" className="h-full min-w-0 flex-1 rounded-xl bg-transparent px-4 text-base text-slate-950 outline-none placeholder:text-slate-400" />
+                <input id="auth-identifier" disabled={pending || checking} type="text" inputMode={isVNPhone ? "tel" : "email"} autoComplete="username" value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="Enter your email or phone number" className="h-full min-w-0 flex-1 rounded-xl bg-transparent px-4 text-base text-slate-950 outline-none placeholder:text-slate-400" />
               </div>
             </> : <>
               <label htmlFor="auth-password" className="block text-sm font-medium text-slate-600">Password</label>
               <div className="flex h-16 items-center rounded-xl border border-transparent bg-slate-100 transition focus-within:border-[#54acbf] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#54acbf]/15">
-                <input id="auth-password" type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter password (10+ characters)" className="h-full min-w-0 flex-1 rounded-xl bg-transparent px-4 text-base text-slate-950 outline-none placeholder:text-slate-400" />
+                <input id="auth-password" disabled={pending || checking} type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter password (10+ characters)" className="h-full min-w-0 flex-1 rounded-xl bg-transparent px-4 text-base text-slate-950 outline-none placeholder:text-slate-400" />
                 <button type="button" onClick={() => setShowPassword((shown) => !shown)} aria-label={showPassword ? "Hide password" : "Show password"} className="mr-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-500 hover:bg-slate-200">{showPassword ? "Hide" : "Show"}</button>
               </div>
               <button type="button" onClick={() => setMessage("Password recovery will be available when account services are connected.")} className="text-xs font-semibold text-[#26658c] hover:text-[#011c40]">Forgot password?</button>
             </>}
 
             {message && <p role="status" className="rounded-xl border border-[#54acbf]/25 bg-[#54acbf]/10 px-3 py-2.5 text-xs leading-5 text-[#023859]">{message}</p>}
-            <button type="submit" className="h-16 w-full rounded-full bg-[#54acbf] px-5 text-lg font-semibold text-[#00050d] transition hover:bg-[#a7ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26658c]">{step === "password" ? "Log in" : "Continue"}</button>
+            <button type="submit" disabled={pending || checking} className="h-16 w-full rounded-full bg-[#54acbf] px-5 text-lg font-semibold text-[#00050d] transition hover:bg-[#a7ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26658c]">{checking ? "Đang kiểm tra phiên…" : pending ? "Đang xử lý…" : step === "password" ? "Log in" : "Continue"}</button>
+            {identifier.trim().toLowerCase().endsWith('@gmail.com') && <button type="button" disabled={pending || checking} onClick={() => void resumeSignup()} className="min-h-11 text-sm font-semibold text-[#26658c] underline underline-offset-4">Tiếp tục đăng ký bằng mã Gmail</button>}
+            {isVNPhone && <p className="text-xs leading-5 text-slate-500">Số nội địa dùng mã Việt Nam +84. Quốc gia khác nhập số dạng +mã quốc gia. Chỉ đăng nhập được bằng số đã xác nhận SMS; nếu chưa xác nhận, hãy dùng email.</p>}
           </form>
 
           <p className="mt-7 text-center text-base text-slate-500">Don't have an account?{" "}<a href="#/signup" onClick={(event) => { event.preventDefault(); openSignup(); }} className="font-semibold text-[#26658c] hover:text-[#011c40]">Sign up</a></p>

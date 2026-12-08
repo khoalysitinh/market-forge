@@ -43,6 +43,11 @@ services:
       MF_LOG_LEVEL: ${MF_LOG_LEVEL:-info}
       MF_BINANCE_BASE_URL: ${MF_BINANCE_BASE_URL}
       MF_MARKETAUX_API_KEY: ${MF_MARKETAUX_API_KEY:-}
+      MF_SMTP_HOST: ${MF_SMTP_HOST:-smtp.gmail.com}
+      MF_SMTP_PORT: ${MF_SMTP_PORT:-587}
+      MF_SMTP_USERNAME: ${MF_SMTP_USERNAME:-}
+      MF_SMTP_APP_PASSWORD: ${MF_SMTP_APP_PASSWORD:-}
+      MF_SIGNUP_CODE_HMAC_SECRET: ${MF_SIGNUP_CODE_HMAC_SECRET:-}
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
@@ -64,7 +69,7 @@ services:
       - ./frontend:/app
       - web-node-modules:/app/node_modules # keep Linux node_modules out of your Windows folder
     ports:
-      - "127.0.0.1:5180:5180"
+      - "127.0.0.1:5181:5180"
     depends_on:
       api:
         condition: service_healthy

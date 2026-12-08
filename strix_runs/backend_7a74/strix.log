@@ -1,0 +1,1289 @@
+2026-12-05 22:50:02.451 INFO    backend_7a74 - strix.core.runner: Starting Strix scan backend_7a74 (image=ghcr.io/usestrix/strix-sandbox:1.4.2, max_turns=500, interactive=False, run_dir=C:\market-forge\strix_runs\backend_7a74)
+2026-12-05 22:50:02.452 INFO    backend_7a74 - strix.config.models: OpenAI API route for openai/deepseek-v4.1-flash: chat_completions
+2026-12-05 22:50:02.452 INFO    backend_7a74 - strix.core.runner: LLM model resolved: openai/deepseek-v4.1-flash
+2026-12-05 22:50:02.452 INFO    backend_7a74 - strix.core.runner: Bringing up sandbox session for scan backend_7a74
+2026-12-05 22:50:02.452 DEBUG   backend_7a74 - strix.runtime.backends: Selected sandbox backend: docker
+2026-12-05 22:50:02.453 INFO    backend_7a74 - strix.runtime.session_manager: Creating sandbox session for scan backend_7a74 (backend=docker, image=ghcr.io/usestrix/strix-sandbox:1.4.2)
+2026-12-05 22:50:02.658 DEBUG   backend_7a74 - strix.runtime.docker_client: Creating sandbox container: image=ghcr.io/usestrix/strix-sandbox:1.4.2 caps=['NET_ADMIN', 'NET_RAW'] exposed_ports=[48080]
+2026-12-05 22:50:03.138 INFO    backend_7a74 - strix.runtime.docker_client: Sandbox container created: id=5f1b880f31ae image=ghcr.io/usestrix/strix-sandbox:1.4.2
+2026-12-05 22:50:04.160 DEBUG   backend_7a74 - strix.runtime.session_manager: Caido host endpoint resolved: http://127.0.0.1:63319
+2026-12-05 22:50:04.160 INFO    backend_7a74 - strix.runtime.session_manager: Sandbox session for scan backend_7a74 ready and cached
+2026-12-05 22:50:04.160 INFO    backend_7a74 - strix.core.runner: Sandbox ready for scan backend_7a74
+2026-12-05 22:50:04.175 DEBUG   backend_7a74 - strix.skills: Loaded skill: scan_modes/quick -> quick
+2026-12-05 22:50:04.182 DEBUG   backend_7a74 - strix.skills: Loaded skill: tooling/agent_browser -> agent_browser
+2026-12-05 22:50:04.184 DEBUG   backend_7a74 - strix.skills: Loaded skill: tooling/python -> python
+2026-12-05 22:50:04.198 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/counterevidence -> counterevidence
+2026-12-05 22:50:04.209 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/severity_calibration -> severity_calibration
+2026-12-05 22:50:04.221 DEBUG   backend_7a74 - strix.skills: Loaded skill: coordination/root_agent -> root_agent
+2026-12-05 22:50:04.230 DEBUG   backend_7a74 - strix.skills: Loaded skill: coordination/source_aware_whitebox -> source_aware_whitebox
+2026-12-05 22:50:04.231 DEBUG   backend_7a74 - strix.skills: Loaded skill: custom/source_aware_sast -> source_aware_sast
+2026-12-05 22:50:04.243 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/source_aware_discovery -> source_aware_discovery
+2026-12-05 22:50:04.254 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/fix_verification -> fix_verification
+2026-12-05 22:50:04.255 DEBUG   backend_7a74 - strix.skills: load_skills: 10 skill(s) resolved
+2026-12-05 22:50:04.317 DEBUG   backend_7a74 - strix.agents.prompt: render_system_prompt: scan_mode=quick root=True whitebox=True skills=10 prompt_len=150263
+2026-12-05 22:50:04.317 INFO    backend_7a74 - strix.agents.factory: Built root agent 'Root Agent' (skills=0, tools=45, scan_mode=quick, whitebox=True)
+2026-12-05 22:50:04.317 INFO    backend_7a74 - strix.core.agents: agent.register 214e4022 (Root Agent) parent=-
+2026-12-05 22:50:04.346 INFO    backend_7a74 - strix.runtime.caido_bootstrap: Bootstrapping Caido client (host=http://127.0.0.1:63319, container=http://127.0.0.1:48080)
+2026-12-05 22:50:04.373 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-05 22:50:04.375 DEBUG   backend_7a74 - openai.agents: Setting current trace: no-op
+2026-12-05 22:50:04.375 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:04.394 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:04.395 DEBUG   backend_7a74 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-05 22:50:04.395 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:04.406 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:50:04.409 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:04.412 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:50:04.655 INFO    backend_7a74 - strix.runtime.caido_bootstrap: Caido project selected: 4d3ef538-c0db-483d-ba88-dba9219ee4cc
+2026-12-05 22:50:12.288 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=7859 ttft_ms=7635 req_bytes=288762 res_bytes=1324 finish=- in=69479 out=118 cached=4096 cost=- agent=214e4022 attempt=0
+2026-12-05 22:50:12.289 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:50:12.301 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:50:12.303 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:50:12.304 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:50:12.304 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:50:12.305 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:50:12.305 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:50:12.305 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:12.305 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:12.309 DEBUG   backend_7a74 - openai.agents: Invoking tool get_threat_model
+2026-12-05 22:50:12.311 DEBUG   backend_7a74 - openai.agents: Tool get_threat_model completed.
+2026-12-05 22:50:12.399 DEBUG   backend_7a74 - openai.agents: Turn 1 complete, next_step type=NextStepRunAgain
+2026-12-05 22:50:12.422 DEBUG   backend_7a74 - openai.agents: Starting turn 2, current_agent=Root Agent
+2026-12-05 22:50:12.422 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:12.424 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:50:12.426 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:12.428 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:50:18.461 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=6036 ttft_ms=5761 req_bytes=290567 res_bytes=1046 finish=- in=69789 out=100 cached=4224 cost=- agent=214e4022 attempt=0
+2026-12-05 22:50:18.462 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:50:18.474 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:50:18.476 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:50:18.477 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:50:18.478 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:50:18.478 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:50:18.479 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:18.539 DEBUG   backend_7a74 - openai.agents: Turn 2 complete, next_step type=NextStepRunAgain
+2026-12-05 22:50:18.555 DEBUG   backend_7a74 - openai.agents: Starting turn 3, current_agent=Root Agent
+2026-12-05 22:50:18.555 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:18.556 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:50:18.558 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:18.560 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:50:23.694 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=5137 ttft_ms=4880 req_bytes=291601 res_bytes=1086 finish=- in=69972 out=103 cached=69760 cost=- agent=214e4022 attempt=0
+2026-12-05 22:50:23.695 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:50:23.707 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:50:23.709 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:50:23.710 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:50:23.711 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:50:23.711 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:50:23.711 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:23.795 DEBUG   backend_7a74 - openai.agents: Turn 3 complete, next_step type=NextStepRunAgain
+2026-12-05 22:50:23.811 DEBUG   backend_7a74 - openai.agents: Starting turn 4, current_agent=Root Agent
+2026-12-05 22:50:23.811 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:23.812 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:50:23.814 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:23.816 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:50:28.441 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=4628 ttft_ms=4401 req_bytes=292674 res_bytes=1085 finish=- in=70146 out=104 cached=69888 cost=- agent=214e4022 attempt=0
+2026-12-05 22:50:28.441 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:50:28.454 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:50:28.456 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:50:28.457 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:50:28.458 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:50:28.458 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:50:28.458 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:28.627 DEBUG   backend_7a74 - openai.agents: Turn 4 complete, next_step type=NextStepRunAgain
+2026-12-05 22:50:28.641 DEBUG   backend_7a74 - openai.agents: Starting turn 5, current_agent=Root Agent
+2026-12-05 22:50:28.641 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:28.643 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:50:28.644 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:28.646 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:50:34.038 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=5395 ttft_ms=5149 req_bytes=294301 res_bytes=1129 finish=- in=70542 out=140 cached=69376 cost=- agent=214e4022 attempt=0
+2026-12-05 22:50:34.039 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:50:34.052 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:50:34.054 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:50:34.055 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:50:34.056 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:50:34.056 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:50:34.057 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:34.316 DEBUG   backend_7a74 - openai.agents: Turn 5 complete, next_step type=NextStepRunAgain
+2026-12-05 22:50:34.339 DEBUG   backend_7a74 - openai.agents: Starting turn 6, current_agent=Root Agent
+2026-12-05 22:50:34.339 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:34.340 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:50:34.342 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:34.344 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:50:40.835 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=6493 ttft_ms=5899 req_bytes=297485 res_bytes=1642 finish=- in=71400 out=171 cached=70528 cost=- agent=214e4022 attempt=0
+2026-12-05 22:50:40.835 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:50:40.847 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:50:40.849 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:50:40.850 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:50:40.850 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:50:40.851 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:50:40.851 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:41.198 DEBUG   backend_7a74 - openai.agents: Turn 6 complete, next_step type=NextStepRunAgain
+2026-12-05 22:50:41.215 DEBUG   backend_7a74 - openai.agents: Starting turn 7, current_agent=Root Agent
+2026-12-05 22:50:41.215 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:41.216 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:50:41.218 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:41.220 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:50:47.589 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=6372 ttft_ms=- req_bytes=299602 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=214e4022 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051550476152157968268d9d6kA0CC6A7)', 'type': 'new_api_error'}}
+2026-12-05 22:50:47.590 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 22:50:49.596 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:49.598 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:50:49.940 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=345 ttft_ms=- req_bytes=299602 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=214e4022 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051550499642286508268d9d69pA4jRIJ)', 'type': 'new_api_error'}}
+2026-12-05 22:50:49.940 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 22:50:53.957 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:50:53.959 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:50:54.331 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=374 ttft_ms=- req_bytes=299602 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=214e4022 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051550543484033728268d9d6VLVvtQmv)', 'type': 'new_api_error'}}
+2026-12-05 22:50:54.331 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 8.0s (attempt 3/5).
+2026-12-05 22:51:02.345 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:02.347 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:51:08.047 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=5703 ttft_ms=5047 req_bytes=299602 res_bytes=1855 finish=- in=71720 out=184 cached=71296 cost=- agent=214e4022 attempt=0
+2026-12-05 22:51:08.047 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:51:08.061 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:51:08.065 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:51:08.067 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:51:08.068 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:51:08.069 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:51:08.069 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:51:08.071 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:08.253 DEBUG   backend_7a74 - openai.agents: Turn 7 complete, next_step type=NextStepRunAgain
+2026-12-05 22:51:08.270 DEBUG   backend_7a74 - openai.agents: Starting turn 8, current_agent=Root Agent
+2026-12-05 22:51:08.270 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:08.272 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:51:08.274 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:08.278 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:51:16.097 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=7824 ttft_ms=7045 req_bytes=325093 res_bytes=1696 finish=- in=79395 out=187 cached=70144 cost=- agent=214e4022 attempt=0
+2026-12-05 22:51:16.098 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:51:16.138 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:51:16.144 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:51:16.149 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:51:16.150 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:51:16.150 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:51:16.150 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:51:16.151 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:16.373 DEBUG   backend_7a74 - openai.agents: Turn 8 complete, next_step type=NextStepRunAgain
+2026-12-05 22:51:16.400 DEBUG   backend_7a74 - openai.agents: Starting turn 9, current_agent=Root Agent
+2026-12-05 22:51:16.400 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:16.402 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:51:16.407 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:16.411 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:51:25.545 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=9140 ttft_ms=5812 req_bytes=362372 res_bytes=6103 finish=- in=90585 out=800 cached=71680 cost=- agent=214e4022 attempt=0
+2026-12-05 22:51:25.545 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:51:25.579 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:51:25.586 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:51:25.592 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:51:25.593 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:51:25.593 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:51:25.595 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:25.775 DEBUG   backend_7a74 - openai.agents: Turn 9 complete, next_step type=NextStepRunAgain
+2026-12-05 22:51:25.799 DEBUG   backend_7a74 - openai.agents: Starting turn 10, current_agent=Root Agent
+2026-12-05 22:51:25.799 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:25.801 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:51:25.806 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:25.809 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:51:35.310 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=9507 ttft_ms=5524 req_bytes=379975 res_bytes=6383 finish=- in=94346 out=740 cached=90496 cost=- agent=214e4022 attempt=0
+2026-12-05 22:51:35.311 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:51:35.343 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:51:35.349 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:51:35.353 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:51:35.354 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:51:35.354 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:51:35.354 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:51:35.356 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:35.538 DEBUG   backend_7a74 - openai.agents: Turn 10 complete, next_step type=NextStepRunAgain
+2026-12-05 22:51:35.570 DEBUG   backend_7a74 - openai.agents: Starting turn 11, current_agent=Root Agent
+2026-12-05 22:51:35.571 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:35.573 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:51:35.578 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:35.582 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:51:54.514 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=18940 ttft_ms=7167 req_bytes=397260 res_bytes=18692 finish=- in=97992 out=2220 cached=94336 cost=- agent=214e4022 attempt=0
+2026-12-05 22:51:54.514 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:51:54.530 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:51:54.533 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:51:54.534 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:51:54.535 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:51:54.535 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:51:54.535 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:51:54.535 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:51:54.536 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:54.536 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:54.745 DEBUG   backend_7a74 - openai.agents: Turn 11 complete, next_step type=NextStepRunAgain
+2026-12-05 22:51:54.763 DEBUG   backend_7a74 - openai.agents: Starting turn 12, current_agent=Root Agent
+2026-12-05 22:51:54.763 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:54.764 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:51:54.767 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:51:54.770 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:52:11.961 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=17195 ttft_ms=7629 req_bytes=431077 res_bytes=15661 finish=- in=102981 out=1949 cached=97920 cost=- agent=214e4022 attempt=0
+2026-12-05 22:52:11.961 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:52:12.002 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:52:12.007 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:52:12.010 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:52:12.011 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:52:12.011 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:52:12.011 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:52:12.011 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:52:12.013 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:52:12.013 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:52:12.390 DEBUG   backend_7a74 - openai.agents: Turn 12 complete, next_step type=NextStepRunAgain
+2026-12-05 22:52:12.411 DEBUG   backend_7a74 - openai.agents: Starting turn 13, current_agent=Root Agent
+2026-12-05 22:52:12.411 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:52:12.414 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:52:12.419 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:52:12.422 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:52:36.504 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=24088 ttft_ms=6810 req_bytes=472327 res_bytes=26239 finish=- in=111898 out=3241 cached=102912 cost=- agent=214e4022 attempt=0
+2026-12-05 22:52:36.504 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:52:36.542 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:52:36.546 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:52:36.549 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:52:36.550 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:52:36.551 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:52:36.551 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:52:36.551 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:52:36.552 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:52:36.552 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:52:36.817 DEBUG   backend_7a74 - openai.agents: Turn 13 complete, next_step type=NextStepRunAgain
+2026-12-05 22:52:36.840 DEBUG   backend_7a74 - openai.agents: Starting turn 14, current_agent=Root Agent
+2026-12-05 22:52:36.840 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:52:36.843 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:52:36.849 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:52:36.852 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:53:04.555 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=27711 ttft_ms=5507 req_bytes=504776 res_bytes=34372 finish=- in=114213 out=4096 cached=111872 cost=- agent=214e4022 attempt=0
+2026-12-05 22:53:04.555 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:53:04.597 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:53:04.602 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:53:04.604 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:53:04.605 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:53:04.607 DEBUG   backend_7a74 - openai.agents: Turn 14 complete, next_step type=NextStepFinalOutput
+2026-12-05 22:53:04.623 DEBUG   backend_7a74 - openai.agents: Resetting current trace
+2026-12-05 22:53:04.627 WARNING backend_7a74 - strix.core.execution: agent 214e4022 ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (1/500): <empty>
+2026-12-05 22:53:04.666 DEBUG   backend_7a74 - strix.llm.context_budget: No LiteLLM model info for 'openai/deepseek-v4.1-flash'; using configured fallbacks
+2026-12-05 22:53:05.611 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating trace
+2026-12-05 22:53:05.614 DEBUG   backend_7a74 - openai.agents: Setting current trace: no-op
+2026-12-05 22:53:05.614 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:05.642 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:05.642 DEBUG   backend_7a74 - openai.agents: Starting turn 1, current_agent=Root Agent
+2026-12-05 22:53:05.642 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:05.646 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:53:05.652 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:05.656 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:53:33.490 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=27842 ttft_ms=5945 req_bytes=539208 res_bytes=30012 finish=- in=114293 out=4096 cached=114176 cost=- agent=214e4022 attempt=0
+2026-12-05 22:53:33.491 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:53:33.540 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:53:33.545 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:53:33.548 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:53:33.549 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:53:33.550 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:53:33.550 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:53:33.551 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:33.552 DEBUG   backend_7a74 - strix.agents.factory: Tool save_threat_model got malformed arguments; asking the model to re-issue
+2026-12-05 22:53:33.553 DEBUG   backend_7a74 - openai.agents: Turn 1 complete, next_step type=NextStepRunAgain
+2026-12-05 22:53:33.579 DEBUG   backend_7a74 - openai.agents: Starting turn 2, current_agent=Root Agent
+2026-12-05 22:53:33.580 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:33.583 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:53:33.589 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:33.593 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:53:49.761 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=16176 ttft_ms=8075 req_bytes=569347 res_bytes=9002 finish=- in=115652 out=2118 cached=79360 cost=- agent=214e4022 attempt=0
+2026-12-05 22:53:49.761 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:53:49.776 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:53:49.785 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:53:49.789 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:53:49.790 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:53:49.790 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:53:49.791 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:49.792 DEBUG   backend_7a74 - openai.agents: Invoking tool save_threat_model
+2026-12-05 22:53:49.799 DEBUG   backend_7a74 - openai.agents: Tool save_threat_model completed.
+2026-12-05 22:53:49.800 DEBUG   backend_7a74 - openai.agents: Turn 2 complete, next_step type=NextStepRunAgain
+2026-12-05 22:53:49.823 DEBUG   backend_7a74 - openai.agents: Starting turn 3, current_agent=Root Agent
+2026-12-05 22:53:49.823 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:49.827 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:53:49.833 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:49.837 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:53:59.106 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=9278 ttft_ms=7449 req_bytes=578320 res_bytes=3176 finish=- in=117835 out=508 cached=114176 cost=- agent=214e4022 attempt=0
+2026-12-05 22:53:59.107 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:53:59.144 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:53:59.148 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:53:59.151 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:53:59.152 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:53:59.152 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:53:59.152 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:53:59.154 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:59.154 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:59.156 DEBUG   backend_7a74 - openai.agents: Invoking tool create_todo
+2026-12-05 22:53:59.159 DEBUG   backend_7a74 - openai.agents: Tool create_todo completed.
+2026-12-05 22:53:59.415 DEBUG   backend_7a74 - openai.agents: Turn 3 complete, next_step type=NextStepRunAgain
+2026-12-05 22:53:59.438 DEBUG   backend_7a74 - openai.agents: Starting turn 4, current_agent=Root Agent
+2026-12-05 22:53:59.438 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:59.442 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:53:59.448 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:53:59.452 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:54:09.265 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=9822 ttft_ms=7003 req_bytes=586022 res_bytes=4685 finish=- in=119773 out=500 cached=117760 cost=- agent=214e4022 attempt=0
+2026-12-05 22:54:09.266 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:54:09.310 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:54:09.316 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:54:09.319 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:54:09.320 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:54:09.320 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:54:09.321 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:54:09.322 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:54:09.897 DEBUG   backend_7a74 - openai.agents: Turn 4 complete, next_step type=NextStepRunAgain
+2026-12-05 22:54:09.917 DEBUG   backend_7a74 - openai.agents: Starting turn 5, current_agent=Root Agent
+2026-12-05 22:54:09.918 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:54:09.921 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:54:09.928 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:54:09.932 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:54:21.654 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=11731 ttft_ms=7608 req_bytes=590696 res_bytes=6272 finish=- in=120052 out=762 cached=119680 cost=- agent=214e4022 attempt=0
+2026-12-05 22:54:21.655 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:54:21.694 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:54:21.699 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:54:21.702 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:54:21.703 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:54:21.703 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:54:21.703 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:54:21.705 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:54:51.728 DEBUG   backend_7a74 - openai.agents: Turn 5 complete, next_step type=NextStepRunAgain
+2026-12-05 22:54:51.752 DEBUG   backend_7a74 - openai.agents: Starting turn 6, current_agent=Root Agent
+2026-12-05 22:54:51.752 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:54:51.756 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:54:51.762 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:54:51.766 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:54:57.898 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=6140 ttft_ms=5894 req_bytes=596795 res_bytes=659 finish=- in=120298 out=76 cached=119936 cost=- agent=214e4022 attempt=0
+2026-12-05 22:54:57.899 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:54:57.917 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:54:57.920 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:54:57.922 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:54:57.923 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:54:57.924 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:06.869 DEBUG   backend_7a74 - openai.agents: Turn 6 complete, next_step type=NextStepRunAgain
+2026-12-05 22:55:06.900 DEBUG   backend_7a74 - openai.agents: Starting turn 7, current_agent=Root Agent
+2026-12-05 22:55:06.900 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:06.902 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:55:06.906 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:06.908 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:55:13.372 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=6468 ttft_ms=6187 req_bytes=597504 res_bytes=1779 finish=- in=120493 out=240 cached=115584 cost=- agent=214e4022 attempt=0
+2026-12-05 22:55:13.372 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:55:13.412 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:55:13.417 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:55:13.419 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:55:13.421 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:55:13.421 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:55:13.421 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:55:13.422 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:25.631 DEBUG   backend_7a74 - openai.agents: Turn 7 complete, next_step type=NextStepRunAgain
+2026-12-05 22:55:25.670 DEBUG   backend_7a74 - openai.agents: Starting turn 8, current_agent=Root Agent
+2026-12-05 22:55:25.670 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:25.674 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:55:25.681 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:25.685 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:55:33.541 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=7866 ttft_ms=7136 req_bytes=599135 res_bytes=1367 finish=- in=120764 out=312 cached=120192 cost=- agent=214e4022 attempt=0
+2026-12-05 22:55:33.542 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:55:33.582 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:55:33.587 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:55:33.590 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:55:33.591 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:55:33.593 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:33.821 DEBUG   backend_7a74 - openai.agents: Turn 8 complete, next_step type=NextStepRunAgain
+2026-12-05 22:55:33.848 DEBUG   backend_7a74 - openai.agents: Starting turn 9, current_agent=Root Agent
+2026-12-05 22:55:33.848 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:33.851 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:55:33.861 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:33.865 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:55:44.910 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=11056 ttft_ms=7519 req_bytes=600399 res_bytes=6145 finish=- in=121141 out=695 cached=120704 cost=- agent=214e4022 attempt=0
+2026-12-05 22:55:44.910 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:55:44.929 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:55:44.931 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:55:44.932 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:55:44.933 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:55:44.933 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:55:44.933 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:55:44.934 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:45.103 DEBUG   backend_7a74 - openai.agents: Turn 9 complete, next_step type=NextStepRunAgain
+2026-12-05 22:55:45.132 DEBUG   backend_7a74 - openai.agents: Starting turn 10, current_agent=Root Agent
+2026-12-05 22:55:45.132 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:45.134 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:55:45.139 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:55:45.141 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:00.594 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=15458 ttft_ms=9335 req_bytes=615524 res_bytes=10664 finish=- in=124254 out=1217 cached=121088 cost=- agent=214e4022 attempt=0
+2026-12-05 22:56:00.594 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:56:00.607 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:56:00.614 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:56:00.615 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:56:00.616 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:56:00.616 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:56:00.616 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:00.617 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:00.841 DEBUG   backend_7a74 - openai.agents: Turn 10 complete, next_step type=NextStepRunAgain
+2026-12-05 22:56:00.863 DEBUG   backend_7a74 - openai.agents: Starting turn 11, current_agent=Root Agent
+2026-12-05 22:56:00.863 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:00.867 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:00.874 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:00.878 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:08.848 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=7980 ttft_ms=7354 req_bytes=626247 res_bytes=2394 finish=- in=124597 out=363 cached=124160 cost=- agent=214e4022 attempt=0
+2026-12-05 22:56:08.849 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:56:08.861 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:56:08.863 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:56:08.864 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:56:08.864 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:56:08.865 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:08.865 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:09.033 DEBUG   backend_7a74 - openai.agents: Turn 11 complete, next_step type=NextStepRunAgain
+2026-12-05 22:56:09.047 DEBUG   backend_7a74 - openai.agents: Starting turn 12, current_agent=Root Agent
+2026-12-05 22:56:09.048 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:09.050 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:09.054 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:09.057 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:20.996 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=11945 ttft_ms=8772 req_bytes=628638 res_bytes=2993 finish=- in=124904 out=771 cached=124544 cost=- agent=214e4022 attempt=0
+2026-12-05 22:56:20.996 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:56:21.008 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:56:21.010 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:56:21.011 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:56:21.012 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:21.013 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:21.014 DEBUG   backend_7a74 - openai.agents: Invoking tool create_note
+2026-12-05 22:56:21.022 DEBUG   backend_7a74 - openai.agents: Tool create_note completed.
+2026-12-05 22:56:21.022 DEBUG   backend_7a74 - openai.agents: Turn 12 complete, next_step type=NextStepRunAgain
+2026-12-05 22:56:21.044 DEBUG   backend_7a74 - openai.agents: Starting turn 13, current_agent=Root Agent
+2026-12-05 22:56:21.044 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:21.046 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:21.051 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:21.053 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:29.447 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8399 ttft_ms=8345 req_bytes=631513 res_bytes=600 finish=- in=125726 out=24 cached=124800 cost=- agent=214e4022 attempt=0
+2026-12-05 22:56:29.447 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:56:29.460 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:56:29.463 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:56:29.464 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:56:29.465 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:29.466 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:29.467 DEBUG   backend_7a74 - openai.agents: Invoking tool view_agent_graph
+2026-12-05 22:56:29.468 DEBUG   backend_7a74 - openai.agents: Tool view_agent_graph completed.
+2026-12-05 22:56:29.469 DEBUG   backend_7a74 - openai.agents: Turn 13 complete, next_step type=NextStepRunAgain
+2026-12-05 22:56:29.483 DEBUG   backend_7a74 - openai.agents: Starting turn 14, current_agent=Root Agent
+2026-12-05 22:56:29.484 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:29.486 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:29.490 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:29.492 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:49.343 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=19856 ttft_ms=7078 req_bytes=632072 res_bytes=11399 finish=- in=125845 out=2530 cached=125696 cost=- agent=214e4022 attempt=0
+2026-12-05 22:56:49.343 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:56:49.357 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 1 gap(s))
+2026-12-05 22:56:49.359 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:56:49.360 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:56:49.361 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:56:49.361 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:49.361 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:49.362 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.362 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.363 DEBUG   backend_7a74 - openai.agents: Invoking tool create_agent
+2026-12-05 22:56:49.371 DEBUG   backend_7a74 - strix.skills: Loaded skill: source_aware_sast -> source_aware_sast
+2026-12-05 22:56:49.373 DEBUG   backend_7a74 - strix.skills: Loaded skill: mass_assignment -> mass_assignment
+2026-12-05 22:56:49.375 DEBUG   backend_7a74 - strix.skills: Loaded skill: authentication_jwt -> authentication_jwt
+2026-12-05 22:56:49.376 DEBUG   backend_7a74 - strix.skills: Loaded skill: business_logic -> business_logic
+2026-12-05 22:56:49.377 DEBUG   backend_7a74 - strix.skills: Loaded skill: scan_modes/quick -> quick
+2026-12-05 22:56:49.380 DEBUG   backend_7a74 - strix.skills: Loaded skill: tooling/agent_browser -> agent_browser
+2026-12-05 22:56:49.381 DEBUG   backend_7a74 - strix.skills: Loaded skill: tooling/python -> python
+2026-12-05 22:56:49.384 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/counterevidence -> counterevidence
+2026-12-05 22:56:49.385 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/severity_calibration -> severity_calibration
+2026-12-05 22:56:49.386 DEBUG   backend_7a74 - strix.skills: Loaded skill: coordination/source_aware_whitebox -> source_aware_whitebox
+2026-12-05 22:56:49.386 DEBUG   backend_7a74 - strix.skills: Loaded skill: custom/source_aware_sast -> source_aware_sast
+2026-12-05 22:56:49.389 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/source_aware_discovery -> source_aware_discovery
+2026-12-05 22:56:49.390 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/fix_verification -> fix_verification
+2026-12-05 22:56:49.390 DEBUG   backend_7a74 - strix.skills: load_skills: 12 skill(s) resolved
+2026-12-05 22:56:49.415 DEBUG   backend_7a74 - strix.agents.prompt: render_system_prompt: scan_mode=quick root=False whitebox=True skills=12 prompt_len=165728
+2026-12-05 22:56:49.415 INFO    backend_7a74 - strix.agents.factory: Built child agent 'Signup Flow &amp; OTP Tester' (skills=4, tools=45, scan_mode=quick, whitebox=True)
+2026-12-05 22:56:49.415 INFO    backend_7a74 - strix.core.agents: agent.register 26e010ed (Signup Flow &amp; OTP Tester) parent=214e4022
+2026-12-05 22:56:49.424 INFO    backend_7a74 - strix.tools.agents_graph.tools: create_agent: spawned 26e010ed (Signup Flow &amp; OTP Tester) parent=214e4022 skills=4 task_len=4490
+2026-12-05 22:56:49.424 DEBUG   backend_7a74 - openai.agents: Tool create_agent completed.
+2026-12-05 22:56:49.424 DEBUG   backend_7a74 - openai.agents: Invoking tool create_agent
+2026-12-05 22:56:49.429 DEBUG   backend_7a74 - strix.skills: Loaded skill: source_aware_sast -> source_aware_sast
+2026-12-05 22:56:49.430 DEBUG   backend_7a74 - strix.skills: Loaded skill: idor -> idor
+2026-12-05 22:56:49.432 DEBUG   backend_7a74 - strix.skills: Loaded skill: csrf -> csrf
+2026-12-05 22:56:49.433 DEBUG   backend_7a74 - strix.skills: Loaded skill: information_disclosure -> information_disclosure
+2026-12-05 22:56:49.435 DEBUG   backend_7a74 - strix.skills: Loaded skill: sql_injection -> sql_injection
+2026-12-05 22:56:49.436 DEBUG   backend_7a74 - strix.skills: Loaded skill: scan_modes/quick -> quick
+2026-12-05 22:56:49.439 DEBUG   backend_7a74 - strix.skills: Loaded skill: tooling/agent_browser -> agent_browser
+2026-12-05 22:56:49.439 DEBUG   backend_7a74 - strix.skills: Loaded skill: tooling/python -> python
+2026-12-05 22:56:49.441 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/counterevidence -> counterevidence
+2026-12-05 22:56:49.442 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/severity_calibration -> severity_calibration
+2026-12-05 22:56:49.443 DEBUG   backend_7a74 - strix.skills: Loaded skill: coordination/source_aware_whitebox -> source_aware_whitebox
+2026-12-05 22:56:49.443 DEBUG   backend_7a74 - strix.skills: Loaded skill: custom/source_aware_sast -> source_aware_sast
+2026-12-05 22:56:49.445 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/source_aware_discovery -> source_aware_discovery
+2026-12-05 22:56:49.446 DEBUG   backend_7a74 - strix.skills: Loaded skill: analysis/fix_verification -> fix_verification
+2026-12-05 22:56:49.446 DEBUG   backend_7a74 - strix.skills: load_skills: 13 skill(s) resolved
+2026-12-05 22:56:49.471 DEBUG   backend_7a74 - strix.agents.prompt: render_system_prompt: scan_mode=quick root=False whitebox=True skills=13 prompt_len=179049
+2026-12-05 22:56:49.471 INFO    backend_7a74 - strix.agents.factory: Built child agent 'Login Session &amp; Leakage Tester' (skills=5, tools=45, scan_mode=quick, whitebox=True)
+2026-12-05 22:56:49.471 INFO    backend_7a74 - strix.core.agents: agent.register 77f2b7c7 (Login Session &amp; Leakage Tester) parent=214e4022
+2026-12-05 22:56:49.478 INFO    backend_7a74 - strix.tools.agents_graph.tools: create_agent: spawned 77f2b7c7 (Login Session &amp; Leakage Tester) parent=214e4022 skills=5 task_len=5180
+2026-12-05 22:56:49.478 DEBUG   backend_7a74 - openai.agents: Tool create_agent completed.
+2026-12-05 22:56:49.479 DEBUG   backend_7a74 - openai.agents: Turn 14 complete, next_step type=NextStepRunAgain
+2026-12-05 22:56:49.498 DEBUG   backend_7a74 - openai.agents: Starting turn 15, current_agent=Root Agent
+2026-12-05 22:56:49.498 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.501 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:49.505 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.508 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:49.551 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.555 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.578 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.578 DEBUG   backend_7a74 - openai.agents: Starting turn 1, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 22:56:49.578 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.578 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.578 DEBUG   backend_7a74 - openai.agents: Starting turn 1, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:56:49.578 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.580 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:49.583 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.585 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:49.591 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:49.594 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:49.596 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:57.774 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8182 ttft_ms=7951 req_bytes=586084 res_bytes=1268 finish=- in=153354 out=135 cached=2048 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:56:57.775 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:56:57.805 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:56:57.806 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:56:57.808 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:56:57.817 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:56:57.817 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:57.817 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:57.818 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:57.818 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:57.818 DEBUG   backend_7a74 - openai.agents: Invoking tool get_threat_model
+2026-12-05 22:56:57.819 DEBUG   backend_7a74 - openai.agents: Invoking tool list_notes
+2026-12-05 22:56:57.822 DEBUG   backend_7a74 - openai.agents: Tool list_notes completed.
+2026-12-05 22:56:57.823 DEBUG   backend_7a74 - openai.agents: Tool get_threat_model completed.
+2026-12-05 22:56:57.823 DEBUG   backend_7a74 - openai.agents: Turn 1 complete, next_step type=NextStepRunAgain
+2026-12-05 22:56:57.838 DEBUG   backend_7a74 - openai.agents: Starting turn 2, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:56:57.838 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:57.839 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:57.843 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:57.844 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:58.218 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8637 ttft_ms=8631 req_bytes=571818 res_bytes=1333 finish=- in=149804 out=146 cached=3456 cost=- agent=26e010ed attempt=0
+2026-12-05 22:56:58.218 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:56:58.231 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:56:58.233 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:56:58.234 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:56:58.235 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:56:58.235 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:58.235 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:58.236 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:58.236 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:58.236 DEBUG   backend_7a74 - openai.agents: Invoking tool get_threat_model
+2026-12-05 22:56:58.236 DEBUG   backend_7a74 - openai.agents: Invoking tool list_notes
+2026-12-05 22:56:58.237 DEBUG   backend_7a74 - openai.agents: Tool list_notes completed.
+2026-12-05 22:56:58.238 DEBUG   backend_7a74 - openai.agents: Tool get_threat_model completed.
+2026-12-05 22:56:58.238 DEBUG   backend_7a74 - openai.agents: Turn 1 complete, next_step type=NextStepRunAgain
+2026-12-05 22:56:58.259 DEBUG   backend_7a74 - openai.agents: Starting turn 2, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 22:56:58.259 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:58.260 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:58.264 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:58.266 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:56:58.359 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8857 ttft_ms=7036 req_bytes=643709 res_bytes=3718 finish=- in=128539 out=373 cached=125824 cost=- agent=214e4022 attempt=0
+2026-12-05 22:56:58.359 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:56:58.372 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:56:58.375 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:56:58.376 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:56:58.377 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:56:58.377 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:56:58.377 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:56:58.377 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:58.555 DEBUG   backend_7a74 - openai.agents: Turn 15 complete, next_step type=NextStepRunAgain
+2026-12-05 22:56:58.571 DEBUG   backend_7a74 - openai.agents: Starting turn 16, current_agent=Root Agent
+2026-12-05 22:56:58.571 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:58.573 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:56:58.578 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:56:58.581 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:05.553 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=7292 ttft_ms=- req_bytes=583785 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557055833204348268d9d63aRXtNdV)', 'type': 'new_api_error'}}
+2026-12-05 22:57:05.554 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 22:57:05.609 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=7035 ttft_ms=- req_bytes=647557 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=214e4022 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557056368884828268d9d63te3UWCj)', 'type': 'new_api_error'}}
+2026-12-05 22:57:05.610 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 22:57:07.566 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:07.568 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:07.629 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:07.631 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:08.453 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=827 ttft_ms=- req_bytes=647557 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=214e4022 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557084785498818268d9d6OMSKcp0E)', 'type': 'new_api_error'}}
+2026-12-05 22:57:08.453 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 22:57:08.553 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=990 ttft_ms=- req_bytes=583785 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557085830265638268d9d6vJjwHs1x)', 'type': 'new_api_error'}}
+2026-12-05 22:57:08.553 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 22:57:09.165 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=11325 ttft_ms=10169 req_bytes=597987 res_bytes=2457 finish=- in=156542 out=289 cached=153344 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:57:09.166 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:57:09.178 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:57:09.180 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:57:09.181 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:57:09.182 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:57:09.182 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:57:09.182 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:57:09.183 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:09.357 DEBUG   backend_7a74 - openai.agents: Turn 2 complete, next_step type=NextStepRunAgain
+2026-12-05 22:57:09.377 DEBUG   backend_7a74 - openai.agents: Starting turn 3, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:57:09.377 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:09.378 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:57:09.382 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:09.384 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:12.463 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:12.466 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:12.572 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:12.574 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:13.375 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=915 ttft_ms=- req_bytes=647557 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=214e4022 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557134007560348268d9d6YGgy9n0J)', 'type': 'new_api_error'}}
+2026-12-05 22:57:13.376 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 8.0s (attempt 3/5).
+2026-12-05 22:57:14.920 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=2351 ttft_ms=- req_bytes=583785 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557149459305438268d9d6SChZWVM9)', 'type': 'new_api_error'}}
+2026-12-05 22:57:14.920 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 8.0s (attempt 3/5).
+2026-12-05 22:57:15.853 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=6474 ttft_ms=5439 req_bytes=600586 res_bytes=2371 finish=- in=156895 out=333 cached=156416 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:57:15.853 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:57:15.868 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:57:15.871 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:57:15.872 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:57:15.873 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:57:15.873 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:57:15.873 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:57:15.873 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:57:15.874 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:15.874 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:21.398 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:21.403 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:22.931 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:22.933 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:24.026 DEBUG   backend_7a74 - openai.agents: Turn 3 complete, next_step type=NextStepRunAgain
+2026-12-05 22:57:24.042 DEBUG   backend_7a74 - openai.agents: Starting turn 4, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:57:24.042 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:24.043 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:57:24.046 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:24.048 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:25.087 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=2161 ttft_ms=- req_bytes=583785 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557251147187728268d9d6nTgnjvIj)', 'type': 'new_api_error'}}
+2026-12-05 22:57:25.087 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 16.0s (attempt 4/5).
+2026-12-05 22:57:29.719 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8327 ttft_ms=7275 req_bytes=647557 res_bytes=2794 finish=- in=128815 out=256 cached=120448 cost=- agent=214e4022 attempt=0
+2026-12-05 22:57:29.719 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:57:29.733 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:57:29.735 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:57:29.737 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:57:29.737 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:57:29.738 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:57:29.738 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:57:29.738 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:29.739 DEBUG   backend_7a74 - openai.agents: Invoking tool wait_for_agents
+2026-12-05 22:57:29.740 INFO    backend_7a74 - strix.core.agents: agent.status 214e4022=waiting
+2026-12-05 22:57:30.574 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=6530 ttft_ms=- req_bytes=612197 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557305993375808268d9d6jLPA4NJq)', 'type': 'new_api_error'}}
+2026-12-05 22:57:30.574 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 22:57:32.583 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:32.585 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:38.958 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=6378 ttft_ms=4885 req_bytes=612197 res_bytes=2258 finish=- in=160060 out=256 cached=156800 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:57:38.959 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:57:38.983 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:57:38.985 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:57:38.987 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:57:38.987 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:57:38.987 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:57:38.988 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:39.147 DEBUG   backend_7a74 - openai.agents: Turn 4 complete, next_step type=NextStepRunAgain
+2026-12-05 22:57:39.161 DEBUG   backend_7a74 - openai.agents: Starting turn 5, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:57:39.161 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:39.162 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:57:39.166 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:39.168 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:41.104 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:41.106 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:43.178 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=2077 ttft_ms=- req_bytes=583785 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557432024544508268d9d6Nb0wdEie)', 'type': 'new_api_error'}}
+2026-12-05 22:57:43.178 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 32.0s (attempt 5/5).
+2026-12-05 22:57:45.463 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=6299 ttft_ms=- req_bytes=615559 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557454892628688268d9d6AyIasmJL)', 'type': 'new_api_error'}}
+2026-12-05 22:57:45.463 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 22:57:47.481 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:47.483 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:48.172 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=693 ttft_ms=- req_bytes=615559 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051557481992436188268d9d61XonLv7g)', 'type': 'new_api_error'}}
+2026-12-05 22:57:48.172 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 22:57:52.186 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:52.188 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:57:59.191 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=7008 ttft_ms=6610 req_bytes=615559 res_bytes=1140 finish=- in=160606 out=147 cached=160000 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:57:59.192 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:57:59.206 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:57:59.208 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:57:59.209 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:57:59.210 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:57:59.210 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:57:59.211 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:59.897 DEBUG   backend_7a74 - openai.agents: Turn 5 complete, next_step type=NextStepRunAgain
+2026-12-05 22:57:59.915 DEBUG   backend_7a74 - openai.agents: Starting turn 6, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:57:59.916 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:59.917 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:57:59.920 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:57:59.923 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:58:09.230 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=9312 ttft_ms=8304 req_bytes=617541 res_bytes=2245 finish=- in=161106 out=244 cached=160512 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:58:09.230 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:58:09.243 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:58:09.245 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:58:09.246 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:58:09.247 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:58:09.247 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:58:09.248 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:15.187 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:15.189 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:58:15.651 DEBUG   backend_7a74 - openai.agents: Turn 6 complete, next_step type=NextStepRunAgain
+2026-12-05 22:58:15.666 DEBUG   backend_7a74 - openai.agents: Starting turn 7, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:58:15.666 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:15.667 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:58:15.671 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:15.673 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:58:24.243 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=9058 ttft_ms=6686 req_bytes=583785 res_bytes=4576 finish=- in=153003 out=739 cached=149760 cost=- agent=26e010ed attempt=0
+2026-12-05 22:58:24.243 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:58:24.260 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:58:24.266 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:58:24.268 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:58:24.270 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:58:24.271 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:58:24.271 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:58:24.271 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:58:24.272 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:24.272 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:24.275 DEBUG   backend_7a74 - openai.agents: Invoking tool create_todo
+2026-12-05 22:58:24.278 DEBUG   backend_7a74 - openai.agents: Tool create_todo completed.
+2026-12-05 22:58:24.491 DEBUG   backend_7a74 - openai.agents: Turn 2 complete, next_step type=NextStepRunAgain
+2026-12-05 22:58:24.512 DEBUG   backend_7a74 - openai.agents: Starting turn 3, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 22:58:24.513 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:24.516 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:58:24.522 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:24.525 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:58:32.441 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=7924 ttft_ms=7118 req_bytes=592721 res_bytes=2149 finish=- in=154995 out=265 cached=152960 cost=- agent=26e010ed attempt=0
+2026-12-05 22:58:32.442 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:58:32.455 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:58:32.460 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:58:32.463 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:58:32.464 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:58:32.464 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:58:32.464 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:58:32.464 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:58:32.466 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:32.466 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:33.682 DEBUG   backend_7a74 - openai.agents: Turn 3 complete, next_step type=NextStepRunAgain
+2026-12-05 22:58:33.705 DEBUG   backend_7a74 - openai.agents: Starting turn 4, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 22:58:33.706 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:33.708 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:58:33.714 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:33.718 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:58:44.243 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=28574 ttft_ms=7234 req_bytes=619807 res_bytes=33912 finish=- in=161322 out=4096 cached=161024 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:58:44.244 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:58:44.281 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:58:44.286 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:58:44.290 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:58:44.295 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:58:44.298 DEBUG   backend_7a74 - openai.agents: Turn 7 complete, next_step type=NextStepFinalOutput
+2026-12-05 22:58:44.320 WARNING backend_7a74 - strix.core.execution: agent 77f2b7c7 ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (1/500): <empty>
+2026-12-05 22:58:44.771 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:44.794 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:44.794 DEBUG   backend_7a74 - openai.agents: Starting turn 1, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:58:44.794 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:44.797 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:58:44.803 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:44.807 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:58:53.868 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=9070 ttft_ms=8310 req_bytes=653780 res_bytes=1757 finish=- in=161403 out=268 cached=13440 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:58:53.868 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:58:53.891 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:58:53.893 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:58:53.894 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:58:53.895 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:58:53.895 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:58:53.895 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:58:53.896 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:57.075 DEBUG   backend_7a74 - openai.agents: Turn 1 complete, next_step type=NextStepRunAgain
+2026-12-05 22:58:57.090 DEBUG   backend_7a74 - openai.agents: Starting turn 2, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:58:57.090 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:57.092 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:58:57.096 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:57.098 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:58:58.825 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=25116 ttft_ms=5926 req_bytes=607205 res_bytes=34176 finish=- in=159002 out=4096 cached=154880 cost=- agent=26e010ed attempt=0
+2026-12-05 22:58:58.826 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:58:58.840 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:58:58.842 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:58:58.843 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:58:58.844 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:58:58.845 DEBUG   backend_7a74 - openai.agents: Turn 4 complete, next_step type=NextStepFinalOutput
+2026-12-05 22:58:58.858 WARNING backend_7a74 - strix.core.execution: agent 26e010ed ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (1/500): <empty>
+2026-12-05 22:58:59.081 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:59.107 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:59.107 DEBUG   backend_7a74 - openai.agents: Starting turn 1, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 22:58:59.107 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:59.109 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:58:59.113 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:58:59.115 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:07.220 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=10127 ttft_ms=8978 req_bytes=655691 res_bytes=3770 finish=- in=161813 out=447 cached=161280 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:59:07.221 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:59:07.272 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:59:07.278 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:59:07.282 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:59:07.283 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:59:07.283 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:59:07.283 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:59:07.284 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:07.460 DEBUG   backend_7a74 - openai.agents: Turn 2 complete, next_step type=NextStepRunAgain
+2026-12-05 22:59:07.494 DEBUG   backend_7a74 - openai.agents: Starting turn 3, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:59:07.495 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:07.497 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:59:07.504 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:07.508 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:15.511 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8013 ttft_ms=7542 req_bytes=660110 res_bytes=1550 finish=- in=162328 out=164 cached=161792 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:59:15.512 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:59:15.561 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:59:15.565 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:59:15.568 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:59:15.572 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:59:15.572 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:59:15.572 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:59:15.574 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:15.755 DEBUG   backend_7a74 - openai.agents: Turn 3 complete, next_step type=NextStepRunAgain
+2026-12-05 22:59:15.779 DEBUG   backend_7a74 - openai.agents: Starting turn 4, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:59:15.780 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:15.784 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:59:15.792 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:15.796 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:23.066 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=7280 ttft_ms=- req_bytes=661808 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051559231050363438268d9d6u8qtKwRb)', 'type': 'new_api_error'}}
+2026-12-05 22:59:23.066 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 22:59:25.084 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:25.086 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:25.713 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=632 ttft_ms=- req_bytes=661808 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051559257518057348268d9d6xZAhn9v7)', 'type': 'new_api_error'}}
+2026-12-05 22:59:25.713 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 22:59:29.719 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:29.723 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:30.064 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=30954 ttft_ms=12188 req_bytes=641442 res_bytes=34538 finish=- in=159083 out=4096 cached=158976 cost=- agent=26e010ed attempt=0
+2026-12-05 22:59:30.064 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:59:30.091 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:59:30.096 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:59:30.100 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:59:30.102 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:59:30.104 DEBUG   backend_7a74 - openai.agents: Turn 1 complete, next_step type=NextStepFinalOutput
+2026-12-05 22:59:30.133 WARNING backend_7a74 - strix.core.execution: agent 26e010ed ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (2/500): <empty>
+2026-12-05 22:59:30.545 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:30.572 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:30.573 DEBUG   backend_7a74 - openai.agents: Starting turn 1, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 22:59:30.573 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:30.576 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:59:30.584 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:30.587 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:35.736 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=6020 ttft_ms=4973 req_bytes=661808 res_bytes=2811 finish=- in=162635 out=370 cached=162304 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:59:35.737 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:59:35.786 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:59:35.791 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:59:35.798 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:59:35.799 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:59:35.799 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:59:35.800 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:36.003 DEBUG   backend_7a74 - openai.agents: Turn 4 complete, next_step type=NextStepRunAgain
+2026-12-05 22:59:36.024 DEBUG   backend_7a74 - openai.agents: Starting turn 5, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:59:36.024 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:36.027 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:59:36.034 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:36.038 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:43.206 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=7177 ttft_ms=- req_bytes=665038 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051559432419519738268d9d68fj0fA4P)', 'type': 'new_api_error'}}
+2026-12-05 22:59:43.206 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 22:59:45.228 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:45.231 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:45.847 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=624 ttft_ms=- req_bytes=665038 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051559458797389778268d9d6fH8KSx4g)', 'type': 'new_api_error'}}
+2026-12-05 22:59:45.847 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 22:59:49.864 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:49.867 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:55.851 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=5994 ttft_ms=5613 req_bytes=665038 res_bytes=1540 finish=- in=163090 out=133 cached=162560 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 22:59:55.852 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:59:55.888 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:59:55.893 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:59:55.896 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:59:55.897 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:59:55.897 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:59:55.897 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:59:55.898 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:56.070 DEBUG   backend_7a74 - openai.agents: Turn 5 complete, next_step type=NextStepRunAgain
+2026-12-05 22:59:56.107 DEBUG   backend_7a74 - openai.agents: Starting turn 6, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 22:59:56.107 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:56.110 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:59:56.117 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:56.120 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 22:59:56.418 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=25840 ttft_ms=9613 req_bytes=676041 res_bytes=29722 finish=- in=159164 out=3676 cached=158976 cost=- agent=26e010ed attempt=0
+2026-12-05 22:59:56.419 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 22:59:56.456 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 22:59:56.462 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 22:59:56.465 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 22:59:56.467 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 22:59:56.467 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 22:59:56.467 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:59:56.467 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 22:59:56.470 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:56.470 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:57.778 DEBUG   backend_7a74 - openai.agents: Turn 1 complete, next_step type=NextStepRunAgain
+2026-12-05 22:59:57.820 DEBUG   backend_7a74 - openai.agents: Starting turn 2, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 22:59:57.820 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:57.823 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 22:59:57.830 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 22:59:57.833 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:11.488 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=15377 ttft_ms=14712 req_bytes=666704 res_bytes=1569 finish=- in=163336 out=289 cached=163072 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:00:11.489 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:00:11.517 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:00:11.523 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:00:11.527 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:00:11.535 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:00:11.535 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:00:11.537 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:15.704 DEBUG   backend_7a74 - openai.agents: Turn 6 complete, next_step type=NextStepRunAgain
+2026-12-05 23:00:15.726 DEBUG   backend_7a74 - openai.agents: Starting turn 7, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:00:15.726 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:15.729 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:00:15.737 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:15.740 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:24.129 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8398 ttft_ms=8159 req_bytes=669125 res_bytes=1472 finish=- in=164060 out=210 cached=161280 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:00:24.130 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:00:24.167 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:00:24.173 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:00:24.177 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:00:24.178 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:00:24.178 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:00:24.185 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:26.380 DEBUG   backend_7a74 - openai.agents: Turn 7 complete, next_step type=NextStepRunAgain
+2026-12-05 23:00:26.402 DEBUG   backend_7a74 - openai.agents: Starting turn 8, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:00:26.403 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:26.406 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:00:26.413 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:26.417 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:27.167 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=29343 ttft_ms=8478 req_bytes=709880 res_bytes=34324 finish=- in=160814 out=4096 cached=159104 cost=- agent=26e010ed attempt=0
+2026-12-05 23:00:27.168 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:00:27.214 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:00:27.219 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:00:27.225 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:00:27.226 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:00:27.229 DEBUG   backend_7a74 - openai.agents: Turn 2 complete, next_step type=NextStepFinalOutput
+2026-12-05 23:00:27.253 WARNING backend_7a74 - strix.core.execution: agent 26e010ed ended a turn without a lifecycle tool call (interactive=False); forcing tool continuation (3/500): <empty>
+2026-12-05 23:00:27.695 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:27.722 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:27.722 DEBUG   backend_7a74 - openai.agents: Starting turn 1, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 23:00:27.722 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:27.725 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:00:27.733 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:27.737 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:33.869 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=7462 ttft_ms=7016 req_bytes=670649 res_bytes=1302 finish=- in=164366 out=185 cached=163968 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:00:33.870 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:00:33.918 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:00:33.924 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:00:33.935 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:00:33.936 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 23:00:33.937 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:00:33.938 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:34.103 DEBUG   backend_7a74 - openai.agents: Turn 8 complete, next_step type=NextStepRunAgain
+2026-12-05 23:00:34.124 DEBUG   backend_7a74 - openai.agents: Starting turn 9, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:00:34.124 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:34.128 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:00:34.135 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:34.138 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:41.311 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=7181 ttft_ms=5838 req_bytes=672592 res_bytes=2952 finish=- in=164847 out=397 cached=163328 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:00:41.311 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:00:41.339 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:00:41.344 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:00:41.349 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:00:41.351 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:00:41.351 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:00:41.353 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:41.354 DEBUG   backend_7a74 - openai.agents: Invoking tool register_test_object
+2026-12-05 23:00:41.367 DEBUG   backend_7a74 - openai.agents: Tool register_test_object completed.
+2026-12-05 23:00:41.368 DEBUG   backend_7a74 - openai.agents: Turn 9 complete, next_step type=NextStepRunAgain
+2026-12-05 23:00:41.396 DEBUG   backend_7a74 - openai.agents: Starting turn 10, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:00:41.397 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:41.401 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:00:41.407 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:41.411 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:43.431 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=15705 ttft_ms=9721 req_bytes=744265 res_bytes=10744 finish=- in=160895 out=1331 cached=160768 cost=- agent=26e010ed attempt=0
+2026-12-05 23:00:43.432 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:00:43.476 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:00:43.482 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:00:43.485 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:00:43.487 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:00:43.487 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 23:00:43.487 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:00:43.489 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:43.847 DEBUG   backend_7a74 - openai.agents: Turn 1 complete, next_step type=NextStepRunAgain
+2026-12-05 23:00:43.879 DEBUG   backend_7a74 - openai.agents: Starting turn 2, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 23:00:43.880 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:43.883 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:00:43.892 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:43.895 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:48.754 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=7352 ttft_ms=- req_bytes=675365 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051600487855686788268d9d6AojybF0A)', 'type': 'new_api_error'}}
+2026-12-05 23:00:48.754 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 23:00:49.886 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=6001 ttft_ms=- req_bytes=756479 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051600499172833078268d9d6IdPC4F4Q)', 'type': 'new_api_error'}}
+2026-12-05 23:00:49.886 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 23:00:50.774 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:50.778 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:51.350 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=582 ttft_ms=- req_bytes=675365 res_bytes=178 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the request limit: maximum 8 requests in 1 minutes (request id: 202612051600513823748518268d9d699S8y73n)', 'type': 'new_api_error'}}
+2026-12-05 23:00:51.351 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 23:00:51.906 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:51.910 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:52.416 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=515 ttft_ms=- req_bytes=756479 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051600524469684128268d9d6ocmoRKBF)', 'type': 'new_api_error'}}
+2026-12-05 23:00:52.416 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 23:00:55.373 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:55.377 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:55.926 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=559 ttft_ms=- req_bytes=675365 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051600559577033088268d9d6QIg6cKbo)', 'type': 'new_api_error'}}
+2026-12-05 23:00:55.926 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 8.0s (attempt 3/5).
+2026-12-05 23:00:56.437 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:00:56.440 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:00:57.001 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=571 ttft_ms=- req_bytes=756479 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051600570315421658268d9d67Ms2RSkY)', 'type': 'new_api_error'}}
+2026-12-05 23:00:57.002 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 8.0s (attempt 3/5).
+2026-12-05 23:01:03.939 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:03.942 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:05.017 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:05.020 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:12.459 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8523 ttft_ms=7633 req_bytes=675365 res_bytes=3438 finish=- in=165109 out=376 cached=164352 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:01:12.459 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:01:12.501 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:01:12.506 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:01:12.510 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:01:12.512 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:01:12.512 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 23:01:12.512 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:01:12.513 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:12.692 DEBUG   backend_7a74 - openai.agents: Turn 10 complete, next_step type=NextStepRunAgain
+2026-12-05 23:01:12.715 DEBUG   backend_7a74 - openai.agents: Starting turn 11, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:01:12.715 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:12.719 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:01:12.726 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:12.730 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:13.807 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8794 ttft_ms=6541 req_bytes=756479 res_bytes=4901 finish=- in=161636 out=626 cached=160768 cost=- agent=26e010ed attempt=0
+2026-12-05 23:01:13.807 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:01:13.849 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:01:13.854 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:01:13.859 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:01:13.860 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:01:13.860 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 23:01:13.860 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:01:13.862 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:14.068 DEBUG   backend_7a74 - openai.agents: Turn 2 complete, next_step type=NextStepRunAgain
+2026-12-05 23:01:14.094 DEBUG   backend_7a74 - openai.agents: Starting turn 3, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 23:01:14.094 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:14.098 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:01:14.109 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:14.113 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:21.513 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=7411 ttft_ms=- req_bytes=761434 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051601215424454328268d9d6aJypOzRT)', 'type': 'new_api_error'}}
+2026-12-05 23:01:21.513 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 23:01:23.525 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:23.527 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:24.340 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=818 ttft_ms=- req_bytes=761434 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051601243669097578268d9d6ATdFlXI0)', 'type': 'new_api_error'}}
+2026-12-05 23:01:24.340 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 23:01:25.853 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=13132 ttft_ms=8978 req_bytes=678996 res_bytes=6524 finish=- in=165428 out=857 cached=164736 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:01:25.853 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:01:25.888 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:01:25.893 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:01:25.902 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:01:25.903 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:01:25.903 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:01:25.904 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:26.137 DEBUG   backend_7a74 - openai.agents: Turn 11 complete, next_step type=NextStepRunAgain
+2026-12-05 23:01:26.159 DEBUG   backend_7a74 - openai.agents: Starting turn 12, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:01:26.159 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:26.162 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:01:26.169 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:26.173 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:28.357 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:28.360 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:38.195 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=12031 ttft_ms=9379 req_bytes=686330 res_bytes=4822 finish=- in=165967 out=628 cached=165376 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:01:38.195 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:01:38.245 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:01:38.251 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:01:38.257 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:01:38.275 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:01:38.275 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 23:01:38.276 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:01:38.286 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:38.479 DEBUG   backend_7a74 - openai.agents: Turn 12 complete, next_step type=NextStepRunAgain
+2026-12-05 23:01:38.502 DEBUG   backend_7a74 - openai.agents: Starting turn 13, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:01:38.502 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:38.511 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:01:38.518 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:38.522 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:38.583 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=10231 ttft_ms=7314 req_bytes=761434 res_bytes=4350 finish=- in=161949 out=978 cached=161536 cost=- agent=26e010ed attempt=0
+2026-12-05 23:01:38.584 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:01:38.631 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:01:38.635 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:01:38.639 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:01:38.640 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:01:38.641 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:38.658 DEBUG   backend_7a74 - strix.agents.factory: Tool apply_patch failed; returning error as result
+Traceback (most recent call last):
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\agents\sandbox\workspace_paths.py", line 363, in _absolute_workspace_posix_path
+    normalized.relative_to(root)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 490, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/tmp/mfsink/sink.py' is not in the subpath of '/workspace'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\agents\sandbox\apply_patch.py", line 132, in _validate_path
+    return self._session._workspace_path_policy().relative_path(normalized_path)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\agents\sandbox\workspace_paths.py", line 226, in relative_path
+    normalized = self._absolute_workspace_posix_path(coerce_posix_path(path))
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\agents\sandbox\workspace_paths.py", line 365, in _absolute_workspace_posix_path
+    raise self._invalid_path_error(path, cause=exc) from exc
+agents.sandbox.errors.InvalidManifestPathError: manifest path must be relative: /tmp/mfsink/sink.py
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\strix\agents\factory.py", line 316, in invoke
+    return await _bound_result(await tool.on_invoke_tool(ctx, custom_input))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\strix\agents\factory.py", line 372, in invoke
+    return await invoke_tool(ctx, raw_input)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\agents\sandbox\capabilities\tools\apply_patch_tool.py", line 221, in _on_invoke_tool
+    result = await self.editor.create_file(operation)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\agents\sandbox\capabilities\tools\apply_patch_tool.py", line 144, in create_file
+    return await WorkspaceEditor(self.session, user=self.user).apply_operation(operation)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\agents\sandbox\apply_patch.py", line 65, in apply_operation
+    relative_path = self._validate_path(operation.path)
+  File "C:\Users\tranb\AppData\Local\pipx\pipx\venvs\strix-agent\Lib\site-packages\agents\sandbox\apply_patch.py", line 134, in _validate_path
+    raise ApplyPatchPathError(
+    ...<3 lines>...
+    ) from exc
+agents.sandbox.errors.ApplyPatchPathError: apply_patch path must not escape root: \tmp\mfsink\sink.py
+2026-12-05 23:01:38.687 DEBUG   backend_7a74 - openai.agents: Turn 3 complete, next_step type=NextStepRunAgain
+2026-12-05 23:01:38.713 DEBUG   backend_7a74 - openai.agents: Starting turn 4, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 23:01:38.713 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:38.716 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:01:38.724 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:38.728 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:46.221 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=7503 ttft_ms=- req_bytes=765567 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051601462584331128268d9d62Ku9LucY)', 'type': 'new_api_error'}}
+2026-12-05 23:01:46.221 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 23:01:46.353 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=7840 ttft_ms=7095 req_bytes=691363 res_bytes=1550 finish=- in=166426 out=405 cached=165888 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:01:46.353 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:01:46.367 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:01:46.370 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:01:46.371 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:01:46.372 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:01:46.373 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:46.582 DEBUG   backend_7a74 - openai.agents: Turn 13 complete, next_step type=NextStepRunAgain
+2026-12-05 23:01:46.598 DEBUG   backend_7a74 - openai.agents: Starting turn 14, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:01:46.598 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:46.600 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:01:46.605 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:46.607 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:48.234 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:48.236 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:50.197 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=1967 ttft_ms=- req_bytes=765567 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051601502282371438268d9d6edt37q43)', 'type': 'new_api_error'}}
+2026-12-05 23:01:50.197 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 4.0s (attempt 2/5).
+2026-12-05 23:01:54.217 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:54.219 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:01:56.108 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=1895 ttft_ms=- req_bytes=765567 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051601561438732198268d9d6SVv0bWRR)', 'type': 'new_api_error'}}
+2026-12-05 23:01:56.108 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 8.0s (attempt 3/5).
+2026-12-05 23:01:56.909 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=10307 ttft_ms=8548 req_bytes=693211 res_bytes=1746 finish=- in=167068 out=323 cached=164992 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:01:56.909 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:01:56.925 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:01:56.928 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:01:56.930 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:01:56.931 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 23:01:56.931 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:01:56.932 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:57.146 DEBUG   backend_7a74 - openai.agents: Turn 14 complete, next_step type=NextStepRunAgain
+2026-12-05 23:01:57.164 DEBUG   backend_7a74 - openai.agents: Starting turn 15, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:01:57.164 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:57.167 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:01:57.172 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:01:57.174 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:03.134 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=5966 ttft_ms=- req_bytes=696010 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051602031633271218268d9d6yvYFi4EL)', 'type': 'new_api_error'}}
+2026-12-05 23:02:03.134 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 23:02:04.123 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:04.124 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:04.720 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=601 ttft_ms=- req_bytes=765567 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051602047471792868268d9d61YTLpU6O)', 'type': 'new_api_error'}}
+2026-12-05 23:02:04.721 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 16.0s (attempt 4/5).
+2026-12-05 23:02:05.138 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:05.141 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:11.951 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=6815 ttft_ms=6206 req_bytes=696010 res_bytes=1188 finish=- in=167883 out=262 cached=166400 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:02:11.951 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:02:11.967 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:02:11.968 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:02:11.970 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:02:11.971 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:02:11.971 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:11.972 DEBUG   backend_7a74 - openai.agents: Invoking tool register_test_object
+2026-12-05 23:02:11.978 DEBUG   backend_7a74 - openai.agents: Tool register_test_object completed.
+2026-12-05 23:02:11.979 DEBUG   backend_7a74 - openai.agents: Turn 15 complete, next_step type=NextStepRunAgain
+2026-12-05 23:02:11.995 DEBUG   backend_7a74 - openai.agents: Starting turn 16, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:02:11.995 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:11.997 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:02:12.001 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:12.004 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:20.737 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:20.741 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:30.763 DEBUG   backend_7a74 - openai.agents: Turn 16 complete, next_step type=NextStepRunAgain
+2026-12-05 23:02:30.791 DEBUG   backend_7a74 - openai.agents: Starting turn 17, current_agent=Root Agent
+2026-12-05 23:02:30.791 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:30.799 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:02:30.807 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:30.809 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:33.042 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=12311 ttft_ms=9133 req_bytes=765567 res_bytes=4714 finish=- in=162958 out=948 cached=161920 cost=- agent=26e010ed attempt=0
+2026-12-05 23:02:33.043 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:02:33.077 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:02:33.081 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:02:33.085 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:02:33.099 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:02:33.099 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:02:33.101 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:33.982 DEBUG   backend_7a74 - openai.agents: Turn 4 complete, next_step type=NextStepRunAgain
+2026-12-05 23:02:34.003 DEBUG   backend_7a74 - openai.agents: Starting turn 5, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 23:02:34.003 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:34.006 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:02:34.015 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:34.019 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:39.121 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8320 ttft_ms=7335 req_bytes=650124 res_bytes=845 finish=- in=128941 out=137 cached=128512 cost=- agent=214e4022 attempt=0
+2026-12-05 23:02:39.122 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:02:39.157 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:02:39.161 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:02:39.164 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:02:39.166 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:02:39.167 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:39.367 DEBUG   backend_7a74 - openai.agents: Turn 17 complete, next_step type=NextStepRunAgain
+2026-12-05 23:02:39.390 DEBUG   backend_7a74 - openai.agents: Starting turn 18, current_agent=Root Agent
+2026-12-05 23:02:39.391 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:39.395 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:02:39.402 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:39.406 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:40.492 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=28493 ttft_ms=6791 req_bytes=697049 res_bytes=34958 finish=- in=168213 out=4096 cached=167808 cost=- agent=77f2b7c7 attempt=0
+2026-12-05 23:02:40.493 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:02:40.536 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:02:40.541 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:02:40.546 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:02:40.547 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:02:40.548 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 23:02:40.548 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:02:40.549 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:40.551 DEBUG   backend_7a74 - strix.agents.factory: Tool create_todo got malformed arguments; asking the model to re-issue
+2026-12-05 23:02:40.551 DEBUG   backend_7a74 - openai.agents: Turn 16 complete, next_step type=NextStepRunAgain
+2026-12-05 23:02:40.576 DEBUG   backend_7a74 - openai.agents: Starting turn 17, current_agent=Login Session &amp; Leakage Tester
+2026-12-05 23:02:40.576 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:40.579 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:02:40.587 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:40.591 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:47.089 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=13081 ttft_ms=12854 req_bytes=770027 res_bytes=751 finish=- in=163860 out=114 cached=162944 cost=- agent=26e010ed attempt=0
+2026-12-05 23:02:47.089 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:02:47.125 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:02:47.133 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:02:47.136 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:02:47.138 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:02:47.139 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:47.288 DEBUG   backend_7a74 - openai.agents: Turn 5 complete, next_step type=NextStepRunAgain
+2026-12-05 23:02:47.306 DEBUG   backend_7a74 - openai.agents: Starting turn 6, current_agent=Signup Flow &amp; OTP Tester
+2026-12-05 23:02:47.306 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:47.308 DEBUG   backend_7a74 - openai.agents: No conversation_id available for request
+2026-12-05 23:02:47.313 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:47.315 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:47.829 DEBUG   backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=success status=200 request_id=- response_id=- stream=1 duration_ms=8432 ttft_ms=8199 req_bytes=650798 res_bytes=1500 finish=- in=129129 out=106 cached=128896 cost=- agent=214e4022 attempt=0
+2026-12-05 23:02:47.830 DEBUG   backend_7a74 - strix.report.usage: LiteLLM cost estimate unavailable for model deepseek-v4.1-flash
+2026-12-05 23:02:47.865 INFO    backend_7a74 - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:02:47.870 INFO    backend_7a74 - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:02:47.874 INFO    backend_7a74 - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:02:47.875 DEBUG   backend_7a74 - openai.agents: Processing output item type=reasoning class=ResponseReasoningItem
+2026-12-05 23:02:47.875 DEBUG   backend_7a74 - openai.agents: Processing output item type=message class=ResponseOutputMessage
+2026-12-05 23:02:47.875 DEBUG   backend_7a74 - openai.agents: Processing output item type=function_call class=ResponseFunctionToolCall
+2026-12-05 23:02:47.878 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:47.879 DEBUG   backend_7a74 - openai.agents: Invoking tool wait_for_agents
+2026-12-05 23:02:47.879 INFO    backend_7a74 - strix.core.agents: agent.status 214e4022=waiting
+2026-12-05 23:02:48.122 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=7541 ttft_ms=- req_bytes=732137 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051602481571569468268d9d6eKrhOnpQ)', 'type': 'new_api_error'}}
+2026-12-05 23:02:48.122 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 23:02:50.136 DEBUG   backend_7a74 - openai.agents: Tracing is disabled. Not creating span
+2026-12-05 23:02:50.140 DEBUG   backend_7a74 - openai.agents: Calling LLM
+2026-12-05 23:02:53.424 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=429 request_id=- response_id=- stream=1 duration_ms=6115 ttft_ms=- req_bytes=770895 res_bytes=256 finish=- in=- out=- cached=- cost=- agent=26e010ed attempt=0 error=RateLimitError: Error code: 429 - {'error': {'code': '', 'message': 'You have reached the total request limit: maximum 8 requests in 1 minutes, including failed attempts. Please check that your requests are correct (request id: 202612051602534626255558268d9d69oV60NJq)', 'type': 'new_api_error'}}
+2026-12-05 23:02:53.424 DEBUG   backend_7a74 - openai.agents: Retrying failed streamed model request in 2.0s (attempt 1/5).
+2026-12-05 23:02:55.451 INFO    - - strix.report.coverage: Saved coverage record to: C:\market-forge\strix_runs\backend_7a74\coverage.json (0 surface(s), 9 gap(s))
+2026-12-05 23:02:55.454 INFO    - - strix.report.sarif: Wrote SARIF 2.1.0 report: C:\market-forge\strix_runs\backend_7a74\findings.sarif (0 results)
+2026-12-05 23:02:55.455 INFO    - - strix.report.state: Essential scan data saved to: C:\market-forge\strix_runs\backend_7a74
+2026-12-05 23:02:55.461 INFO    backend_7a74 - strix.core.runner: Scan backend_7a74 interrupted by the user
+2026-12-05 23:02:55.461 INFO    backend_7a74 - strix.core.agents: agent.status 214e4022=running
+2026-12-05 23:02:55.465 INFO    backend_7a74 - strix.core.runner: Tearing down sandbox session for scan backend_7a74
+2026-12-05 23:02:55.906 WARNING backend_7a74 - strix.llm.request_log: llm_request route=openai provider=openai upstream=- upstream_error=- model=openai/deepseek-v4.1-flash host=api.bluesminds.com outcome=error status=- request_id=- response_id=- stream=1 duration_ms=5778 ttft_ms=- req_bytes=732137 res_bytes=- finish=- in=- out=- cached=- cost=- agent=77f2b7c7 attempt=0 error=CancelledError: attempt cancelled before the reply was consumed
+2026-12-05 23:02:55.907 DEBUG   backend_7a74 - openai.agents: Resetting current trace
+2026-12-05 23:02:56.269 INFO    backend_7a74 - strix.runtime.session_manager: Cleaned up sandbox session for scan backend_7a74
+2026-12-05 23:02:56.269 INFO    backend_7a74 - strix.core.runner: Strix scan backend_7a74 done

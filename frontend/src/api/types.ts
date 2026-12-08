@@ -5,6 +5,27 @@ export interface ApiErrorBody {
   };
 }
 
+export interface SignupStepResponse { next_step: 'VERIFY_EMAIL' | 'PENDING_PASSWORD' | 'PENDING_PROFILE' }
+export interface SignupProfileInput {
+  country_code: string; display_name: string; phone: string; birthday: string | null; accept_terms: boolean;
+  terms_version: string; privacy_version: string;
+}
+export interface AuthSessionResponse {
+  user: { public_id: string; username: string; display_name: string; created_at: string };
+  csrf_token: string; expires_at: string;
+}
+
+export interface AccountProfile {
+  public_id: string;
+  email: string | null;
+  email_verified: boolean;
+  phone_e164: string | null;
+  phone_verified: boolean;
+  country_code: string | null;
+  birthday: string | null;
+  bio: string | null;
+}
+
 export interface RequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
 }
@@ -77,3 +98,7 @@ export interface NewsResponse {
   hasMore: boolean
   updatedAt: string
 }
+
+export interface LoginInput { identifier: string; password: string; country_code?: string }
+export type LoginResponse = AuthSessionResponse | { next_step: 'PENDING_PROFILE' };
+export interface SignupStatusResponse extends SignupStepResponse { email: string }

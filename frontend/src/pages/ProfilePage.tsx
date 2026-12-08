@@ -1,283 +1,232 @@
-import { useCallback, useEffect, useState } from "react";
-import { ApiError, request } from "../api/client";
+import { useEffect, useState } from 'react';
+import { getAccountProfile, restoreSession, useAuthState } from '../api/auth';
+import type { AccountProfile, AuthSessionResponse } from '../api/types';
+import { CountryFlag } from '../components/CountryFlag';
 
-interface ProfileUser {
-  id: number;
-  username: string;
-  display_name: string;
-  created_at: string;
-  email?: string;
-  email_verified?: boolean;
-  phone?: string;
-  phone_verified?: boolean;
+const joinedDate = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long' });
+const countryNames = new Intl.DisplayNames('vi-VN', { type: 'region' });
+
+const focusStyle = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tech-ice';
+const actionStyle = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors motion-reduce:transition-none ${focusStyle}`;
+const secondaryAction = `${actionStyle} border border-tech-ice/20 bg-tech-ice/5 text-tech-ice hover:border-tech-ice/40 hover:bg-tech-ice/10`;
+
+function SettingsSidebar({ section }: { section: 'profile' | 'security' | 'preferences' }) {
+  const links = [
+    { id: 'profile', label: 'Hồ sơ', href: '/settings/profile' },
+    { id: 'security', label: 'Bảo mật', href: '/settings/security' },
+    { id: 'preferences', label: 'Tùy chọn', href: '/settings/preferences' },
+  ] as const;
+
+  return (
+    <nav aria-label="Cài đặt tài khoản" className="flex gap-1 overflow-x-auto rounded-xl border border-tech-ice/10 bg-forge-surface p-1 sm:flex-col sm:border-0 sm:bg-transparent sm:p-0">
+      {links.map((link) => (
+        <a key={link.id} href={link.href} aria-current={section === link.id ? 'page' : undefined}
+          className={`min-h-11 shrink-0 rounded-lg px-3 py-2.5 text-sm transition-colors motion-reduce:transition-none ${focusStyle} ${section === link.id ? 'bg-tech-ice/10 font-semibold text-tech-ice' : 'text-tech-ice/70 hover:bg-tech-ice/5 hover:text-tech-ice'}`}>
+          {link.label}
+        </a>
+      ))}
+      <span aria-disabled="true" className="min-h-11 shrink-0 rounded-lg px-3 py-2.5 text-sm text-tech-pink/90">Vùng nguy hiểm</span>
+    </nav>
+  );
 }
 
-interface AuthMeResponse {
-  user: ProfileUser;
-  csrf_token: string;
-  expires_at: string;
+type ContactState =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; profile: AccountProfile };
+
+function ContactRow({ kind, value, verified }: {
+  kind: 'email' | 'phone' | 'birthday';
+  value: string | null;
+  verified: boolean;
+}) {
+  const label = kind === 'email' ? 'Email' : kind === 'phone' ? 'Số điện thoại' : 'Ngày sinh';
+  const showVerification = Boolean(value);
+
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-x-3 gap-y-0.5 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:grid-rows-1 sm:items-center sm:gap-x-4 sm:py-4">
+      <dt className="col-start-1 text-sm font-medium text-tech-ice/70">{label}</dt>
+      <dd className="col-start-1 row-start-2 min-w-0 sm:col-start-2 sm:row-start-1">
+        {showVerification ? (
+          <span className={`block wrap-anywhere font-medium ${kind === 'phone' ? 'font-mono tabular-nums' : ''}`} dir={kind === 'birthday' ? undefined : 'ltr'}>{value}</span>
+        ) : (
+          <span className="text-sm text-tech-ice/65">Chưa thêm</span>
+        )}
+      </dd>
+      {showVerification && kind !== 'birthday' && (
+        <dd className="col-start-2 row-start-2 self-center sm:col-start-3 sm:row-start-1">
+          {verified ? (
+            <span role="img" aria-label="Đã xác minh" title="Đã xác minh" className="inline-flex size-9 items-center justify-center text-tech-blue">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-5">
+                <path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          ) : (
+            <button type="button" disabled className={`${actionStyle} bg-[#00B8D0] text-[#061115] opacity-70`}>Xác minh ngay</button>
+          )}
+        </dd>
+      )}
+    </div>
+  );
 }
 
-type ProfileState = "loading" | "ready" | "signed-out" | "error";
+function ContactDetails({ session, onProfile }: { session: AuthSessionResponse; onProfile: (profile: AccountProfile) => void }) {
+  const [contact, setContact] = useState<ContactState>({ status: 'loading' });
+  const [attempt, setAttempt] = useState(0);
 
-// Keep the profile preview usable before the API is connected.
-const USE_DEMO_PROFILE = true;
-const DEMO_PROFILE: ProfileUser = {
-  id: 10428,
-  username: "tranbao",
-  display_name: "Trần Bảo",
-  created_at: "2025-04-18T09:30:00+07:00",
-  email: "tran.bao@example.com",
-  email_verified: false,
-  phone: "+84 900 000 000",
-  phone_verified: false,
-};
+  useEffect(() => {
+    const controller = new AbortController();
+    void getAccountProfile(session, controller.signal)
+      .then((profile) => {
+        if (profile && !controller.signal.aborted) {
+          setContact({ status: 'ready', profile });
+          onProfile(profile);
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setContact({ status: 'error' });
+      });
+    return () => controller.abort();
+  }, [session, attempt]);
 
-function initialsFor(displayName: string, username: string) {
-  const source = displayName.trim() || username;
-  const parts = source.split(/\s+/).filter(Boolean);
-  const firstInitial = parts[0]?.[0] ?? source[0] ?? "M";
-  const lastInitial = parts.at(-1)?.[0] ?? firstInitial;
-  return (parts.length > 1 ? `${firstInitial}${lastInitial}` : source.slice(0, 2)).toLocaleUpperCase();
+  function retry() {
+    setContact({ status: 'loading' });
+    setAttempt((value) => value + 1);
+  }
+
+  const profile = contact.status === 'ready' ? contact.profile : null;
+  const country = profile?.country_code;
+  const countryLabel = country && /^[a-z]{2}$/i.test(country) ? countryNames.of(country.toUpperCase()) : null;
+
+  return (
+    <section aria-labelledby="profile-contact" className="rounded-2xl border border-tech-ice/12 bg-forge-surface px-4 py-4 sm:px-6 sm:py-5">
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="profile-contact" className="text-lg font-semibold">Tài khoản</h2>
+        <button type="button" disabled className={`${secondaryAction} opacity-60`}>Sửa</button>
+      </div>
+      <div className="mt-3 border-t border-tech-ice/12">
+        {contact.status === 'loading' && (
+          <p role="status" className="py-4 text-sm text-tech-ice/75">Đang tải thông tin liên hệ…</p>
+        )}
+        {contact.status === 'error' && (
+          <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <p role="alert" className="text-sm text-tech-ice/80">Chưa tải được thông tin liên hệ.</p>
+            <button type="button" className={secondaryAction} onClick={retry}>Thử lại</button>
+          </div>
+        )}
+        {profile && (
+          <dl className="divide-y divide-tech-ice/12">
+            <ContactRow kind="email" value={profile.email} verified={profile.email_verified} />
+            <ContactRow kind="phone" value={profile.phone_e164} verified={profile.phone_verified} />
+            <ContactRow kind="birthday" value={profile.birthday} verified={false} />
+            <div className="grid gap-0.5 pt-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:pt-4">
+              <dt className="text-sm font-medium text-tech-ice/70">Quốc gia</dt>
+              <dd className={countryLabel ? 'flex items-center gap-2 font-medium' : 'text-sm text-tech-ice/65'}>
+                {countryLabel && country && <CountryFlag code={country} />}
+                {countryLabel ?? 'Chưa thêm'}
+              </dd>
+              <button type="button" disabled className={`${secondaryAction} mt-2 opacity-60 sm:mt-0`}>Sửa</button>
+            </div>
+          </dl>
+        )}
+      </div>
+    </section>
+  );
 }
 
-function joinedDate(value: string) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Không xác định";
-  return new Intl.DateTimeFormat("vi-VN", { day: "numeric", month: "long", year: "numeric" }).format(date);
+function SignedInProfile({ session }: { session: AuthSessionResponse }) {
+  const [account, setAccount] = useState<AccountProfile | null>(null);
+  const { user } = session;
+  const date = new Date(user.created_at);
+  const section = window.location.pathname.endsWith('/security') ? 'security' : window.location.pathname.endsWith('/preferences') ? 'preferences' : 'profile';
+
+  return (
+    <div className="grid gap-5 sm:grid-cols-[172px_minmax(0,1fr)] sm:gap-7">
+      <aside className="space-y-4">
+        <h1 className="px-3 text-lg font-semibold">Cài đặt</h1>
+        <SettingsSidebar section={section} />
+      </aside>
+      <div className="grid min-w-0 gap-3.5 sm:gap-4">
+      {section === 'profile' ? <>
+      <section aria-labelledby="profile-name" className="relative isolate overflow-hidden rounded-2xl border border-tech-ice/15 bg-forge-surface px-5 py-5 sm:px-6 sm:py-6">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-full bg-linear-to-r from-tech-blue/22 via-tech-blue/5 to-transparent sm:w-4/5" />
+        <div aria-hidden="true" className="absolute inset-y-5 left-0 w-0.5 rounded-full bg-tech-blue sm:inset-y-7" />
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <div aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full bg-[#087F99] text-xl font-semibold text-white">{user.display_name.trim().slice(0, 1).toLocaleUpperCase()}</div>
+          <div className="min-w-0">
+            <h2 id="profile-name" className="wrap-anywhere text-[clamp(1.5rem,4vw,2rem)] leading-tight font-semibold tracking-tight">{user.display_name}</h2>
+            <p className="mt-1 wrap-anywhere text-sm text-tech-ice/75" translate="no">@{user.username}</p>
+            <div className="mt-2 flex flex-wrap gap-2 text-xs">
+              <span className="rounded-full bg-tech-blue/20 px-2.5 py-1 text-cyan-200">Thành viên mới</span>
+              {account?.email_verified && <span className="rounded-full bg-tech-blue/20 px-2.5 py-1 text-cyan-200">Email đã xác minh</span>}
+            </div>
+          </div>
+          {!Number.isNaN(date.getTime()) && (
+            <div className="flex items-center justify-between gap-3 sm:ml-auto sm:flex-col sm:items-end">
+              <p className="text-right text-xs text-tech-ice/70">Tham gia từ {joinedDate.format(date)}</p>
+              <button type="button" disabled className={`${secondaryAction} opacity-70`}>Chỉnh sửa hồ sơ</button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section aria-label="Thống kê hồ sơ" className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
+        {['Buổi luyện tập', 'Chuỗi ngày liên tiếp', 'Xếp hạng cộng đồng'].map((label) => (
+          <div key={label} className="rounded-xl border border-tech-ice/10 bg-forge-surface px-4 py-3">
+            <p className="font-mono text-lg text-tech-ice/60">—</p>
+            <p className="text-xs text-tech-ice/65">{label}</p>
+          </div>
+        ))}
+      </section>
+
+      <ContactDetails session={session} onProfile={setAccount} />
+
+      <section aria-labelledby="profile-community" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-tech-ice/12 bg-tech-ice/[0.025] px-4 py-3.5 sm:px-6">
+        <div>
+          <h2 id="profile-community" className="text-base font-semibold">Luyện tập cùng cộng đồng</h2>
+          <p className="mt-1 text-xs text-tech-ice/65">Hoạt động gần đây của bạn sẽ hiện ở đây.</p>
+        </div>
+        <a href="/community" className={secondaryAction}>
+          Khám phá cộng đồng
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </a>
+      </section>
+      </> : <section className="rounded-2xl border border-tech-ice/12 bg-forge-surface p-6">
+        <h2 className="text-lg font-semibold">{section === 'security' ? 'Bảo mật' : 'Tùy chọn'}</h2>
+        <p className="mt-2 text-sm text-tech-ice/65">Mục này sẽ có thêm tùy chọn trong phiên bản tiếp theo.</p>
+      </section>}
+      </div>
+    </div>
+  );
 }
 
 export function ProfilePage() {
-  const [user, setUser] = useState<ProfileUser | null>(null);
-  const [state, setState] = useState<ProfileState>("loading");
-  const [errorCode, setErrorCode] = useState("");
-
-  const loadProfile = useCallback(async () => {
-    setState("loading");
-    setErrorCode("");
-    if (USE_DEMO_PROFILE) {
-      setUser(DEMO_PROFILE);
-      setState("ready");
-      return;
-    }
-    try {
-      const response = await request<AuthMeResponse>("/auth/me");
-      setUser(response.user);
-      setState("ready");
-    } catch (error) {
-      setUser(null);
-      if (error instanceof ApiError && error.status === 401) {
-        setState("signed-out");
-      } else {
-        setErrorCode(error instanceof ApiError ? error.code : "NETWORK_ERROR");
-        setState("error");
-      }
-    }
-  }, []);
-
-  useEffect(() => { void loadProfile(); }, [loadProfile]);
+  const state = useAuthState();
 
   return (
-    <div data-header-theme="dark" className="relative isolate min-h-svh overflow-hidden bg-[#0A0A0A] px-3 pb-14 pt-[91px] text-[#DBF2FC] sm:px-6 sm:pb-[72px] sm:pt-[98px]">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-[270px] top-[70px] -z-10 aspect-square w-[440px] rounded-full bg-[#007BA7]/25 blur-[110px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-[300px] top-[220px] -z-10 aspect-square w-[440px] rounded-full bg-[#FF2D95]/15 blur-[110px]" />
+    <div data-header-theme="dark" className="min-h-[70svh] bg-tech-dark px-4 pt-[84px] pb-10 text-tech-ice sm:px-6 sm:pt-[96px] sm:pb-16">
+      <div className="mx-auto w-full max-w-[1120px]">
 
-      <div className="relative mx-auto w-full max-w-[1100px]">
-        <div className="mb-3 flex items-center gap-2.5 text-[10px] text-[#DBF2FC]/55 sm:mb-4">
-          <a href="/" className="text-[#DBF2FC]/75 no-underline transition-colors hover:text-[#DBF2FC]">Trang chủ</a>
-          <span aria-hidden="true">/</span>
-          <span className="text-[#DBF2FC]">Hồ sơ cá nhân</span>
-        </div>
-
-        {state === "loading" && (
-          <section className="grid min-h-[340px] content-center justify-items-center rounded-[15px] border border-[#DBF2FC]/10 bg-linear-to-br from-[#DBF2FC]/5 to-[#DBF2FC]/[0.018] p-8 text-center" aria-live="polite">
-            <span className="mb-1.5 size-[34px] animate-spin rounded-full border-2 border-[#007BA7]/25 border-t-[#007BA7] motion-reduce:animate-none" />
-            <h1 className="mt-1.5 text-[clamp(24px,4vw,34px)] font-semibold tracking-[-0.04em] text-[#DBF2FC]">Đang tải hồ sơ</h1>
-            <p className="max-w-[450px] text-[11px] leading-relaxed text-[#DBF2FC]/65">Đang lấy thông tin tài khoản của bạn.</p>
+        {state.status === 'signed-in' ? (
+          <SignedInProfile key={state.session.user.public_id} session={state.session} />
+        ) : (
+          <section className="grid min-h-44 content-center justify-items-start gap-3 rounded-2xl border border-tech-ice/15 bg-forge-surface p-5 sm:p-7">
+            {state.status === 'loading' && <p role="status" className="text-tech-ice/75">Đang tải hồ sơ…</p>}
+            {state.status === 'signed-out' && (
+              <>
+                <h2 className="text-lg font-semibold">Đăng nhập để xem hồ sơ</h2>
+                <a href="/login?returnTo=%2Fsettings%2Fprofile" className={`${actionStyle} bg-tech-ice text-tech-dark hover:bg-white`}>Đăng nhập</a>
+              </>
+            )}
+            {state.status === 'error' && (
+              <>
+                <p role="alert" className="text-tech-ice/85">Chưa tải được hồ sơ. Hãy kiểm tra kết nối và thử lại.</p>
+                <button type="button" className={secondaryAction} onClick={() => void restoreSession()}>Thử lại</button>
+              </>
+            )}
           </section>
-        )}
-
-        {state === "signed-out" && (
-          <section className="grid min-h-[340px] content-center justify-items-center rounded-[15px] border border-[#DBF2FC]/10 bg-linear-to-br from-[#DBF2FC]/5 to-[#DBF2FC]/[0.018] p-8 text-center">
-            <div className="grid size-[45px] place-items-center rounded-[14px] border border-[#007BA7]/35 bg-[#007BA7]/15 text-[21px] text-[#DBF2FC]">↗</div>
-            <p className="mt-4 flex items-center justify-center gap-2 font-mono text-[8px] tracking-[0.16em] text-[#DBF2FC]/65">MARKET FORGE · ACCOUNT</p>
-            <h1 className="mb-1 mt-3 text-[clamp(24px,4vw,34px)] font-semibold tracking-[-0.04em] text-[#DBF2FC]">Đăng nhập để xem hồ sơ</h1>
-            <p className="max-w-[450px] text-[11px] leading-relaxed text-[#DBF2FC]/65">Hồ sơ cá nhân được gắn với tài khoản Market Forge của bạn.</p>
-            <a className="mt-4 inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-4 rounded-[7px] border border-[#DBF2FC]/20 bg-[#007BA7] px-3.5 text-[10px] font-semibold text-[#DBF2FC] no-underline transition hover:bg-[#FF2D95] hover:text-[#0A0A0A]" href="/login">
-              Đăng nhập <span className="text-sm text-[#FF2D95] group-hover:text-[#0A0A0A]">→</span>
-            </a>
-          </section>
-        )}
-
-        {state === "error" && (
-          <section className="grid min-h-[340px] content-center justify-items-center rounded-[15px] border border-[#DBF2FC]/10 bg-linear-to-br from-[#DBF2FC]/5 to-[#DBF2FC]/[0.018] p-8 text-center">
-            <div className="grid size-[45px] place-items-center rounded-[14px] border border-[#FF2D95]/35 bg-[#FF2D95]/15 text-[21px] text-[#FF2D95]">!</div>
-            <p className="mt-4 flex items-center justify-center gap-2 font-mono text-[8px] tracking-[0.16em] text-[#DBF2FC]/65">KHÔNG TẢI ĐƯỢC HỒ SƠ</p>
-            <h1 className="mb-1 mt-3 text-[clamp(24px,4vw,34px)] font-semibold tracking-[-0.04em] text-[#DBF2FC]">Hãy thử lại sau một chút</h1>
-            <p className="max-w-[450px] text-[11px] leading-relaxed text-[#DBF2FC]/65">
-              Mã lỗi: <code className="text-[10px] text-[#DBF2FC]">{errorCode}</code>. Kiểm tra kết nối tới máy chủ rồi tải lại thông tin.
-            </p>
-            <button className="mt-4 inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-4 rounded-[7px] border border-[#DBF2FC]/20 bg-[#007BA7] px-3.5 text-[10px] font-semibold text-[#DBF2FC] transition hover:bg-[#FF2D95] hover:text-[#0A0A0A]" onClick={() => void loadProfile()}>
-              Thử tải lại <span className="text-sm text-[#FF2D95]">↻</span>
-            </button>
-          </section>
-        )}
-
-        {state === "ready" && user && (
-          <>
-            <section className="relative min-h-[222px] overflow-hidden rounded-[17px] border border-[#DBF2FC]/15 bg-linear-to-br from-[#007BA7]/25 via-[#0A0A0A] to-[#FF2D95]/15 shadow-[0_24px_80px_rgba(0,0,0,0.3)] sm:min-h-[250px]">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(219,242,252,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(219,242,252,0.04)_1px,transparent_1px)] bg-[size:48px_48px] opacity-25 [mask-image:linear-gradient(90deg,#000,transparent_80%)]" aria-hidden="true" />
-              <div className="relative z-[1] px-4 pb-3.5 pt-[18px] sm:px-5 sm:pb-4 sm:pt-5 md:px-[30px] md:pb-5 md:pt-6">
-                <p className="m-0 flex items-center gap-2 font-mono text-[7px] tracking-[0.16em] text-[#DBF2FC]/70 sm:text-[8px]">
-                  <span className="h-px w-[19px] bg-linear-to-r from-[#007BA7] to-[#FF2D95]" />
-                  MARKET FORGE · PERSONAL PROFILE
-                  <em className="ml-1 rounded border border-[#FF2D95]/30 px-1.5 py-0.5 font-mono text-[7px] not-italic tracking-[0.1em] text-[#FF2D95]">DEMO DATA</em>
-                </p>
-
-                <div className="mt-[22px] flex items-center gap-3 sm:mt-6 sm:gap-[17px]">
-                  <div className="relative shrink-0 rounded-full border border-[#007BA7]/50 bg-[#007BA7]/10 p-1 shadow-[0_0_24px_rgba(0,123,167,0.16)]">
-                    <div className="grid size-[60px] place-items-center rounded-full border border-[#DBF2FC]/25 bg-[radial-gradient(circle_at_30%_20%,#007BA7,#0A0A0A_75%)] text-[21px] font-bold tracking-[-0.05em] text-[#DBF2FC] sm:size-[68px] md:size-[80px] md:text-[25px]">
-                      {initialsFor(user.display_name, user.username)}
-                    </div>
-                    <span className="absolute bottom-[7px] right-[7px] size-[13px] rounded-full border-[3px] border-[#0A0A0A] bg-[#007BA7]" title="Tài khoản đang hoạt động" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="font-mono text-[8px] tracking-[0.12em] text-[#007BA7]">THÀNH VIÊN MARKET FORGE</span>
-                    <h1 className="my-0.5 break-words text-[27px] font-bold leading-[1.08] tracking-[-0.045em] text-[#DBF2FC] sm:text-[clamp(27px,4vw,39px)]">
-                      {user.display_name}
-                    </h1>
-                    <p className="m-0 text-xs text-[#DBF2FC]/65">@{user.username}</p>
-                  </div>
-                </div>
-
-                <div className="mt-[15px] flex flex-col items-start gap-2 text-[8px] text-[#DBF2FC]/75 sm:mt-[22px] sm:flex-row sm:items-center sm:gap-3.5 sm:text-[9px]">
-                  <div className="flex items-center gap-1.5">
-                    <span className="size-1.5 rounded-full bg-[#007BA7] shadow-[0_0_9px_rgba(0,123,167,0.7)]" /> Hồ sơ minh họa
-                  </div>
-                  <span className="hidden h-[15px] w-px bg-[#DBF2FC]/15 sm:block" />
-                  <div className="flex items-center gap-1.5">
-                    Tham gia từ <strong className="font-semibold text-[#DBF2FC]">{joinedDate(user.created_at)}</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div className="absolute -right-[33px] top-1/2 grid size-[112px] -translate-y-1/2 place-items-center rounded-full border border-[#007BA7]/25 opacity-30 shadow-[0_0_60px_rgba(0,123,167,0.1),inset_0_0_35px_rgba(255,45,149,0.05)] [transform:translateY(-50%)_rotate(-20deg)_scaleY(0.62)] sm:right-4 sm:size-[122px] sm:opacity-55 md:right-20 md:size-[168px] md:opacity-100" aria-hidden="true">
-                <div className="absolute inset-[15px] rounded-full border border-[#FF2D95]/25" />
-                <div className="absolute inset-[34px] rounded-full border border-[#DBF2FC]/15" />
-                <span className="text-[38px] font-light tracking-[-0.1em] text-[#DBF2FC]/80 [transform:rotate(20deg)_scaleY(1.6)]">MF</span>
-              </div>
-            </section>
-
-            <div className="mt-4 grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,1.45fr)_minmax(270px,0.85fr)]">
-              <section className="min-w-0 rounded-[13px] border border-[#DBF2FC]/10 bg-linear-to-br from-[#DBF2FC]/[0.045] to-[#DBF2FC]/[0.015] px-3.5 pb-3 pt-[17px] shadow-[0_15px_45px_rgba(0,0,0,0.12)] sm:px-[22px] sm:pb-[15px] sm:pt-[21px]">
-                <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center sm:gap-3.5">
-                  <div>
-                    <p className="m-0 font-mono text-[8px] tracking-[0.16em] text-[#DBF2FC]/65">THÔNG TIN CƠ BẢN</p>
-                    <h2 className="mt-1 text-[17px] font-semibold tracking-[-0.02em] text-[#DBF2FC]">Hồ sơ của bạn</h2>
-                  </div>
-                  <span className="rounded border border-[#DBF2FC]/10 px-[7px] py-[5px] font-mono text-[6px] tracking-[0.06em] text-[#DBF2FC]/60 sm:text-[7px]">ĐỒNG BỘ TỪ TÀI KHOẢN</span>
-                </div>
-
-                <div className="mt-[17px]">
-                  <div className="flex min-w-0 items-center gap-2 border-t border-[#DBF2FC]/10 py-3 sm:gap-3 sm:py-3.5">
-                    <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] border border-[#007BA7]/25 bg-[#007BA7]/15 text-xs font-semibold text-[#DBF2FC] sm:size-[35px]">Aa</span>
-                    <div className="min-w-0 flex-1">
-                      <span className="block text-[9px] text-[#DBF2FC]/65">Tên hiển thị</span>
-                      <strong className="mt-0.5 block truncate text-xs font-semibold text-[#DBF2FC]">{user.display_name}</strong>
-                      <small className="mt-0.5 block whitespace-normal text-[8px] leading-snug text-[#DBF2FC]/45 sm:truncate">Tên mọi người nhìn thấy trong phòng luyện tập.</small>
-                    </div>
-                    <span className="rounded border border-[#007BA7]/30 px-1.5 py-1 font-mono text-[5px] text-[#DBF2FC] sm:text-[7px]">PUBLIC</span>
-                  </div>
-
-                  <div className="flex min-w-0 items-center gap-2 border-t border-[#DBF2FC]/10 py-3 sm:gap-3 sm:py-3.5">
-                    <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] border border-[#007BA7]/25 bg-[#007BA7]/15 text-xs font-semibold text-[#DBF2FC] sm:size-[35px]">@</span>
-                    <div className="min-w-0 flex-1">
-                      <span className="block text-[9px] text-[#DBF2FC]/65">Username</span>
-                      <strong className="mt-0.5 block truncate font-mono text-xs text-[#007BA7]">@{user.username}</strong>
-                      <small className="mt-0.5 block whitespace-normal text-[8px] leading-snug text-[#DBF2FC]/45 sm:truncate">Tên định danh duy nhất cho tài khoản của bạn.</small>
-                    </div>
-                    <span className="rounded border border-[#007BA7]/30 px-1.5 py-1 font-mono text-[5px] text-[#DBF2FC] sm:text-[7px]">ID</span>
-                  </div>
-
-                  <div className="flex min-w-0 items-center gap-2 border-t border-[#DBF2FC]/10 py-3 sm:gap-3 sm:py-3.5">
-                    <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] border border-[#DBF2FC]/10 bg-[#DBF2FC]/5 text-xs font-semibold text-[#DBF2FC]/70 sm:size-[35px]">✉</span>
-                    <div className="min-w-0 flex-1">
-                      <span className="block text-[9px] text-[#DBF2FC]/65">Email</span>
-                      <strong className={`mt-0.5 block truncate text-xs font-semibold ${user.email_verified ? "text-[#DBF2FC]" : "font-medium text-[#DBF2FC]/55"}`}>{user.email || "Chưa liên kết"}</strong>
-                      <small className="mt-0.5 block whitespace-normal text-[8px] leading-snug text-[#DBF2FC]/45 sm:truncate">{user.email ? "Email mẫu trong bản xem trước." : "Email chưa được thêm."}</small>
-                    </div>
-                    <span className={`flex shrink-0 items-center gap-1.5 rounded border px-1.5 py-[5px] font-mono text-[5px] tracking-[0.04em] sm:text-[6px] ${user.email_verified ? "border-[#007BA7]/35 text-[#DBF2FC]" : "border-[#FF2D95]/30 text-[#FF2D95]"}`}>
-                      <i className={`size-[5px] rounded-full ${user.email_verified ? "bg-[#007BA7]" : "bg-[#FF2D95]"}`} />
-                      {user.email_verified ? "ĐÃ XÁC MINH" : "CHƯA XÁC MINH"}
-                    </span>
-                  </div>
-
-                  <div className="flex min-w-0 items-center gap-2 border-t border-[#DBF2FC]/10 py-3 sm:gap-3 sm:py-3.5">
-                    <span className="grid size-[30px] shrink-0 place-items-center rounded-[9px] border border-[#DBF2FC]/10 bg-[#DBF2FC]/5 text-xs font-semibold text-[#DBF2FC]/70 sm:size-[35px]">☎</span>
-                    <div className="min-w-0 flex-1">
-                      <span className="block text-[9px] text-[#DBF2FC]/65">Số điện thoại</span>
-                      <strong className={`mt-0.5 block truncate text-xs font-semibold ${user.phone_verified ? "text-[#DBF2FC]" : "font-medium text-[#DBF2FC]/55"}`}>{user.phone || "Chưa liên kết"}</strong>
-                      <small className="mt-0.5 block whitespace-normal text-[8px] leading-snug text-[#DBF2FC]/45 sm:truncate">{user.phone ? "Số điện thoại mẫu trong bản xem trước." : "Số điện thoại chưa được thêm."}</small>
-                    </div>
-                    <span className={`flex shrink-0 items-center gap-1.5 rounded border px-1.5 py-[5px] font-mono text-[5px] tracking-[0.04em] sm:text-[6px] ${user.phone_verified ? "border-[#007BA7]/35 text-[#DBF2FC]" : "border-[#FF2D95]/30 text-[#FF2D95]"}`}>
-                      <i className={`size-[5px] rounded-full ${user.phone_verified ? "bg-[#007BA7]" : "bg-[#FF2D95]"}`} />
-                      {user.phone_verified ? "ĐÃ XÁC MINH" : "CHƯA XÁC MINH"}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-2 rounded-[7px] border border-[#DBF2FC]/10 bg-[#DBF2FC]/[0.02] px-2.5 py-2.5">
-                  <span className="grid size-[13px] shrink-0 place-items-center rounded-full border border-[#007BA7]/45 font-serif text-[8px] text-[#DBF2FC]">i</span>
-                  <p className="m-0 text-[8px] leading-relaxed text-[#DBF2FC]/55">
-                    Email, số điện thoại và ngày tham gia bên trên là dữ liệu minh họa để xem giao diện; chưa được lưu lên máy chủ.
-                  </p>
-                </div>
-              </section>
-
-              <aside className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-1">
-                <section className="relative min-w-0 overflow-hidden rounded-[13px] border border-[#DBF2FC]/10 bg-linear-to-br from-[#007BA7]/15 via-[#0A0A0A] to-[#FF2D95]/10 p-[15px] shadow-[0_15px_45px_rgba(0,0,0,0.12)] sm:p-[18px]">
-                  <div className="mb-3.5 flex items-center justify-between">
-                    <span className="grid size-[29px] place-items-center rounded-lg border border-[#DBF2FC]/15 bg-[#007BA7]/25 text-[#DBF2FC]">✦</span>
-                    <span className="flex items-center gap-1.5 font-mono text-[7px] text-[#007BA7]"><i className="size-[5px] rounded-full bg-[#007BA7]" /> DEMO</span>
-                  </div>
-                  <p className="m-0 font-mono text-[8px] tracking-[0.16em] text-[#DBF2FC]/65">HÀNH TRÌNH CỦA BẠN</p>
-                  <h2 className="mb-1.5 mt-2 max-w-[250px] text-base font-semibold leading-tight tracking-[-0.025em] text-[#DBF2FC] sm:text-lg">
-                    Mỗi phiên là một cơ hội để tiến bộ.
-                  </h2>
-                  <p className="m-0 text-[9px] leading-relaxed text-[#DBF2FC]/65">
-                    Luyện tập cùng cộng đồng, ghi lại luận điểm và xây dựng quy trình của riêng bạn.
-                  </p>
-                  <a href="/community" className="mt-3.5 inline-flex items-center gap-3 rounded-md border border-[#007BA7]/35 bg-[#007BA7]/20 px-2.5 py-2 text-[9px] font-semibold text-[#DBF2FC] no-underline transition hover:border-[#FF2D95]/50 hover:bg-[#FF2D95]/20">
-                    Khám phá Community <span className="text-xs text-[#FF2D95]">↗</span>
-                  </a>
-                  <div className="mt-[17px] flex items-center justify-between gap-2.5 border-t border-[#DBF2FC]/10 pt-2.5">
-                    <span className="font-mono text-[7px] tracking-[0.1em] text-[#DBF2FC]/50">THÀNH VIÊN TỪ</span>
-                    <strong className="text-right text-[9px] font-medium text-[#DBF2FC]">{joinedDate(user.created_at)}</strong>
-                  </div>
-                </section>
-
-                <section className="min-w-0 rounded-[13px] border border-[#DBF2FC]/10 bg-linear-to-br from-[#DBF2FC]/[0.045] to-[#DBF2FC]/[0.015] px-[17px] py-[15px] shadow-[0_15px_45px_rgba(0,0,0,0.12)]">
-                  <p className="m-0 font-mono text-[8px] tracking-[0.16em] text-[#DBF2FC]/65">TÀI KHOẢN · DEMO</p>
-                  <div className="mt-2.5 flex items-center justify-between gap-2.5 border-t border-[#DBF2FC]/10 pt-2.5 text-[8px] text-[#DBF2FC]/60">
-                    <span>Account ID</span>
-                    <code className="truncate font-mono text-[8px] text-[#DBF2FC]">MF-{String(user.id).padStart(6, "0")}</code>
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between gap-2.5 border-t border-[#DBF2FC]/10 pt-2.5 text-[8px] text-[#DBF2FC]/60">
-                    <span>Username</span>
-                    <code className="truncate font-mono text-[8px] text-[#DBF2FC]">@{user.username}</code>
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between gap-2.5 border-t border-[#DBF2FC]/10 pt-2.5 text-[8px] text-[#DBF2FC]/60">
-                    <span>Trạng thái</span>
-                    <span className="flex items-center gap-1.5 text-[8px] text-[#DBF2FC]"><i className="size-[5px] rounded-full bg-[#007BA7]" /> Dữ liệu mẫu</span>
-                  </div>
-                </section>
-              </aside>
-            </div>
-
-            <p className="mt-3.5 flex items-start gap-2 px-0.5 text-[8px] leading-relaxed text-[#DBF2FC]/45 sm:items-center">
-              <span className="text-[#FF2D95]">✦</span> Đây là hồ sơ minh họa để xem giao diện. Tắt chế độ demo khi sẵn sàng kết nối API thật.
-            </p>
-          </>
         )}
       </div>
     </div>

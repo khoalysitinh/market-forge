@@ -24,15 +24,20 @@ import (
 // Deps are the inputs needed to build the HTTP handler. Tests pass their
 // own clock, seed source and a low bcrypt cost.
 type Deps struct {
-	DB              *sql.DB
-	Log             *slog.Logger
-	Now             clock.Func
-	Seed            trials.SeedFunc
-	BcryptCost      int
-	SessionTTL      time.Duration
-	CookieSecure    bool
-	BinanceBaseURL  string
-	MarketauxAPIKey string
+	DB                   *sql.DB
+	Log                  *slog.Logger
+	Now                  clock.Func
+	Seed                 trials.SeedFunc
+	BcryptCost           int
+	SessionTTL           time.Duration
+	CookieSecure         bool
+	BinanceBaseURL       string
+	MarketauxAPIKey      string
+	SMTPHost             string
+	SMTPPort             int
+	SMTPUsername         string
+	SMTPAppPassword      string
+	SignupCodeHMACSecret string
 }
 
 // NewHandler builds services and handlers and returns the root http.Handler.
@@ -41,7 +46,13 @@ func NewHandler(d Deps) (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	idH := identity.NewHandler(idSvc, d.CookieSecure)
+	signupMailer := identity.NewGmailMailer(
+		d.SMTPHost,
+		d.SMTPPort,
+		d.SMTPUsername,
+		d.SMTPAppPassword,
+	)
+	idH := identity.NewHandler(idSvc, signupMailer, d.SignupCodeHMACSecret, d.CookieSecure)
 	roomH := rooms.NewHandler(rooms.NewService(d.DB, d.Now))
 	trialH := trials.NewHandler(trials.NewService(d.DB, d.Now, d.Seed))
 
@@ -56,9 +67,15 @@ func NewHandler(d Deps) (http.Handler, error) {
 
 	// Identity.
 	mux.HandleFunc("POST /api/v1/auth/register", idH.Register)
+	mux.HandleFunc("POST /api/v1/auth/signup/start", idH.SignupStart)
+	mux.HandleFunc("GET /api/v1/auth/signup/status", idH.SignupStatus)
+	mux.HandleFunc("POST /api/v1/auth/signup/verify-email", idH.SignupVerifyEmail)
+	mux.HandleFunc("POST /api/v1/auth/signup/password", idH.SignupSetPassword)
+	mux.HandleFunc("POST /api/v1/auth/signup/complete", idH.SignupComplete)
 	mux.HandleFunc("POST /api/v1/auth/login", idH.Login)
 	mux.Handle("POST /api/v1/auth/logout", auth(idH.Logout))
 	mux.Handle("GET /api/v1/auth/me", auth(idH.Me))
+	mux.Handle("GET /api/v1/me/profile", auth(idH.Profile))
 
 	// Rooms.
 	mux.Handle("POST /api/v1/rooms", auth(roomH.Create))

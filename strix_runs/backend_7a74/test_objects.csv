@@ -1,0 +1,6 @@
+identifier,kind,source,created_at,agent,details
+qa_legacy_77f2,account,agent,2026-12-05T16:00:41.357343+00:00,Login Session &amp; Leakage Tester,"{""username"": ""qa_legacy_77f2"", ""public_id"": ""9606611f-86e8-43c9-974b-c025f296efa3"", ""display_name"": ""QA Legacy"", ""role"": ""USER"", ""status"": ""ACTIVE"", ""created_via"": ""POST /api/v1/auth/register on local test instance (http://api.marketforge.test:8080)""}"
+9606611f-86e8-43c9-974b-c025f296efa3,account,agent,2026-12-05T16:00:41.363708+00:00,Login Session &amp; Leakage Tester,
+qa_member_77f2@gmail.com,account,agent,2026-12-05T16:02:11.972610+00:00,Login Session &amp; Leakage Tester,"{""email"": ""qa_member_77f2@gmail.com"", ""username"": ""qa_member_77f2"", ""public_id"": ""cf8f3ebb-a8c8-4c75-b21e-c3d7fb8e8e80"", ""display_name"": ""QA Member"", ""phone"": ""0912345678"", ""country_code"": ""VN"", ""role"": ""USER"", ""status"": ""ACTIVE"", ""signup_registration_id"": ""1"", ""created_via"": ""POST /api/v1/auth/signup/complete on local test instance after seeded email_verification""}"
+qa_member_77f2,account,agent,2026-12-05T16:02:11.975137+00:00,Login Session &amp; Leakage Tester,
+cf8f3ebb-a8c8-4c75-b21e-c3d7fb8e8e80,account,agent,2026-12-05T16:02:11.976636+00:00,Login Session &amp; Leakage Tester,

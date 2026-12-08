@@ -12,7 +12,8 @@ import (
 
 // User is the public view of an account. It never contains the password hash.
 type User struct {
-	ID          int64     `json:"id"`
+	ID          int64     `json:"-"`
+	PublicID    string    `json:"public_id"`
 	Username    string    `json:"username"`
 	DisplayName string    `json:"display_name"`
 	CreatedAt   time.Time `json:"created_at"`
@@ -47,7 +48,7 @@ var (
 	// Same message for "no such user" and "wrong password": do not reveal
 	// which usernames exist.
 	ErrInvalidCredentials = apperr.New(apperr.KindUnauthorized, "INVALID_CREDENTIALS",
-		"Invalid username or password")
+		"Invalid email/phone or password")
 )
 
 // RegisterInput is the body of POST /auth/register.
@@ -81,6 +82,7 @@ func (in RegisterInput) Validate() error {
 
 // LoginInput is the body of POST /auth/login.
 type LoginInput struct {
-	Username string `json:"username"`
-	Password string `json:"password"`
+	Identifier  string `json:"identifier"`
+	CountryCode string `json:"country_code,omitempty"`
+	Password    string `json:"password"`
 }

@@ -56,8 +56,13 @@ func run() error {
 	handler, err := app.NewHandler(app.Deps{
 		DB: db, Log: log, Now: clock.System, Seed: trials.CryptoSeed,
 		BcryptCost: cfg.BcryptCost, SessionTTL: cfg.SessionTTL, CookieSecure: cfg.CookieSecure,
-		BinanceBaseURL:  cfg.BinanceBaseURL,
-		MarketauxAPIKey: cfg.MarketauxAPIKey,
+		BinanceBaseURL:       cfg.BinanceBaseURL,
+		MarketauxAPIKey:      cfg.MarketauxAPIKey,
+		SMTPHost:             cfg.SMTPHost,
+		SMTPPort:             cfg.SMTPPort,
+		SMTPUsername:         cfg.SMTPUsername,
+		SMTPAppPassword:      cfg.SMTPAppPassword,
+		SignupCodeHMACSecret: cfg.SignupCodeHMACSecret,
 	})
 	if err != nil {
 		return err

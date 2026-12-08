@@ -89,8 +89,8 @@ func TestSessionAndCSRF(t *testing.T) {
 	expectStatus(t, noCSRF.do("GET", "/api/v1/rooms", nil), 200)
 
 	// Wrong password and unknown user give the same error.
-	expectError(t, anon.do("POST", "/api/v1/auth/login", map[string]string{"username": u.username, "password": "wrong password!"}), 401, "INVALID_CREDENTIALS")
-	expectError(t, anon.do("POST", "/api/v1/auth/login", map[string]string{"username": "nobody_here", "password": "wrong password!"}), 401, "INVALID_CREDENTIALS")
+	expectError(t, anon.do("POST", "/api/v1/auth/login", map[string]string{"identifier": u.username + "@gmail.com", "password": "wrong password!"}), 401, "INVALID_CREDENTIALS")
+	expectError(t, anon.do("POST", "/api/v1/auth/login", map[string]string{"identifier": "nobody_here@gmail.com", "password": "wrong password!"}), 401, "INVALID_CREDENTIALS")
 
 	// Logout revokes the session server-side.
 	expectStatus(t, u.do("POST", "/api/v1/auth/logout", nil), 204)
