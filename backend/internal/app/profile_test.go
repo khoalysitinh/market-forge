@@ -17,4 +17,10 @@ func TestProfileRequiresSession(t *testing.T) {
 	if res.Code != http.StatusUnauthorized {
 		t.Fatalf("got HTTP %d, want 401: %s", res.Code, res.Body.String())
 	}
+	patch := httptest.NewRecorder()
+	request := httptest.NewRequest(http.MethodPatch, "/api/v1/me/profile", nil)
+	handler.ServeHTTP(patch, request)
+	if patch.Code != http.StatusUnauthorized {
+		t.Fatalf("PATCH got HTTP %d, want 401: %s", patch.Code, patch.Body.String())
+	}
 }

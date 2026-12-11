@@ -76,6 +76,7 @@ func NewHandler(d Deps) (http.Handler, error) {
 	mux.Handle("POST /api/v1/auth/logout", auth(idH.Logout))
 	mux.Handle("GET /api/v1/auth/me", auth(idH.Me))
 	mux.Handle("GET /api/v1/me/profile", auth(idH.Profile))
+	mux.Handle("PATCH /api/v1/me/profile", auth(idH.UpdateProfile))
 
 	// Rooms.
 	mux.Handle("POST /api/v1/rooms", auth(roomH.Create))

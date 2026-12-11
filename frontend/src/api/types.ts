@@ -26,6 +26,10 @@ export interface AccountProfile {
   bio: string | null;
 }
 
+export interface UpdateAccountBioInput {
+  bio: string;
+}
+
 export interface RequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
 }

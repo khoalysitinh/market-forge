@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { ApiError, request, setCSRFToken } from './client';
-import type { AccountProfile, AuthSessionResponse, LoginInput, LoginResponse } from './types';
+import type { AccountProfile, AuthSessionResponse, LoginInput, LoginResponse, UpdateAccountBioInput } from './types';
 
 type AuthState =
   | { status: 'loading' }
@@ -78,4 +78,13 @@ export async function getAccountProfile(session: AuthSessionResponse, signal: Ab
     }
     throw error;
   }
+}
+
+export function updateAccountBio(bio: string, idempotencyKey: string = crypto.randomUUID()) {
+  const body: UpdateAccountBioInput = { bio };
+  return request<AccountProfile>('/me/profile', {
+    method: 'PATCH',
+    headers: { 'Idempotency-Key': idempotencyKey },
+    body,
+  });
 }

@@ -1,0 +1,2 @@
+ALTER TABLE users
+    MODIFY bio VARCHAR(300) NULL;

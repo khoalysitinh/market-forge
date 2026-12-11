@@ -18,7 +18,10 @@ async function setupProfile() {
   return {
     acceptSession,
     restoreSession,
-    renderProfile: () => renderToStaticMarkup(<ProfilePage />),
+    renderProfile: () => {
+      vi.stubGlobal('window', { location: { pathname: '/settings/profile' } });
+      return renderToStaticMarkup(<ProfilePage />);
+    },
   };
 }
 
@@ -39,7 +42,7 @@ describe('ProfilePage', () => {
     const html = renderProfile();
     expect(html).toContain('Nguyễn Minh An');
     expect(html).toContain('@minhan');
-    expect(html).toMatch(/<time\b[^>]*datetime="2025-04-18T02:00:00Z"/i);
+    expect(html).toContain('18 tháng 4, 2025');
     expect(html).not.toContain('Trần Bảo');
   });
 
@@ -49,7 +52,7 @@ describe('ProfilePage', () => {
 
     await restoreSession(new AbortController().signal);
 
-    expect(renderProfile()).toContain('href="/login?returnTo=%2Fprofile"');
+    expect(renderProfile()).toContain('href="/login?returnTo=%2Fsettings%2Fprofile"');
   });
 
   it('offers retry when the session cannot be loaded due to a network error', async () => {

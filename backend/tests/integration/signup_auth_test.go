@@ -116,3 +116,42 @@ func TestSignupProofAndResume(t *testing.T) {
 	expectError(t, member.do("GET", "/api/v1/me/profile", nil), 401, "UNAUTHENTICATED")
 	expectError(t, anon.do("POST", "/api/v1/auth/login", map[string]string{"identifier": email, "password": password}), 401, "INVALID_CREDENTIALS")
 }
+
+func TestProfileBioUpdate(t *testing.T) {
+	e := startEnv(t)
+	user := e.newUser("bio_editor")
+	noCSRF := &client{e: e, session: user.session}
+	expectError(t, noCSRF.do("PATCH", "/api/v1/me/profile", map[string]string{"bio": "no csrf"}), 403, "CSRF_TOKEN_INVALID")
+
+	bio := strings.Repeat("ạ", 299) + "🙂"
+	updated := user.do("PATCH", "/api/v1/me/profile", map[string]string{"bio": bio}, "Idempotency-Key", "bio-edit-1")
+	expectStatus(t, updated, 200)
+	if updated.header.Get("Cache-Control") != "no-store" {
+		t.Fatal("private profile must not be cached")
+	}
+	var profile map[string]any
+	updated.decode(t, &profile)
+	if profile["bio"] != bio {
+		t.Fatalf("updated bio mismatch: got %v", profile["bio"])
+	}
+
+	// A retry with the same key and body is safe; changing the payload with
+	// that key is rejected by the shared idempotency contract.
+	expectStatus(t, user.do("PATCH", "/api/v1/me/profile", map[string]string{"bio": bio}, "Idempotency-Key", "bio-edit-1"), 200)
+	expectError(t, user.do("PATCH", "/api/v1/me/profile", map[string]string{"bio": "different"}, "Idempotency-Key", "bio-edit-1"), 409, "IDEMPOTENCY_KEY_REUSED")
+	expectError(t, user.do("PATCH", "/api/v1/me/profile", map[string]string{"bio": strings.Repeat("🙂", 301)}, "Idempotency-Key", "bio-too-long"), 400, "BIO_TOO_LONG")
+	expectError(t, user.do("PATCH", "/api/v1/me/profile", map[string]any{"bio": nil}, "Idempotency-Key", "bio-null"), 400, "BIO_REQUIRED")
+
+	cleared := user.do("PATCH", "/api/v1/me/profile", map[string]string{"bio": "  Xin chào  "}, "Idempotency-Key", "bio-trim")
+	expectStatus(t, cleared, 200)
+	cleared.decode(t, &profile)
+	if profile["bio"] != "Xin chào" {
+		t.Fatalf("bio should be trimmed, got %v", profile["bio"])
+	}
+	empty := user.do("PATCH", "/api/v1/me/profile", map[string]string{"bio": ""}, "Idempotency-Key", "bio-clear")
+	expectStatus(t, empty, 200)
+	empty.decode(t, &profile)
+	if profile["bio"] != nil {
+		t.Fatalf("empty bio should clear stored bio, got %v", profile["bio"])
+	}
+}

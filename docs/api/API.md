@@ -139,6 +139,10 @@ Thu hồi session, xoá cookie. `204`.
 
 `email`, `phone_e164`, `country_code`, `birthday` và `bio` có thể là `null`. Trạng thái xác minh dựa trên dữ liệu đã lưu. Phiên thiếu hoặc hết hạn trả `401 UNAUTHENTICATED`.
 
+### `PATCH /me/profile` 🔒
+
+`{ "bio": "Trader đang học hỏi" }` cập nhật tiểu sử cho tài khoản đang đăng nhập và trả về cùng `AccountProfile` như `GET /me/profile`. Tiểu sử được trim khoảng trắng đầu/cuối; chuỗi rỗng sẽ xóa tiểu sử và trả `bio: null`. Giới hạn 300 Unicode ký tự, tính theo rune. Hỗ trợ `Idempotency-Key`; cùng key và nội dung sẽ không lặp thao tác, dùng cùng key với nội dung khác trả `409 IDEMPOTENCY_KEY_REUSED`. Thiếu/null `bio` trả `400 BIO_REQUIRED`; quá giới hạn trả `400 BIO_TOO_LONG`; phiên thiếu hoặc hết hạn trả `401 UNAUTHENTICATED`. Yêu cầu thay đổi cần `X-CSRF-Token` hợp lệ.
+
 ---
 
 ## Rooms
