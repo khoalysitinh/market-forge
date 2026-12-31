@@ -1,0 +1,4 @@
+Photos on the landing page, used under the Unsplash License (https://unsplash.com/license)
+
+landing-table.webp    Jaykumar Bherwani   https://unsplash.com/photos/Dg8WzlOE1as
+landing-chart.webp    Austin Hervias      https://unsplash.com/photos/VLpWpv3oDB4

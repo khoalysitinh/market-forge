@@ -1,6 +1,15 @@
 import { useEffect, useRef } from 'react';
 
-export function HeroWaveBackground() {
+interface HeroWaveBackgroundProps {
+  /** Màu sóng từ trái, qua giữa, sang phải. */
+  colors?: readonly [string, string, string];
+  /** Màu nền phủ lên mỗi khung hình; độ trong suốt quyết định vệt mờ dài hay ngắn. */
+  trail?: string;
+}
+
+const DEFAULT_COLORS = ['#007BA7', '#DBF2FC', '#FF2D95'] as const;
+
+export function HeroWaveBackground({ colors = DEFAULT_COLORS, trail = 'rgba(10, 10, 10, 0.25)' }: HeroWaveBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -20,19 +29,18 @@ export function HeroWaveBackground() {
     const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
     function resizeCanvas() {
-      const rect = canvas!.getBoundingClientRect();
       pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
+      width = Math.max(1, canvas!.clientWidth);
+      height = Math.max(1, canvas!.clientHeight);
       canvas!.width = Math.round(width * pixelRatio);
       canvas!.height = Math.round(height * pixelRatio);
       context!.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
       // Thiết lập dải chuyển màu (Gradient) ngang qua màn hình
       gradient = context!.createLinearGradient(0, 0, width, 0);
-      gradient.addColorStop(0, '#007BA7');   // Hồng san hô ở bên trái
-      gradient.addColorStop(0.5, '#DBF2FC '); // Xanh băng ở vùng sáng giữa
-      gradient.addColorStop(1, '#FF2D95');   // Xanh navy đậm chìm dần về phải
+      gradient.addColorStop(0, colors[0]);
+      gradient.addColorStop(0.5, colors[1]);
+      gradient.addColorStop(1, colors[2]);
 
       // Điều chỉnh mật độ line theo chiều rộng màn hình để luôn dày dặn
       lineCount = Math.min(70, Math.max(45, Math.round(width / 25)));
@@ -55,13 +63,13 @@ export function HeroWaveBackground() {
     function render(timestamp: number) {
       const delta = previousTime ? Math.min((timestamp - previousTime) / 1000, 0.034) : 0;
       previousTime = timestamp;
-      const motionScale = reducedMotion ? 0.4 : 1;
+      const motionScale = reducedMotion ? 0 : 1;
       
       mouse.x += (mouse.targetX - mouse.x) * 0.05;
       mouse.y += (mouse.targetY - mouse.y) * 0.05;
 
-      // Xóa khung hình bằng màu đen tuyền có độ trong suốt nhẹ để tạo vệt mờ (motion trail) mượt mà
-      context!.fillStyle = 'rgba(10, 10, 10, 0.25)';
+      // Phủ màu nền có độ trong suốt nhẹ để tạo vệt mờ (motion trail) mượt mà
+      context!.fillStyle = trail;
       context!.fillRect(0, 0, width, height);
       step += delta * 0.9 * motionScale;
 
@@ -81,7 +89,7 @@ export function HeroWaveBackground() {
         context!.globalAlpha = Math.max(0.1, fadeAlpha * 0.65);
         context!.lineWidth = index % 3 === 0 ? 1.2 : 0.6; // Đan xen nét dày và mảnh
 
-        for (let x = 0; x <= width; x += 8) { // Giảm bước nhảy xuống 8px để đường sóng cong mượt và chi tiết hơn
+        for (let x = 0; x < width + 8; x += 8) { // Giảm bước nhảy xuống 8px để đường sóng cong mượt và chi tiết hơn
           const distanceToMouse = Math.abs(x - mouse.x);
           const mouseInfluence = Math.max(0, 1 - distanceToMouse / 320) * (mouse.y - centerY) * 0.3;
           
@@ -107,15 +115,21 @@ export function HeroWaveBackground() {
     canvas.addEventListener('pointermove', handlePointerMove, { passive: true });
     canvas.addEventListener('pointerleave', handlePointerLeave, { passive: true });
     window.addEventListener('resize', resizeCanvas, { passive: true });
-    frameId = window.requestAnimationFrame(render);
+    // Chỉ vẽ khi nền nằm trong màn hình.
+    const observer = new IntersectionObserver(([entry]) => {
+      window.cancelAnimationFrame(frameId);
+      if (entry?.isIntersecting) frameId = window.requestAnimationFrame(render);
+    });
+    observer.observe(canvas);
 
     return () => {
+      observer.disconnect();
       window.cancelAnimationFrame(frameId);
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
       window.removeEventListener('resize', resizeCanvas);
     };
-  }, []);
+  }, [colors, trail]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block size-full bg-background" />;
 }
