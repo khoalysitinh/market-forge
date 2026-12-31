@@ -40,7 +40,7 @@ func TestMigrationsAppliedAndRerunIsNoop(t *testing.T) {
 	expectStatus(t, c.do("GET", "/api/v1/ready", nil), 200)
 }
 
-// The main Trading Dojo loop with two users, then a simulated restart.
+// The main TraFyn loop with two users, then a simulated restart.
 func TestTwoUserDojoFlowSurvivesRestart(t *testing.T) {
 	e := startEnv(t)
 	alice := e.newUser("alice")

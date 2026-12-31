@@ -71,10 +71,10 @@ export function SignupPasscodeForm({ email }: { email: string }) {
   }
 
   return <>
-    <p className="mt-3 text-sm leading-relaxed text-tech-ice/75">
-      Nhập mã 6 chữ số cho <strong className="font-medium text-tech-ice">{email ? maskedEmail : "Gmail đã đăng ký"}</strong>.
+    <p className="mt-3 text-sm leading-relaxed text-foreground">
+      Nhập mã 6 chữ số cho <strong className="font-medium text-foreground">{email ? maskedEmail : "Gmail đã đăng ký"}</strong>.
     </p>
-    {!email && <p className="mt-3 text-sm leading-6 text-tech-ice/70">Bạn có thể nhập mã đã nhận. Nếu cần mã mới, chọn “Đổi email” bên dưới và nhập lại Gmail.</p>}
+    {!email && <p className="mt-3 text-sm leading-6 text-muted">Bạn có thể nhập mã đã nhận. Nếu cần mã mới, chọn “Đổi email” bên dưới và nhập lại Gmail.</p>}
     <form onSubmit={submit} noValidate className="mt-7 space-y-5">
       <div className="grid gap-2">
         <span id="signup-passcode-label" className="text-sm font-medium">Mã xác nhận</span>
@@ -99,22 +99,22 @@ export function SignupPasscodeForm({ email }: { email: string }) {
               }}
               onKeyDown={(event) => handleKeyDown(event, index)}
               onPaste={(event) => handlePaste(event, index)}
-              className="aspect-square min-w-0 rounded-[10px] border border-tech-ice/25 bg-tech-dark text-center font-mono text-xl tabular-nums text-tech-ice hover:border-tech-ice/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-blue aria-invalid:border-tech-pink"
+              className="aspect-square min-w-0 rounded-[10px] border border-foreground/25 bg-background text-center font-mono text-xl tabular-nums text-foreground hover:border-foreground/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-invalid:border-danger"
             />
           ))}
         </div>
-        <p className="min-h-5 text-sm text-tech-ice/70">
+        <p className="min-h-5 text-sm text-muted">
           Bạn chưa nhận được mã?{" "}
           {secondsLeft > 0 ? (
             <span className="font-mono tabular-nums">Gửi lại sau {String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:{String(secondsLeft % 60).padStart(2, "0")}</span>
           ) : (
-            <button type="button" disabled={pending || !email} onClick={async () => { if (pending) return; setPending(true); try { await startSignup(email); setSecondsLeft(60); setPasscode(""); setFeedback(null); } catch (error) { setFeedback(signupError(error)); } finally { setPending(false); } }} className="font-semibold text-tech-ice underline decoration-tech-blue underline-offset-4 hover:decoration-tech-ice focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tech-ice">
+            <button type="button" disabled={pending || !email} onClick={async () => { if (pending) return; setPending(true); try { await startSignup(email); setSecondsLeft(60); setPasscode(""); setFeedback(null); } catch (error) { setFeedback(signupError(error)); } finally { setPending(false); } }} className="font-semibold text-foreground underline decoration-primary underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
               Gửi lại mã
             </button>
           )}
         </p>
         {feedback && (
-          <p id="passcode-feedback" role={hasError ? "alert" : "status"} className="text-sm leading-relaxed text-tech-ice/85">
+          <p id="passcode-feedback" role={hasError ? "alert" : "status"} className="text-sm leading-relaxed text-foreground">
             {feedback}
           </p>
         )}

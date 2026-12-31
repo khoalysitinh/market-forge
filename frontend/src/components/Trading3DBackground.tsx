@@ -50,9 +50,9 @@ export function Trading3DBackground({ className = '' }: { className?: string }) 
     if (!ctx) return;
 
     const rootStyle = getComputedStyle(document.documentElement);
-    const forgeIce = rootStyle.getPropertyValue('--tech-ice').trim() || '#DBF2FC';
-    const forgeNavy = rootStyle.getPropertyValue('--tech-blue').trim() || '#007BA7';
-    const forgeCoral = rootStyle.getPropertyValue('--tech-pink').trim() || '#FF2D95';
+    const forgeIce = rootStyle.getPropertyValue('--color-foreground').trim();
+    const forgeNavy = rootStyle.getPropertyValue('--color-primary').trim();
+    const forgeCoral = rootStyle.getPropertyValue('--color-trade-short').trim();
     const rgba = (hex: string, alpha: number) => {
       const channels = hex.replace('#', '').match(/[A-Fa-f0-9]{2}/g);
       if (!channels || channels.length < 3) return `rgba(219, 242, 252, ${alpha})`;
@@ -612,7 +612,7 @@ export function Trading3DBackground({ className = '' }: { className?: string }) 
   }, []);
 
   return (
-    <div ref={containerRef} className={`absolute inset-0 -z-20 overflow-hidden bg-forge-navy ${className}`}>
+    <div ref={containerRef} className={`absolute inset-0 -z-20 overflow-hidden bg-background ${className}`}>
       {/* 1. Underlying subtle original image texture */}
       <img
         src="/images/bannerhero.png"
@@ -627,11 +627,11 @@ export function Trading3DBackground({ className = '' }: { className?: string }) 
       {/* 3. Deep Vignette edges to naturally integrate into dark blue app shell */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forge-navy via-forge-navy/80 to-transparent sm:w-2/3"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent sm:w-2/3"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forge-navy via-transparent to-forge-navy/40"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40"
       />
     </div>
   );

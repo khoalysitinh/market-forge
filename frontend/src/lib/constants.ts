@@ -1,1 +1,1 @@
-export const APP_NAME = "MARKET FORGE";
+export const APP_NAME = "TraFyn";

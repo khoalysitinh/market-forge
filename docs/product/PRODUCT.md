@@ -1,10 +1,10 @@
-# MARKET FORGE — Product Brief
+# TraFyn — Product Brief
 
-**Product:** MARKET FORGE · **Core experience:** The Trading Dojo · **Tagline:** *Train the decision. Not just the trade.*
+**Product:** TraFyn · **Core experience:** TraFyn · **Tagline:** *Train the decision. Not just the trade.*
 
 ## Là gì / không là gì
 
-MARKET FORGE là **nền tảng luyện ra quyết định**, dùng thị trường làm môi trường thực hành.
+TraFyn là **nền tảng luyện ra quyết định**, dùng thị trường làm môi trường thực hành.
 
 Không phải: hệ thống dự báo giá, bot kiếm tiền, sàn giao dịch, công cụ copy trade, hay bằng chứng về hiệu suất trading thật.
 

@@ -1,4 +1,4 @@
-// Command api runs the MARKET FORGE HTTP API.
+// Command api runs the TraFyn HTTP API.
 //
 // Start here when reading the code: main loads config, opens the database,
 // builds the handler (internal/app) and serves until Ctrl+C / SIGTERM.

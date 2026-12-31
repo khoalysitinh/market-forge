@@ -44,5 +44,5 @@ export function CountryFlag({ code }: { code: string }) {
       design = base;
   }
 
-  return <svg aria-hidden="true" viewBox="0 0 24 16" className="h-4 w-6 shrink-0 rounded-[2px] border border-white/15">{design}</svg>;
+  return <svg aria-hidden="true" viewBox="0 0 24 16" className="h-4 w-6 shrink-0 rounded-[2px] border border-foreground/15">{design}</svg>;
 }

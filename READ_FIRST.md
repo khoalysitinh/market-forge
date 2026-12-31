@@ -1,14 +1,14 @@
-# ĐỌC FILE NÀY TRƯỚC — MARKET FORGE Team Brief
+# ĐỌC FILE NÀY TRƯỚC — TraFyn Team Brief
 
 > **Bắt buộc với mọi thành viên** (backend, frontend, review, QA) **trước khi** viết dòng code đầu tiên, mở PR, hay giao việc cho AI.
 > Đọc xong, đánh dấu checklist ở [cuối file](#checklist-đã-đọc) trong PR đầu tiên của bạn.
 
-**Product:** MARKET FORGE · **Core:** The Trading Dojo · **Tagline:** *Train the decision. Not just the trade.*
+**Product:** TraFyn · **Core:** TraFyn · **Tagline:** *Train the decision. Not just the trade.*
 **Phiên bản hiện tại:** v0.1 Foundation · **Repo:** https://github.com/khoalysitinh/market-forge · **Owner:** Khoa (`khoalysitinh`)
 
 ---
 
-## 1. MARKET FORGE là gì — và không là gì
+## 1. TraFyn là gì — và không là gì
 
 Một **nền tảng luyện ra quyết định** có tính tương tác, nhiều người dùng. Trader cùng vào phòng luyện tập, quan sát thị trường (lịch sử hoặc giả lập) **mà không biết tương lai**, đưa ra quyết định **LONG / SHORT / WAIT**, ghi kế hoạch **trước** khi xem kết quả, quyết định bị **khoá**, cả nhóm cùng mở diễn biến, phản biện nhau, và theo dõi tiến bộ.
 
@@ -109,7 +109,7 @@ Mỗi invariant có test bảo vệ — xem [ARCHITECTURE §4](docs/architecture
 
 ### 10.1 Nhiệm vụ
 
-Biến frontend tối thiểu hiện có ([frontend/](frontend/)) thành một giao diện **Trading Dojo** dùng được hằng ngày cho nhóm 3–6 người: rõ ràng, đúng luật, responsive, dark theme kiểu trading terminal — **trên đúng API hiện có**.
+Biến frontend tối thiểu hiện có ([frontend/](frontend/)) thành một giao diện **TraFyn** dùng được hằng ngày cho nhóm 3–6 người: rõ ràng, đúng luật, responsive, dark theme kiểu trading terminal — **trên đúng API hiện có**.
 
 Không bắt đầu lại từ số 0 nếu không cần: code hiện tại đã có API client, CSRF, idempotency key, polling, chart SVG, đủ luồng end-to-end. Hãy đọc nó trước, rồi cải tiến từng phần qua PR nhỏ.
 
@@ -237,7 +237,7 @@ frontend/src/
 Copy vào mô tả PR đầu tiên của bạn:
 
 ```markdown
-- [ ] Tôi đã đọc READ_FIRST.md và hiểu MARKET FORGE KHÔNG phải công cụ dự báo/kiếm tiền.
+- [ ] Tôi đã đọc READ_FIRST.md và hiểu TraFyn KHÔNG phải công cụ dự báo/kiếm tiền.
 - [ ] Tôi thuộc 4 pillar và 10 invariant.
 - [ ] Tôi biết những gì nằm NGOÀI scope và sẽ mở Issue thay vì tự làm.
 - [ ] Tôi sẽ không commit secrets/.env/node_modules/dist và không force-push.

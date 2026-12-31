@@ -56,13 +56,13 @@ func (m *GmailMailer) SendVerificationCode(to, code string) error {
 	}
 
 	message := strings.Join([]string{
-		"From: " + (&mail.Address{Name: "Market Forge", Address: sender.Address}).String(),
+		"From: " + (&mail.Address{Name: "TraFyn", Address: sender.Address}).String(),
 		"To: " + recipient.Address,
-		"Subject: Market Forge email verification code",
+		"Subject: TraFyn email verification code",
 		"MIME-Version: 1.0",
 		"Content-Type: text/plain; charset=UTF-8",
 		"",
-		"Your Market Forge verification code is: " + code,
+		"Your TraFyn verification code is: " + code,
 		"This code expires in 10 minutes.",
 		"",
 	}, "\r\n")

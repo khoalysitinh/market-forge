@@ -117,6 +117,5 @@ export function HeroWaveBackground() {
     };
   }, []);
 
-  // Đảm bảo background thẻ canvas và container chuẩn màu đen #0A0A0A
-  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block size-full bg-[#0A0A0A]" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block size-full bg-background" />;
 }

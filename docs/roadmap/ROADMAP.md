@@ -1,4 +1,4 @@
-# MARKET FORGE — Roadmap
+# TraFyn — Roadmap
 
 Nguyên tắc: mỗi phase chỉ bắt đầu khi phase trước **đúng, có test, có tài liệu**. Mọi thay đổi kiến trúc cần ADR. Không thêm hạ tầng (Redis, queue…) khi chưa **đo được** nhu cầu.
 
@@ -8,7 +8,7 @@ Go API, MariaDB + migrations, auth + session, rooms, trial với dataset giả l
 
 Việc còn mở trước khi gọi Phase 1 "xong hẳn": xem [OWNER_HANDOFF.md](../learning/OWNER_HANDOFF.md) (chạy thử Docker Compose, rate limit login, chuyển quyền owner…).
 
-## Phase 2 — Trading Dojo
+## Phase 2 — TraFyn
 
 - UX nhiều người chơi tốt hơn: thông báo khi đến lượt, SSE thay polling (ADR mới).
 - Peer review phong phú: rubric cấu hình được, thảo luận theo decision.

@@ -1,4 +1,4 @@
-# MARKET FORGE API v1
+# TraFyn API v1
 
 Base path: `/api/v1`. JSON UTF-8. Thời gian ISO-8601 UTC. Giá là **số nguyên ticks**; giá thật = `ticks / 10^price_scale`.
 

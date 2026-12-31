@@ -1,4 +1,4 @@
-# OWNER HANDOFF — MARKET FORGE v0.1 Foundation
+# OWNER HANDOFF — TraFyn v0.1 Foundation
 
 Gửi Khoa. Tài liệu này nói thẳng: cái gì đã có, cái gì đã được **chạy thật để kiểm chứng**, cái gì chưa, và nên bắt đầu học từ đâu.
 
@@ -30,7 +30,7 @@ Gửi Khoa. Tài liệu này nói thẳng: cái gì đã có, cái gì đã đư
 - GitHub Actions — chưa chạy vì chưa push.
 - UI chưa được nhìn bằng mắt trong trình duyệt bởi người bootstrap (đã kiểm chứng ở mức HTTP qua Vite proxy và build). Hãy mở thử và báo lỗi giao diện.
 
-**Lưu ý môi trường:** máy bạn đang có một Vite dev server của project NAS100 cũ chạy ở `127.0.0.1:5173`. Vì vậy MARKET FORGE dùng cổng **5180**. Nếu thấy "nhầm app", kiểm tra cổng.
+**Lưu ý môi trường:** máy bạn đang có một Vite dev server của project NAS100 cũ chạy ở `127.0.0.1:5173`. Vì vậy TraFyn dùng cổng **5180**. Nếu thấy "nhầm app", kiểm tra cổng.
 
 ## 3. Những gì chưa làm (cố ý)
 
@@ -78,7 +78,7 @@ Remote `origin` = `https://github.com/khoalysitinh/market-forge.git`. Tác giả
 Nếu repo chưa tồn tại: tạo repo rỗng trên GitHub (web: New repository → tên `market-forge`, **không** tick README/.gitignore/license), rồi:
 
 ```bash
-cd "C:\Users\Administrator\Downloads\MARKET FORGE"
+cd "C:\Users\Administrator\Downloads\TraFyn"
 git remote -v                       # xác nhận đúng URL (origin đã được thêm)
 git status                          # phải sạch
 git push -u origin main             # KHÔNG dùng --force

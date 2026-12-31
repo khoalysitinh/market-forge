@@ -1,3 +1,4 @@
+import { ThemeToggle, useTheme } from "../components/ThemeToggle";
 // Skills loaded: market-forge-frontend, frontend-design, composition-patterns, react-best-practices, web-design-guidelines
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ApiError, getMarketTicker, getMarkets } from "../api/client";
@@ -124,7 +125,7 @@ function MarketIcon({
 
   return (
     <span
-      className={`relative grid shrink-0 place-items-center rounded-full bg-white/[0.08] ${className}`}
+      className={`relative grid shrink-0 place-items-center rounded-full bg-foreground/[0.08] ${className}`}
       aria-hidden="true"
     >
       {!failed && (
@@ -139,7 +140,7 @@ function MarketIcon({
         <img
           src={`${LOGO_BASE}country/${FLAGS[quote] ?? "US"}.svg`}
           alt=""
-          className="absolute -bottom-0.5 -right-1 size-3.5 rounded-full border border-[#0B0D11]"
+          className="absolute -bottom-0.5 -right-1 size-3.5 rounded-full border border-surface"
         />
       )}
     </span>
@@ -147,9 +148,9 @@ function MarketIcon({
 }
 
 const cardClass =
-  "min-w-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0B0D11]";
+  "min-w-0 overflow-hidden rounded-xl border border-foreground/[0.08] bg-surface";
 const quietButtonClass =
-  "inline-flex min-h-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.035] px-3 text-xs font-medium text-[#DBF2FC]/75 transition-colors hover:border-white/20 hover:bg-white/[0.07] hover:text-[#DBF2FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007BA7] motion-reduce:transition-none";
+  "inline-flex min-h-9 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/[0.035] px-3 text-xs font-medium text-foreground transition-colors hover:border-foreground/20 hover:bg-foreground/[0.07] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
 
 type MarketSelectionProps = {
   market: Market;
@@ -186,16 +187,16 @@ function MarketSelector({ market, markets, onSelect }: MarketSelectionProps) {
           setOpen((value) => !value);
           requestAnimationFrame(() => input.current?.focus());
         }}
-        className="flex min-w-0 items-center gap-2 rounded-lg border border-[#007BA7]/35 bg-[#007BA7]/10 px-2.5 py-1.5 text-left transition-colors hover:bg-[#007BA7]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007BA7] motion-reduce:transition-none"
+        className="flex min-w-0 items-center gap-2 rounded-lg border border-primary/35 bg-primary/10 px-2.5 py-1.5 text-left transition-colors hover:bg-primary/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
       >
         <MarketIcon market={market} className="size-6" />
-        <span className="truncate text-[15px] font-semibold text-[#DBF2FC]">
+        <span className="truncate text-[15px] font-semibold text-foreground">
           {market.symbol}
         </span>
-        <span className="hidden rounded-md border border-white/10 bg-black/20 px-1.5 py-1 font-mono text-[10px] tabular-nums text-[#DBF2FC]/70 sm:inline">
+        <span className="hidden rounded-md border border-foreground/10 bg-elevated px-1.5 py-1 font-mono text-[10px] tabular-nums text-muted sm:inline">
           Perp
         </span>
-        <Icon name="chevron" className="size-4 shrink-0 text-[#DBF2FC]/60" />
+        <Icon name="chevron" className="size-4 shrink-0 text-muted" />
       </button>
 
       {open && (
@@ -209,17 +210,17 @@ function MarketSelector({ market, markets, onSelect }: MarketSelectionProps) {
           <div
             role="dialog"
             aria-label="Choose market"
-            className="absolute left-0 top-12 z-10 w-[min(34rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-white/10 bg-[#0B0D11] shadow-2xl shadow-black/60"
+            className="absolute left-0 top-12 z-10 w-[min(34rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-foreground/10 bg-surface shadow-2xl shadow-black/60"
           >
-            <div className="border-b border-white/10 p-3">
+            <div className="border-b border-foreground/10 p-3">
               <label
                 htmlFor="trade-market-search"
-                className="mb-1.5 block text-[11px] text-[#DBF2FC]/70"
+                className="mb-1.5 block text-[11px] text-muted"
               >
                 Search markets
               </label>
-              <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-2.5">
-                <Icon name="search" className="size-4 text-[#DBF2FC]/50" />
+              <div className="flex items-center gap-2 rounded-lg border border-foreground/10 bg-foreground/[0.04] px-2.5">
+                <Icon name="search" className="size-4 text-muted" />
                 <input
                   ref={input}
                   id="trade-market-search"
@@ -231,7 +232,7 @@ function MarketSelector({ market, markets, onSelect }: MarketSelectionProps) {
                       selectMarket(filtered[0]);
                   }}
                   placeholder="Symbol or asset name"
-                  className="h-10 min-w-0 flex-1 bg-transparent text-sm text-[#DBF2FC] outline-none placeholder:text-[#DBF2FC]/40"
+                  className="h-10 min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted"
                   autoFocus
                 />
               </div>
@@ -242,15 +243,15 @@ function MarketSelector({ market, markets, onSelect }: MarketSelectionProps) {
                   key={item.symbol}
                   type="button"
                   onClick={() => selectMarket(item)}
-                  className="grid w-full grid-cols-[1fr_auto_auto] items-center gap-3 border-b border-white/[0.06] px-3 py-2.5 text-left transition-colors hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#007BA7] motion-reduce:transition-none"
+                  className="grid w-full grid-cols-[1fr_auto_auto] items-center gap-3 border-b border-foreground/[0.06] px-3 py-2.5 text-left transition-colors hover:bg-foreground/[0.05] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary motion-reduce:transition-none"
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <MarketIcon market={item} className="size-6" />
                     <span className="min-w-0">
-                      <span className="block truncate text-xs font-semibold text-[#DBF2FC]">
+                      <span className="block truncate text-xs font-semibold text-foreground">
                         {item.symbol}
                       </span>
-                      <span className="block truncate text-[10px] text-[#DBF2FC]/55">
+                      <span className="block truncate text-[10px] text-muted">
                         {item.name}
                       </span>
                     </span>
@@ -258,12 +259,12 @@ function MarketSelector({ market, markets, onSelect }: MarketSelectionProps) {
                 </button>
               ))}
               {filtered.length === 0 && (
-                <p className="px-4 py-8 text-center text-xs text-[#DBF2FC]/60">
+                <p className="px-4 py-8 text-center text-xs text-muted">
                   No matches in this demo list.
                 </p>
               )}
             </div>
-            <div className="border-t border-white/10 px-3 py-2 text-[10px] text-[#DBF2FC]/55">
+            <div className="border-t border-foreground/10 px-3 py-2 text-[10px] text-muted">
               Market rows are illustrative. Full market search is available in
               TradingView’s chart.
             </div>
@@ -281,23 +282,17 @@ function CommandBar({
   onNotice,
 }: MarketSelectionProps & { onNotice: (message: string) => void }) {
   return (
-    <header className="flex min-h-[52px] shrink-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-white/[0.08] bg-[#0B0D11] px-3 py-2 lg:flex-nowrap lg:gap-4 lg:px-4">
+    <header className="flex min-h-[52px] shrink-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-foreground/[0.08] bg-surface px-3 py-2 lg:flex-nowrap lg:gap-4 lg:px-4">
       <a
         href="/"
-        aria-label="Market Forge home"
+        aria-label="TraFyn home"
         className="flex shrink-0 items-center"
       >
-        <img
-          src="/images/market-forge-logo-full.png"
-          alt="Market Forge"
-          className="h-7 w-auto object-contain"
-          width="1936"
-          height="350"
-        />
+        <span className="tf-wordmark">TraFyn</span>
       </a>
       <MarketSelector market={market} markets={markets} onSelect={onSelect} />
 
-      <div className="flex min-w-0 flex-1 items-center gap-4 overflow-x-auto [scrollbar-width:none] sm:gap-6">
+      <div className="order-last flex min-w-0 basis-full items-center gap-4 overflow-x-auto [scrollbar-width:none] sm:gap-6 lg:order-none lg:flex-1">
         {market.tickerSymbol ? (
           <TickerStats key={market.tickerSymbol} symbol={market.tickerSymbol} />
         ) : (
@@ -306,14 +301,15 @@ function CommandBar({
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
-        <div className="hidden rounded-lg border border-white/10 bg-white/[0.035] px-3 py-1.5 md:block">
-          <span className="block text-[9px] text-[#DBF2FC]/55">
+        <div className="hidden rounded-lg border border-foreground/10 bg-foreground/[0.035] px-3 py-1.5 md:block">
+          <span className="block text-[9px] text-muted">
             Paper balance
           </span>
-          <span className="font-mono text-xs font-semibold tabular-nums text-[#DBF2FC]">
+          <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
             $10,000.00
           </span>
         </div>
+        <ThemeToggle />
         <button
           type="button"
           aria-label="Trading settings"
@@ -327,7 +323,7 @@ function CommandBar({
           onClick={() =>
             onNotice("Practice mode: wallet connection is not enabled.")
           }
-          className="min-h-9 rounded-lg bg-[#007BA7] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#078dbb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DBF2FC] motion-reduce:transition-none"
+          className="tf-button"
         >
           Connect
         </button>
@@ -339,7 +335,7 @@ function CommandBar({
 function QuickStat({
   label,
   value,
-  valueClass = "text-[#DBF2FC]",
+  valueClass = "text-foreground",
 }: {
   label: string;
   value: string;
@@ -347,7 +343,7 @@ function QuickStat({
 }) {
   return (
     <div className="shrink-0">
-      <span className="block text-[9px] text-[#DBF2FC]/55">{label}</span>
+      <span className="block text-[9px] text-muted">{label}</span>
       <span
         className={`block font-mono text-xs font-semibold tabular-nums ${valueClass}`}
       >
@@ -412,16 +408,18 @@ function TickerStats({ symbol }: { symbol: string }) {
 }
 
 function TradingViewChart({ market }: { market: Market }) {
+  const theme = useTheme();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = ref.current;
     if (!container) return;
 
-    const darkBg = "#0B0D11";
-    const gridColor = "rgba(0, 123, 167, 0.16)";
-    const tradeLong = "#22C55E";
-    const tradeShort = "#EF4444";
+    const styles = getComputedStyle(container);
+    const background = styles.getPropertyValue("--color-surface").trim();
+    const gridColor = styles.getPropertyValue("--color-grid").trim();
+    const tradeLong = styles.getPropertyValue("--color-trade-long").trim();
+    const tradeShort = styles.getPropertyValue("--color-trade-short").trim();
     container.replaceChildren();
 
     const widget = document.createElement("div");
@@ -436,12 +434,12 @@ function TradingViewChart({ market }: { market: Market }) {
       symbol: market.tvSymbol,
       interval: "60",
       timezone: "Etc/UTC",
-      theme: "dark",
+      theme,
       style: "1",
       locale: "en",
-      backgroundColor: darkBg,
+      backgroundColor: background,
       gridColor,
-      toolbar_bg: darkBg,
+      toolbar_bg: background,
       allow_symbol_change: false,
       disabled_features: ["header_symbol_search"],
       hide_top_toolbar: false,
@@ -454,7 +452,7 @@ function TradingViewChart({ market }: { market: Market }) {
       withdateranges: false,
       studies: ["Volume@tv-basicstudies"],
       overrides: {
-        "paneProperties.background": darkBg,
+        "paneProperties.background": background,
         "paneProperties.vertGridProperties.color": gridColor,
         "paneProperties.horzGridProperties.color": gridColor,
         "mainSeriesProperties.candleStyle.upColor": tradeLong,
@@ -470,7 +468,7 @@ function TradingViewChart({ market }: { market: Market }) {
     container.append(widget, script);
 
     return () => container.replaceChildren();
-  }, [market.tvSymbol]);
+  }, [market.tvSymbol, theme]);
 
   return (
     <div
@@ -494,7 +492,7 @@ function ChartPanel({ market }: { market: Market }) {
       className={`${cardClass} flex min-h-[360px] min-w-0 flex-col xl:col-start-1 xl:row-start-1`}
       aria-label="Chart workspace"
     >
-      <div className="flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-3 sm:px-4">
+      <div className="flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-3 border-b border-foreground/[0.07] px-3 sm:px-4">
         <div
           role="group"
           aria-label="Chart views"
@@ -506,29 +504,29 @@ function ChartPanel({ market }: { market: Market }) {
               type="button"
               aria-pressed={tab === item}
               onClick={() => setTab(item)}
-              className={`relative h-full text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007BA7] motion-reduce:transition-none ${tab === item ? "text-[#DBF2FC]" : "text-[#DBF2FC]/55 hover:text-[#DBF2FC]/80"}`}
+              className={`relative h-full text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${tab === item ? "text-foreground" : "text-muted hover:text-foreground"}`}
             >
               {item}
               {tab === item && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#007BA7]"
+                  className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-primary"
                 />
               )}
             </button>
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 font-mono text-[9px] text-[#DBF2FC]/55">
+          <span className="rounded-md border border-foreground/[0.08] bg-foreground/[0.03] px-2 py-1 font-mono text-[9px] text-muted">
             1H
           </span>
-          <span className="hidden font-mono text-[9px] text-[#DBF2FC]/45 sm:inline">
+          <span className="hidden font-mono text-[9px] text-muted sm:inline">
             TRADINGVIEW
           </span>
         </div>
       </div>
       {tab === "Chart" ? (
-        <div className="relative min-h-[300px] flex-1 bg-[#0B0D11] lg:min-h-0">
+        <div className="relative min-h-[300px] flex-1 bg-surface lg:min-h-0">
           <TradingViewChart key={market.tvSymbol} market={market} />
         </div>
       ) : (
@@ -536,15 +534,15 @@ function ChartPanel({ market }: { market: Market }) {
           {funding.map((item) => (
             <div
               key={item.label}
-              className="rounded-lg border border-white/[0.07] bg-white/[0.025] p-3"
+              className="rounded-lg border border-foreground/[0.07] bg-foreground/[0.025] p-3"
             >
-              <p className="text-[10px] text-[#DBF2FC]/55">{item.label}</p>
-              <p className="mt-1 font-mono text-sm tabular-nums text-[#DBF2FC]">
+              <p className="text-[10px] text-muted">{item.label}</p>
+              <p className="mt-1 font-mono text-sm tabular-nums text-foreground">
                 {item.value}
               </p>
             </div>
           ))}
-          <p className="text-[10px] leading-5 text-[#DBF2FC]/50 sm:col-span-3 lg:col-span-1">
+          <p className="text-[10px] leading-5 text-muted sm:col-span-3 lg:col-span-1">
             Funding values are illustrative and are not connected to an exchange
             feed.
           </p>
@@ -582,7 +580,7 @@ function OrderBook({ market, markets, onSelect }: MarketSelectionProps) {
       <div
         role="group"
         aria-label="Market data views"
-        className="grid h-12 shrink-0 grid-cols-3 border-b border-white/[0.07] px-2"
+        className="grid h-12 shrink-0 grid-cols-3 border-b border-foreground/[0.07] px-2"
       >
         {(["Order Book", "Trades", "Watchlist"] as const).map((item) => {
           return (
@@ -591,13 +589,13 @@ function OrderBook({ market, markets, onSelect }: MarketSelectionProps) {
               type="button"
               aria-pressed={tab === item}
               onClick={() => setTab(item)}
-              className={`relative px-1 text-[10px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#007BA7] sm:text-[11px] motion-reduce:transition-none ${tab === item ? "text-[#DBF2FC]" : "text-[#DBF2FC]/50 hover:text-[#DBF2FC]/80"}`}
+              className={`relative px-1 text-[10px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary sm:text-[11px] motion-reduce:transition-none ${tab === item ? "text-foreground" : "text-muted hover:text-foreground"}`}
             >
               {item}
               {tab === item && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-[#007BA7]"
+                  className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-primary"
                 />
               )}
             </button>
@@ -607,10 +605,10 @@ function OrderBook({ market, markets, onSelect }: MarketSelectionProps) {
 
       {tab === "Watchlist" ? (
         <div className="min-h-0 flex-1 overflow-y-auto p-2">
-          <p className="px-2 pb-2 pt-1 text-[9px] font-medium text-[#DBF2FC]/50">
+          <p className="px-2 pb-2 pt-1 text-[9px] font-medium text-muted">
             BINANCE FUTURES
           </p>
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-2 px-2 pb-1.5 text-[9px] text-[#DBF2FC]/45">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-2 px-2 pb-1.5 text-[9px] text-muted">
             <span>Pair</span>
           </div>
           {markets.map((item) => (
@@ -619,15 +617,15 @@ function OrderBook({ market, markets, onSelect }: MarketSelectionProps) {
               type="button"
               aria-current={item.symbol === market.symbol ? "true" : undefined}
               onClick={() => onSelect(item)}
-              className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#007BA7] motion-reduce:transition-none ${item.symbol === market.symbol ? "bg-[#007BA7]/10" : ""}`}
+              className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors hover:bg-foreground/[0.05] focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary motion-reduce:transition-none ${item.symbol === market.symbol ? "bg-primary/10" : ""}`}
             >
               <span className="flex min-w-0 items-center gap-2">
                 <MarketIcon market={item} className="size-6" />
                 <span className="min-w-0">
-                  <span className="block truncate text-[10px] font-semibold text-[#DBF2FC]">
+                  <span className="block truncate text-[10px] font-semibold text-foreground">
                     {item.symbol}
                   </span>
-                  <span className="block truncate text-[9px] text-[#DBF2FC]/45">
+                  <span className="block truncate text-[9px] text-muted">
                     {item.category}
                   </span>
                 </span>
@@ -645,7 +643,7 @@ function OrderBook({ market, markets, onSelect }: MarketSelectionProps) {
       ) : market.tickerSymbol ? (
         <LiveOrderBook key={market.tickerSymbol} symbol={market.tickerSymbol} />
       ) : !market.price ? (
-        <p role="status" className="p-3 text-xs text-[#DBF2FC]/70">
+        <p role="status" className="p-3 text-xs text-muted">
           Chưa kết nối order book
         </p>
       ) : (
@@ -657,11 +655,11 @@ function OrderBook({ market, markets, onSelect }: MarketSelectionProps) {
             >
               0.01 <Icon name="chevron" className="ml-1 size-3" />
             </button>
-            <span className="font-mono text-[9px] text-[#DBF2FC]/50">
+            <span className="font-mono text-[9px] text-muted">
               {market.symbol.split("-")[1]}
             </span>
           </div>
-          <div className="grid h-7 shrink-0 grid-cols-3 items-center px-3 font-mono text-[9px] text-[#DBF2FC]/45">
+          <div className="grid h-7 shrink-0 grid-cols-3 items-center px-3 font-mono text-[9px] text-muted">
             <span>Price</span>
             <span className="text-right">Size</span>
             <span className="text-right">Total</span>
@@ -679,10 +677,10 @@ function OrderBook({ market, markets, onSelect }: MarketSelectionProps) {
                 />
               ))}
             </div>
-            <div className="flex h-10 shrink-0 items-center justify-between rounded-lg border-y border-white/[0.06] bg-white/[0.025] px-2 font-mono text-[9px] tabular-nums">
-              <span className="text-[#DBF2FC]/55">Spread</span>
-              <span className="text-[#DBF2FC]">0.01</span>
-              <span className="text-[#DBF2FC]/70">0.006%</span>
+            <div className="flex h-10 shrink-0 items-center justify-between rounded-lg border-y border-foreground/[0.06] bg-foreground/[0.025] px-2 font-mono text-[9px] tabular-nums">
+              <span className="text-muted">Spread</span>
+              <span className="text-foreground">0.01</span>
+              <span className="text-muted">0.006%</span>
             </div>
             <div className="flex min-h-0 flex-col overflow-hidden">
               {bids.map((row, index) => (
@@ -726,14 +724,14 @@ function DepthRow({
         style={{ width: `${Math.min(100, depth)}%` }}
       />
       <span
-        className={`relative z-10 ${isBid ? "text-[#22C55E]" : "text-[#EF4444]"}`}
+        className={`relative z-10 ${isBid ? "text-trade-long" : "text-trade-short"}`}
       >
         {price}
       </span>
-      <span className="relative z-10 text-right text-[#DBF2FC]">
+      <span className="relative z-10 text-right text-foreground">
         {size.toFixed(3)}
       </span>
-      <span className="relative z-10 text-right text-[#DBF2FC]/55">
+      <span className="relative z-10 text-right text-muted">
         {total.toFixed(2)}
       </span>
     </div>
@@ -766,8 +764,8 @@ function OrderEntry({
       aria-label="Order entry"
     >
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-xs font-semibold text-[#DBF2FC]">Place order</h2>
-        <span className="rounded-md border border-white/[0.08] px-1.5 py-1 font-mono text-[8px] text-[#DBF2FC]/50">
+        <h2 className="text-xs font-semibold text-foreground">Place order</h2>
+        <span className="rounded-md border border-foreground/[0.08] px-1.5 py-1 font-mono text-[8px] text-muted">
           PAPER
         </span>
       </div>
@@ -805,25 +803,25 @@ function OrderEntry({
           {accountMode}
         </button>
       </div>
-      <div className="mt-3 grid h-9 shrink-0 grid-cols-3 border-b border-white/[0.08]">
+      <div className="mt-3 grid h-9 shrink-0 grid-cols-3 border-b border-foreground/[0.08]">
         {(["Market", "Limit", "Pro"] as const).map((item) => (
           <button
             key={item}
             type="button"
             aria-pressed={type === item}
             onClick={() => setType(item)}
-            className={`relative border-b-2 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007BA7] motion-reduce:transition-none ${type === item ? "border-[#007BA7] text-[#DBF2FC]" : "border-transparent text-[#DBF2FC]/50 hover:text-[#DBF2FC]"}`}
+            className={`relative border-b-2 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${type === item ? "border-primary text-foreground" : "border-transparent text-muted hover:text-foreground"}`}
           >
             {item}
           </button>
         ))}
       </div>
-      <div className="mt-3 grid h-10 shrink-0 grid-cols-2 gap-1 rounded-xl bg-black/25 p-1">
+      <div className="mt-3 grid h-10 shrink-0 grid-cols-2 gap-1 rounded-xl bg-elevated p-1">
         <button
           type="button"
           aria-pressed={isLong}
           onClick={() => setSide("buy")}
-          className={`rounded-lg text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white motion-reduce:transition-none ${isLong ? "bg-[#22C55E] text-[#06120A]" : "text-[#DBF2FC]/55 hover:text-[#22C55E]"}`}
+          className={`rounded-lg text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus motion-reduce:transition-none ${isLong ? "bg-trade-long text-background" : "text-muted hover:text-trade-long"}`}
         >
           Buy / Long
         </button>
@@ -831,39 +829,39 @@ function OrderEntry({
           type="button"
           aria-pressed={!isLong}
           onClick={() => setSide("sell")}
-          className={`rounded-lg text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white motion-reduce:transition-none ${!isLong ? "bg-[#EF4444] text-white" : "text-[#DBF2FC]/55 hover:text-[#EF4444]"}`}
+          className={`rounded-lg text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus motion-reduce:transition-none ${!isLong ? "bg-trade-short text-background" : "text-muted hover:text-trade-short"}`}
         >
           Sell / Short
         </button>
       </div>
 
-      <div className="mt-4 space-y-3 border-b border-white/[0.07] pb-4 text-[10px]">
+      <div className="mt-4 space-y-3 border-b border-foreground/[0.07] pb-4 text-[10px]">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[#DBF2FC]/55">Available to trade</span>
-          <span className="font-mono tabular-nums text-[#DBF2FC]">
+          <span className="text-muted">Available to trade</span>
+          <span className="font-mono tabular-nums text-foreground">
             10,000.00 USDC
           </span>
         </div>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[#DBF2FC]/55">Current position</span>
-          <span className="font-mono tabular-nums text-[#DBF2FC]">
+          <span className="text-muted">Current position</span>
+          <span className="font-mono tabular-nums text-foreground">
             0.000 {asset}
           </span>
         </div>
       </div>
 
       {type === "Limit" && (
-        <label className="mt-3 block text-[10px] text-[#DBF2FC]/60">
+        <label className="mt-3 block text-[10px] text-muted">
           Limit price
           <input
             aria-label="Limit price"
             type="number"
             placeholder={market.price}
-            className="mt-1 h-9 w-full rounded-lg border border-white/10 bg-white/[0.03] px-2.5 font-mono text-xs tabular-nums text-[#DBF2FC] outline-none placeholder:text-[#DBF2FC]/35 focus:border-[#007BA7] focus-visible:outline-2 focus-visible:outline-[#007BA7]"
+            className="mt-1 h-9 w-full rounded-lg border border-foreground/10 bg-foreground/[0.03] px-2.5 font-mono text-xs tabular-nums text-foreground outline-none placeholder:text-muted focus:border-primary focus-visible:outline-2 focus-visible:outline-primary"
           />
         </label>
       )}
-      <label className="mt-3 flex h-10 shrink-0 items-center justify-between rounded-lg border border-white/[0.08] bg-white/[0.025] px-2.5 text-[10px] text-[#DBF2FC]/55">
+      <label className="mt-3 flex h-10 shrink-0 items-center justify-between rounded-lg border border-foreground/[0.08] bg-foreground/[0.025] px-2.5 text-[10px] text-muted">
         Size
         <input
           aria-label="Order size percentage"
@@ -874,9 +872,9 @@ function OrderEntry({
           onChange={(event) =>
             setPercent(Math.max(0, Math.min(100, Number(event.target.value))))
           }
-          className="w-20 bg-transparent text-right font-mono tabular-nums text-[#DBF2FC] outline-none"
+          className="w-20 bg-transparent text-right font-mono tabular-nums text-foreground outline-none"
         />
-        <span className="text-[#DBF2FC]">%</span>
+        <span className="text-foreground">%</span>
       </label>
       <div className="mt-2 flex shrink-0 items-center gap-2">
         <input
@@ -886,19 +884,19 @@ function OrderEntry({
           max="100"
           value={percent}
           onChange={(event) => setPercent(Number(event.target.value))}
-          className="h-1 w-full accent-[#007BA7]"
+          className="h-1 w-full accent-primary"
         />
-        <span className="w-8 text-right font-mono text-[10px] tabular-nums text-[#DBF2FC]/75">
+        <span className="w-8 text-right font-mono text-[10px] tabular-nums text-foreground">
           {percent}%
         </span>
       </div>
-      <div className="mt-3 flex shrink-0 flex-col gap-2 text-[10px] text-[#DBF2FC]/75">
+      <div className="mt-3 flex shrink-0 flex-col gap-2 text-[10px] text-foreground">
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
             checked={reduceOnly}
             onChange={(event) => setReduceOnly(event.target.checked)}
-            className="size-3.5 accent-[#007BA7]"
+            className="size-3.5 accent-primary"
           />
           Reduce Only
         </label>
@@ -907,7 +905,7 @@ function OrderEntry({
             type="checkbox"
             checked={risk}
             onChange={(event) => setRisk(event.target.checked)}
-            className="size-3.5 accent-[#007BA7]"
+            className="size-3.5 accent-primary"
           />
           Take Profit / Stop Loss
         </label>
@@ -917,12 +915,12 @@ function OrderEntry({
           <input
             aria-label="Take profit"
             placeholder="Take profit"
-            className="h-9 min-w-0 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-[10px] text-[#DBF2FC] outline-none placeholder:text-[#DBF2FC]/40 focus:border-[#007BA7]"
+            className="h-9 min-w-0 rounded-lg border border-foreground/10 bg-foreground/[0.03] px-2 text-[10px] text-foreground outline-none placeholder:text-muted focus:border-primary"
           />
           <input
             aria-label="Stop loss"
             placeholder="Stop loss"
-            className="h-9 min-w-0 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-[10px] text-[#DBF2FC] outline-none placeholder:text-[#DBF2FC]/40 focus:border-[#007BA7]"
+            className="h-9 min-w-0 rounded-lg border border-foreground/10 bg-foreground/[0.03] px-2 text-[10px] text-foreground outline-none placeholder:text-muted focus:border-primary"
           />
         </div>
       )}
@@ -931,18 +929,18 @@ function OrderEntry({
         <button
           type="button"
           onClick={onConnect}
-          className={`min-h-11 w-full rounded-lg text-xs font-bold transition-[filter,transform] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DBF2FC] motion-reduce:transition-none ${isLong ? "bg-[#22C55E] text-[#06120A]" : "bg-[#EF4444] text-white"}`}
+          className={`min-h-11 w-full rounded-lg text-xs font-bold transition-[filter,transform] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none ${isLong ? "bg-trade-long text-background" : "bg-trade-short text-background"}`}
         >
           {isLong ? `Long ${asset}` : `Short ${asset}`}
         </button>
-        <div className="mt-3 space-y-2 border-t border-white/[0.07] pt-3 text-[9px]">
+        <div className="mt-3 space-y-2 border-t border-foreground/[0.07] pt-3 text-[9px]">
           <MetricLine label="Liquidation price" value="—" />
           <MetricLine label="Order value" value="—" />
           <MetricLine label="Margin required" value="—" />
           <MetricLine
             label="Slippage"
             value="Est: 0% / Max: 8.00%"
-            valueClass="text-[#007BA7]"
+            valueClass="text-primary"
           />
         </div>
       </div>
@@ -953,7 +951,7 @@ function OrderEntry({
 function MetricLine({
   label,
   value,
-  valueClass = "text-[#DBF2FC]",
+  valueClass = "text-foreground",
 }: {
   label: string;
   value: string;
@@ -961,7 +959,7 @@ function MetricLine({
 }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-[#DBF2FC]/50">{label}</span>
+      <span className="text-muted">{label}</span>
       <span className={`font-mono tabular-nums ${valueClass}`}>{value}</span>
     </div>
   );
@@ -986,7 +984,7 @@ function PortfolioDock() {
       <div
         role="group"
         aria-label="Portfolio sections"
-        className="flex min-h-11 shrink-0 items-center gap-4 overflow-x-auto border-b border-white/[0.07] px-3 sm:gap-6 sm:px-4"
+        className="flex min-h-11 shrink-0 items-center gap-4 overflow-x-auto border-b border-foreground/[0.07] px-3 sm:gap-6 sm:px-4"
       >
         {tabs.map((item) => {
           return (
@@ -995,18 +993,18 @@ function PortfolioDock() {
               type="button"
               aria-pressed={tab === item.label}
               onClick={() => setTab(item.label)}
-              className={`relative flex h-11 shrink-0 items-center gap-1.5 text-[10px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007BA7] sm:text-[11px] motion-reduce:transition-none ${tab === item.label ? "text-[#DBF2FC]" : "text-[#DBF2FC]/50 hover:text-[#DBF2FC]/80"}`}
+              className={`relative flex h-11 shrink-0 items-center gap-1.5 text-[10px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-[11px] motion-reduce:transition-none ${tab === item.label ? "text-foreground" : "text-muted hover:text-foreground"}`}
             >
               {item.label}
               {item.count !== undefined && (
-                <span className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[9px] tabular-nums text-[#DBF2FC]/55">
+                <span className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[9px] tabular-nums text-muted">
                   {item.count}
                 </span>
               )}
               {tab === item.label && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#007BA7]"
+                  className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-primary"
                 />
               )}
             </button>
@@ -1015,10 +1013,10 @@ function PortfolioDock() {
       </div>
       <div className="grid min-h-[135px] flex-1 place-items-center px-3 py-5 text-center">
         <div>
-          <div className="mx-auto mb-2 grid size-8 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.025] text-[#DBF2FC]/40">
+          <div className="mx-auto mb-2 grid size-8 place-items-center rounded-lg border border-foreground/[0.08] bg-foreground/[0.025] text-muted">
             <Icon name="candle" className="size-4" />
           </div>
-          <p className="text-[11px] font-medium text-[#DBF2FC]/75">
+          <p className="text-[11px] font-medium text-foreground">
             {tab === "Positions"
               ? "No open positions"
               : tab === "Open Orders"
@@ -1027,7 +1025,7 @@ function PortfolioDock() {
                   ? "No trades yet"
                   : "No balance activity"}
           </p>
-          <p className="mt-1 text-[9px] text-[#DBF2FC]/40">
+          <p className="mt-1 text-[9px] text-muted">
             Your paper trading activity will appear here.
           </p>
         </div>
@@ -1040,6 +1038,15 @@ type CatalogState =
   | { status: "loading" }
   | { status: "error"; code: string }
   | { status: "ready"; markets: Market[] };
+
+function CatalogMessage({ message, error = false }: { message: string; error?: boolean }) {
+  return (
+    <div className="flex items-center justify-between gap-3 p-4">
+      <p role={error ? "alert" : "status"}>{message}</p>
+      <ThemeToggle />
+    </div>
+  );
+}
 
 export function TradePage() {
   const [selectedSymbol, setSelectSymbol] = useState(() => {
@@ -1072,17 +1079,13 @@ export function TradePage() {
 
   if (catalog.status === "loading") {
     return (
-      <p role="status" className="p-4">
-        Đang tải danh sách hợp đồng…
-      </p>
+      <CatalogMessage message="Đang tải danh sách hợp đồng…" />
     );
   }
 
   if (catalog.status === "error") {
     return (
-      <p role="alert" className="p-4">
-        Lỗi tải danh sách ({catalog.code})
-      </p>
+      <CatalogMessage message={`Lỗi tải danh sách (${catalog.code})`} error />
     );
   }
 
@@ -1094,9 +1097,7 @@ export function TradePage() {
 
   if (!market) {
     return (
-      <p role="status" className="p-4">
-        Sàn chưa trả về hợp đồng nào
-      </p>
+      <CatalogMessage message="Sàn chưa trả về hợp đồng nào" />
     );
   }
 
@@ -1107,7 +1108,7 @@ export function TradePage() {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-2 overflow-hidden bg-[#050507] p-2 text-[#DBF2FC]">
+    <div className="flex h-full min-h-0 flex-col gap-2 overflow-hidden bg-background p-2 text-foreground">
       <CommandBar
         market={market}
         markets={markets}
@@ -1130,14 +1131,14 @@ export function TradePage() {
       {notice && (
         <div
           role="status"
-          className="fixed bottom-4 left-1/2 z-[80] flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-3 rounded-lg border border-white/10 bg-[#0B0D11] px-3 py-2 text-xs text-[#DBF2FC] shadow-xl"
+          className="fixed bottom-4 left-1/2 z-[80] flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-3 rounded-lg border border-foreground/10 bg-surface px-3 py-2 text-xs text-foreground shadow-xl"
         >
           <span>{notice}</span>
           <button
             type="button"
             onClick={() => setNotice("")}
             aria-label="Dismiss message"
-            className="text-[#007BA7]"
+            className="text-primary"
           >
             ×
           </button>

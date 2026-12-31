@@ -29,7 +29,7 @@ type Options struct {
 	MultiStatements bool
 }
 
-// NormalizeDSN forces the connection settings MARKET FORGE relies on:
+// NormalizeDSN forces the connection settings TraFyn relies on:
 // all DATETIME values are UTC and are scanned into time.Time.
 func NormalizeDSN(dsn string, opts Options) (string, error) {
 	cfg, err := mysql.ParseDSN(dsn)

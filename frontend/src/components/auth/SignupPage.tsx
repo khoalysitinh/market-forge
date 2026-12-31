@@ -1,3 +1,4 @@
+import { ThemeToggle } from "../ThemeToggle";
 import { useEffect, useState, type FormEvent } from "react";
 import { getSignupStatus, startSignup, signupError } from "../../api/signup";
 import { SignupDetailsForm } from "./SignupDetailsForm";
@@ -47,17 +48,18 @@ export function SignupPage({ mode }: { mode: Exclude<AuthMode, "login"> }) {
   }
 
   return (
-    <div lang="vi" className="relative isolate flex min-h-svh flex-col bg-tech-dark text-tech-ice [color-scheme:dark]">
+    <div lang="vi" className="relative isolate flex min-h-svh flex-col bg-background text-foreground">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,123,167,0.22),transparent_57%)]" />
       <header className="mx-auto flex w-full max-w-6xl px-5 py-6 sm:px-10 sm:py-8">
-        <a href="/" aria-label="Market Forge, trang chủ" className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tech-ice">
-          <img src="/images/market-forge-logo-full.png" alt="Market Forge" width="1936" height="350" className="h-auto w-40 sm:w-48" />
+        <a href="/" aria-label="TraFyn, trang chủ" className="inline-flex min-h-11 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
+          <span className="tf-wordmark">TraFyn</span>
         </a>
+        <div className="ml-auto"><ThemeToggle /></div>
       </header>
 
       <div className="grid flex-1 place-items-start justify-items-center px-4 pt-8 pb-12 sm:place-items-center sm:py-12">
-        <section aria-labelledby="signup-title" className="w-full min-w-0 max-w-[440px] overflow-hidden rounded-2xl border border-tech-ice/15 bg-forge-surface shadow-[0_24px_100px_rgba(0,0,0,0.4)]">
-          <div aria-hidden="true" className="h-0.5 bg-linear-to-r from-tech-blue via-tech-blue/65 to-tech-pink/65" />
+        <section aria-labelledby="signup-title" className="w-full min-w-0 max-w-[440px] overflow-hidden rounded-2xl border border-foreground/15 bg-surface shadow-dialog">
+          <div aria-hidden="true" className="h-0.5 bg-linear-to-r from-primary via-primary/65 to-danger/65" />
           <div className="px-6 pt-8 pb-6 sm:px-9 sm:pt-9 sm:pb-7">
             <h1 id="signup-title" className="text-[2rem] leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
               {mode === "signup-profile" ? "Thông tin của bạn" : mode === "signup-password" ? "Tạo mật khẩu" : verifying ? "Xác nhận Gmail" : "Tạo tài khoản"}
@@ -88,25 +90,25 @@ export function SignupPage({ mode }: { mode: Exclude<AuthMode, "login"> }) {
                   className={signupInputClass}
                 />
                 {hasError && (
-                  <p id="signup-feedback" role="alert" className="text-sm leading-relaxed text-tech-ice/85">
+                  <p id="signup-feedback" role="alert" className="text-sm leading-relaxed text-foreground">
                     Nhập địa chỉ Gmail hợp lệ, ví dụ ten@gmail.com.
                   </p>
                 )}
               </div>
-              {message && <p role="alert" className="text-sm text-tech-pink">{message}</p>}
+              {message && <p role="alert" className="text-sm text-danger">{message}</p>}
               <button type="submit" disabled={pending} className={signupButtonClass}>{pending ? "Đang gửi mã…" : "Đăng ký"}</button>
             </form>}
 
-            <p className="mt-7 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-tech-ice/12 pt-5 text-sm text-tech-ice/70">
+            <p className="mt-7 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-foreground/12 pt-5 text-sm text-muted">
               {verifying ? (
                 <>
                   Gmail chưa đúng?
-                  <button type="button" onClick={() => navigateSignup("/signup", true)} className="min-h-11 rounded-sm font-semibold text-tech-ice underline decoration-tech-blue underline-offset-4 hover:decoration-tech-ice focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tech-ice">Đổi email</button>
+                  <button type="button" onClick={() => navigateSignup("/signup", true)} className="min-h-11 rounded-sm font-semibold text-foreground underline decoration-primary underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">Đổi email</button>
                 </>
               ) : (
                 <>
                   Đã có tài khoản?
-                  <a href="/login" className="inline-flex min-h-11 items-center rounded-sm font-semibold text-tech-ice underline decoration-tech-blue underline-offset-4 hover:decoration-tech-ice focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tech-ice">Đăng nhập</a>
+                  <a href="/login" className="inline-flex min-h-11 items-center rounded-sm font-semibold text-foreground underline decoration-primary underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">Đăng nhập</a>
                 </>
               )}
             </p>

@@ -69,7 +69,7 @@ export function App() {
 
   return (
     <div
-      className={`flex flex-col font-sans antialiased bg-[#0A0A0A] text-[#DBF2FC] ${
+      className={`flex flex-col font-sans antialiased bg-background text-foreground ${
         isTradeRoute || isCommunityRoute ? 'h-dvh overflow-hidden' : 'min-h-screen'
       }`}
     >

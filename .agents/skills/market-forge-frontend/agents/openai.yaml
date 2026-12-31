@@ -1,0 +1,7 @@
+interface:
+  display_name: "TraFyn Frontend"
+  short_description: "Phát triển và rà soát giao diện TraFyn"
+  default_prompt: "Dùng $market-forge-frontend để xử lý yêu cầu frontend TraFyn theo luồng người dùng và hợp đồng API liên quan."
+
+policy:
+  allow_implicit_invocation: true

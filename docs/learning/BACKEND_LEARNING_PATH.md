@@ -1,4 +1,4 @@
-# Backend Learning Path — học Go từ chính MARKET FORGE
+# Backend Learning Path — học Go từ chính TraFyn
 
 Dành cho người đã vững SQL/MariaDB, Linux, đọc log, debug API — và đang học Go + kiến trúc backend.
 

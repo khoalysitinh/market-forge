@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { HeroSection } from "../components/HeroSection";
 import "./landing.css";
 
@@ -41,10 +41,10 @@ function PracticeLoop() {
   const [step, setStep] = useState<(typeof PRACTICE_STEPS)[number]>(PRACTICE_STEPS[0]);
 
   return (
-    <section id="how-it-works" aria-labelledby="practice-heading" className="landing-section landing-practice" data-header-theme="dark">
+    <section id="how-it-works" aria-labelledby="practice-heading" className="landing-section landing-practice">
       <div className="landing-shell">
         <div className="landing-practice-grid">
-          <div className="landing-practice-content">
+          <div className="landing-practice-content" data-landing-reveal>
             <p className="landing-kicker">How it works</p>
             <h2 id="practice-heading" className="landing-heading">
               Four steps.<br />One shared market.
@@ -76,18 +76,7 @@ function PracticeLoop() {
             <a className="landing-text-link" href="#product">Try a practice decision <span aria-hidden="true">↓</span></a>
           </div>
 
-          <div className="landing-candle-stage" data-step={step.number} aria-hidden="true">
-            <div className="landing-candle-halo" />
-            <img
-              className="landing-candle-art landing-art-reveal"
-              src="/images/botanical-candles.webp"
-              width={1056}
-              height={1056}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <div className="landing-replay-card" aria-label="Shared replay state"><div><span className="landing-replay-dot"></span><strong>Round 04</strong><span>Decision open</span></div><div><span>Your room</span><strong>6 traders</strong><span>3 decisions sealed</span></div><div><span>Replay</span><strong>NAS100</strong><span>1 hour · paused</span></div></div>
         </div>
       </div>
     </section>
@@ -104,18 +93,9 @@ function DecisionDemo() {
   }
 
   return (
-    <section id="product" aria-labelledby="decision-heading" className="landing-section landing-decision" data-header-theme="dark">
-      <img
-        className="landing-branch-art landing-art-reveal"
-        src="/images/decision-branches.webp"
-        alt=""
-        width={1672}
-        height={941}
-        loading="lazy"
-        decoding="async"
-      />
-      <div className="landing-shell landing-decision-content">
-        <p className="landing-kicker">Inside the Trading Dojo</p>
+    <section id="product" aria-labelledby="decision-heading" className="landing-section landing-decision">
+      <div className="landing-shell landing-decision-content" data-landing-reveal>
+        <p className="landing-kicker">Inside TraFyn</p>
         <h2 id="decision-heading" className="landing-heading">What would<br />you do next?</h2>
 
         <form className="landing-demo" onSubmit={showPrompt}>
@@ -144,7 +124,7 @@ function DecisionDemo() {
               ))}
             </div>
           </fieldset>
-          <button className="landing-button landing-button-solid" type="submit">
+          <button className="tf-button landing-button" type="submit">
             Show review prompt <span aria-hidden="true">↗</span>
           </button>
           <div className="landing-review" aria-live="polite" aria-atomic="true">
@@ -158,25 +138,14 @@ function DecisionDemo() {
 
 function GroupPractice() {
   return (
-    <section id="community" aria-labelledby="community-heading" className="landing-section landing-community" data-header-theme="dark">
-      <div className="landing-stream" aria-hidden="true">
-        <img
-          className="landing-art-reveal"
-          src="/images/liquidity-stream.webp"
-          width={2061}
-          height={763}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div id="about" className="landing-shell landing-community-content">
+    <section id="community" aria-labelledby="community-heading" className="landing-section landing-community">
+      <div id="about" className="landing-shell landing-community-content" data-landing-reveal>
         <p className="landing-kicker">Group practice</p>
         <h2 id="community-heading" className="landing-heading">One replay.<br />Different perspectives.</h2>
         <p>Share a market and a clock. Record your decisions independently, then compare how each person read the same setup.</p>
         <div className="landing-actions">
-          <a className="landing-button landing-button-solid" href="#/signup">Get started <span aria-hidden="true">↗</span></a>
-          <a className="landing-text-link" href="/community/docs">Read the Dojo guide <span aria-hidden="true">↗</span></a>
+          <a className="tf-button landing-button" href="#/signup">Get started <span aria-hidden="true">↗</span></a>
+          <a className="landing-text-link" href="/community/docs">Read the TraFyn guide <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -184,8 +153,25 @@ function GroupPractice() {
 }
 
 export function LandingPage() {
+  const page = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!page.current || !window.IntersectionObserver) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute("data-landing-reveal", "entered");
+        observer.unobserve(target);
+      }
+    }, { rootMargin: "0px 0px -10% 0px" });
+
+    page.current.querySelectorAll("[data-landing-reveal]").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="landing-page">
+    <div className="landing-page" ref={page}>
       <HeroSection />
       <PracticeLoop />
       <DecisionDemo />
@@ -193,3 +179,4 @@ export function LandingPage() {
     </div>
   );
 }
+

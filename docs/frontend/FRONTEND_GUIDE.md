@@ -1,4 +1,4 @@
-# Frontend Guide — dựng giao diện Trading Dojo
+# Frontend Guide — dựng giao diện TraFyn
 
 Dành cho team frontend. Đọc hết file này (~20 phút) là đủ để chạy project, hiểu sản phẩm và mở PR đầu tiên — **không cần ai giải thích thêm, không cần biết Go**.
 

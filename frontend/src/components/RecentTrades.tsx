@@ -42,10 +42,10 @@ export function RecentTrades({ symbol }: { symbol: string }) {
   return (
     <div className='min-h-0 flex-1 overflow-auto px-3 pb-2'>
       <table className='w-full text-left text-[10px]'>
-        <caption className='py-2 text-left text-xs text-[#DBF2FC]/70'>
+        <caption className='py-2 text-left text-xs text-muted'>
           Recent aggregate trades
         </caption>
-        <thead className='text-[#DBF2FC]/70'>
+        <thead className='text-muted'>
           <tr>
             <th scope='col' className='pr-2 font-medium'>Price</th>
             <th scope='col' className='px-2 text-right font-medium'>Size</th>
@@ -57,7 +57,7 @@ export function RecentTrades({ symbol }: { symbol: string }) {
             <tr key={trade.id}>
               <td className='py-1 pr-2'>{trade.price}</td>
               <td className='px-2 text-right'>{trade.quantity}</td>
-              <td className={trade.side === 'buy' ? 'pl-2 text-right text-[#22C55E]' : 'pl-2 text-right text-[#EF4444]'}>
+              <td className={trade.side === 'buy' ? 'pl-2 text-right text-trade-long' : 'pl-2 text-right text-trade-short'}>
                 {trade.side === 'buy' ? 'Buy' : 'Sell'}
               </td>
             </tr>

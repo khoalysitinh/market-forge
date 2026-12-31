@@ -147,11 +147,11 @@ export function LiveOrderBook({ symbol }: { symbol: string }) {
 
   return (
     <div className='flex min-h-0 flex-1 flex-col px-2 pb-2'>
-      <div className='flex h-8 shrink-0 items-center justify-between px-1 text-[10px] text-[#DBF2FC]/60'>
+      <div className='flex h-8 shrink-0 items-center justify-between px-1 text-[10px] text-muted'>
         <span>{isLive ? 'Binance Futures · Live' : 'Binance Futures · Snapshot'}</span>
         <span className='font-mono tabular-nums'>{state.book.symbol}</span>
       </div>
-      <div className={`grid ${depthColumns} items-center border-b border-white/[0.06] px-1 pb-1.5 text-[10px] font-medium text-[#DBF2FC]/65`}>
+      <div className={`grid ${depthColumns} items-center border-b border-foreground/[0.06] px-1 pb-1.5 text-[10px] font-medium text-muted`}>
         <span className='min-w-0 whitespace-nowrap'>Price (USDT)</span>
         <span className='min-w-0 whitespace-nowrap text-right' title='Độ rộng thanh biểu thị khối lượng tại mức giá này'>Size · bar</span>
         <span className='min-w-0 whitespace-nowrap text-right'>Total ({baseAsset})</span>
@@ -171,30 +171,30 @@ export function LiveOrderBook({ symbol }: { symbol: string }) {
           ))}
         </div>
 
-        <div className='my-1 grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center rounded-md border-y border-white/[0.07] bg-white/[0.025] px-2 py-1'>
+        <div className='my-1 grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center rounded-md border-y border-foreground/[0.07] bg-foreground/[0.025] px-2 py-1'>
           <span className='min-w-0'>
-            <span className='block text-[9px] leading-4 text-[#DBF2FC]/55'>Best bid</span>
-            <span className='block truncate font-mono text-[14px] font-semibold leading-5 tabular-nums text-[#DBF2FC]'>
+            <span className='block text-[9px] leading-4 text-muted'>Best bid</span>
+            <span className='block truncate font-mono text-[14px] font-semibold leading-5 tabular-nums text-foreground'>
               {bestBid.price}
             </span>
           </span>
           <span className='text-right'>
-            <span className='block text-[9px] leading-4 text-[#DBF2FC]/55'>Spread</span>
-            <span className='font-mono text-[10px] leading-5 tabular-nums text-[#DBF2FC]/85'>
+            <span className='block text-[9px] leading-4 text-muted'>Spread</span>
+            <span className='font-mono text-[10px] leading-5 tabular-nums text-foreground'>
               {spread.toLocaleString('en-US')} ({spreadPercent.toFixed(3)}%)
             </span>
           </span>
           <div className='col-span-2 mt-1'>
             <div className='mb-1 flex items-center justify-between font-mono text-[10px] font-medium tabular-nums'>
-              <span className='text-[#22C55E]'>B {bidDepthLabel}%</span>
-              <span className='text-[#EF4444]'>{askDepthLabel}% S</span>
+              <span className='text-trade-long'>B {bidDepthLabel}%</span>
+              <span className='text-trade-short'>{askDepthLabel}% S</span>
             </div>
             <div
               role='img'
               aria-label={`Visible order book depth: bids ${bidDepthLabel} percent, asks ${askDepthLabel} percent`}
-              className='flex h-1.5 overflow-hidden rounded-full bg-[#EF4444]'
+              className='flex h-1.5 overflow-hidden rounded-full bg-trade-short'
             >
-              <span aria-hidden='true' className='h-full bg-[#22C55E]' style={{ width: `${bidDepthPercent}%` }} />
+              <span aria-hidden='true' className='h-full bg-trade-long' style={{ width: `${bidDepthPercent}%` }} />
             </div>
           </div>
         </div>
@@ -212,7 +212,7 @@ export function LiveOrderBook({ symbol }: { symbol: string }) {
           ))}
         </div>
       </div>
-      <div className='flex shrink-0 items-center justify-between px-1 pt-1 text-[9px] text-[#DBF2FC]/55'>
+      <div className='flex shrink-0 items-center justify-between px-1 pt-1 text-[9px] text-muted'>
         <span>{isLive ? '20 mức giá · cập nhật 100 ms' : 'Snapshot · làm mới mỗi giây'}</span>
       </div>
     </div>
@@ -284,16 +284,16 @@ const DepthRow = memo(function DepthRow({
     <div className={`relative grid h-[25px] shrink-0 ${depthColumns} items-center font-mono text-[11px] leading-none tabular-nums`} data-order-book-row='true'>
       <span
         aria-hidden='true'
-        className={`pointer-events-none absolute inset-y-0 right-0 ${isBid ? 'bg-[rgba(34,197,94,0.16)]' : 'bg-[rgba(239,68,68,0.16)]'}`}
+        className={`pointer-events-none absolute inset-y-0 right-0 ${isBid ? 'bg-trade-long/15' : 'bg-trade-short/15'}`}
         style={{ width: `${depthPercent}%` }}
       />
-      <span className={`relative z-10 min-w-0 truncate whitespace-nowrap pl-2 ${isBid ? 'text-[#22C55E]' : 'text-[#EF4444]'}`}>
+      <span className={`relative z-10 min-w-0 truncate whitespace-nowrap pl-2 ${isBid ? 'text-trade-long' : 'text-trade-short'}`}>
         {price}
       </span>
-      <span className='relative z-10 min-w-0 truncate whitespace-nowrap pr-1 text-right text-[#DBF2FC]'>
+      <span className='relative z-10 min-w-0 truncate whitespace-nowrap pr-1 text-right text-foreground'>
         {size}
       </span>
-      <span className='relative z-10 min-w-0 truncate whitespace-nowrap pr-2 text-right text-[#DBF2FC]/80'>
+      <span className='relative z-10 min-w-0 truncate whitespace-nowrap pr-2 text-right text-foreground'>
         {total}
       </span>
     </div>

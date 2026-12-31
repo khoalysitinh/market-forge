@@ -1,4 +1,4 @@
-# MARKET FORGE developer commands for Windows PowerShell.
+# TraFyn developer commands for Windows PowerShell.
 #   .\scripts\mf.ps1 test
 #   .\scripts\mf.ps1 test-integration
 # Reads KEY=VALUE lines from .env (if present) into this process only.

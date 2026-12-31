@@ -1,4 +1,4 @@
-# Market Forge — Đăng ký, đăng nhập và tiếp tục đăng ký
+# TraFyn — Đăng ký, đăng nhập và tiếp tục đăng ký
 
 **Trạng thái.** Đặc tả để triển khai sau. Các màn hình, API và trường DB dưới đây là thiết kế đề xuất.
 
@@ -9,7 +9,7 @@
 | Bước | Màn hình | Các trường theo thứ tự | Điều kiện sang bước tiếp theo |
 |---|---|---|---|
 | 1 | `/signup` | Gmail | Khi mở trang chỉ hiện một ô Gmail. Khi bấm **Tiếp tục**, Go kiểm tra địa chỉ `@gmail.com`, lưu hồ sơ đăng ký tạm và yêu cầu gửi mã qua email. |
-| 2 | `/signup/verify-email` | Passcode | Mã gửi qua Gmail đúng, còn hạn và chưa được sử dụng. Go ghi thời điểm xác nhận email. Luồng này dùng mã do Market Forge gửi. |
+| 2 | `/signup/verify-email` | Passcode | Mã gửi qua Gmail đúng, còn hạn và chưa được sử dụng. Go ghi thời điểm xác nhận email. Luồng này dùng mã do TraFyn gửi. |
 | 3 | `/signup/password` | Mật khẩu, nhập lại mật khẩu | Nút **Tiếp theo** khả dụng khi mật khẩu có ít nhất 10 ký tự, tối đa 72 byte theo bcrypt hiện tại, và hai ô khớp. Go kiểm tra lại điều kiện, lưu hash và chuyển sang bước thông tin. |
 | 4 | `/signup/profile` | Quốc gia → Họ và tên → Số điện thoại → Đồng ý điều khoản | Nút **Xác nhận** chỉ sáng và bấm được khi tất cả trường hợp lệ và người dùng đã tích đồng ý. Go kiểm tra lại dữ liệu và tiến độ trước khi tạo tài khoản. |
 

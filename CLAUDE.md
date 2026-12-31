@@ -1,6 +1,6 @@
 # CLAUDE.md — Project instructions for Claude sessions
 
-MARKET FORGE is a **learning project**. The owner (Khoa) is moving from Technical
+TraFyn is a **learning project**. The owner (Khoa) is moving from Technical
 Support into Backend Engineering. Strong in SQL/MariaDB, Linux, API
 troubleshooting, logs. Still learning Go, application architecture, testing,
 concurrency. The team is Vietnamese; explain in Vietnamese unless asked otherwise.

@@ -1,4 +1,4 @@
-// Command demo plays one full Trading Dojo round with two fresh users
+// Command demo plays one full TraFyn round with two fresh users
 // against a running API, printing every step. It is a plain HTTP client:
 // read it to see exactly what the frontend does.
 //

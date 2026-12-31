@@ -1,31 +1,166 @@
 @import "tailwindcss";
 
-@theme {
-  /* Core 4-tone tech palette */
-  --color-tech-dark: #0A0A0A;
-  --color-tech-blue: #007BA7;
-  --color-tech-pink: #FF2D95;
-  --color-tech-ice: #DBF2FC;
+/* Keep these roles aligned with the TraFyn design-system reference. */
+@theme static {
+  --color-background: #0F172A;
+  --color-surface: #172338;
+  --color-elevated: #203049;
+  --color-heading: #85CED1;
+  --color-foreground: #FFF8F0;
+  --color-muted: #B7C6D6;
+  --color-primary: #85CED1;
+  --color-primary-hover: #A0DEE0;
+  --color-primary-active: #70BBBF;
+  --color-on-primary: #0F172A;
+  --color-line: #354761;
+  --color-control: #728BA4;
+  --color-focus: #A0DEE0;
+  --color-accent: #FF98A2;
+  --color-trade-long: #67DCB1;
+  --color-trade-short: #FF98A2;
+  --color-warning: #F7C776;
+  --color-danger: #FF98A2;
+  --color-grid: #293951;
+  --color-overlay: rgb(5 13 28 / 60%);
+  --radius-control: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-dialog: 1.25rem;
+  --shadow-popover: 0 12px 32px rgb(0 0 0 / 22%);
+  --shadow-dialog: 0 24px 72px rgb(0 0 0 / 32%);
+}
 
-  /* Semantic aliases */
-  --color-hero-black: #0A0A0A;
-  --color-hero-blue: #007BA7;
-  --color-hero-pink: #FF2D95;
+:root {
+  color-scheme: dark;
+}
 
-  --color-forge-ice: #DBF2FC;
-  --color-forge-navy: #0A0A0A;
-  --color-forge-coral: #FF2D95;
-  --color-forge-surface: #111111;
-  --color-forge-muted: #DBF2FC;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #FFF8F0;
+  --color-surface: #FFFFFF;
+  --color-elevated: #F0F5F4;
+  --color-heading: #024452;
+  --color-foreground: #0F172A;
+  --color-muted: #485F6D;
+  --color-primary: #024654;
+  --color-primary-hover: #013945;
+  --color-primary-active: #012D37;
+  --color-on-primary: #85CED1;
+  --color-line: #CDDAD9;
+  --color-control: #687F87;
+  --color-focus: #026879;
+  --color-accent: #A42640;
+  --color-trade-long: #07664D;
+  --color-trade-short: #A42640;
+  --color-warning: #86520A;
+  --color-danger: #A42640;
+  --color-grid: #DDE7E6;
+  --color-overlay: rgb(15 23 42 / 38%);
+  --shadow-popover: 0 12px 32px rgb(15 23 42 / 10%);
+  --shadow-dialog: 0 24px 72px rgb(15 23 42 / 16%);
+}
 
-  /* Typography */
-  --color-text-primary: #DBF2FC;
-  --color-text-secondary: rgba(219, 242, 252, 0.70);
-  --color-text-muted: rgba(219, 242, 252, 0.45);
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    accent-color: var(--color-primary);
+  }
 
-  /* Trading semantics */
-  --color-trade-long: #007BA7;
-  --color-trade-long-bg: rgba(0, 123, 167, 0.12);
-  --color-trade-short: #FF2D95;
-  --color-trade-short-bg: rgba(255, 45, 149, 0.12);
+  h1 { color: var(--color-heading); }
+  nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 2px;
+  }
+  :where(button, input, textarea, select) { border-radius: var(--radius-control); }
+  :where(button, select):enabled, summary { cursor: pointer; }
+  :where(button, input, textarea, select):disabled { cursor: not-allowed; }
+  :where(input, textarea)::placeholder { color: var(--color-muted); }
+  :where(input[type="checkbox"], input[type="radio"]) { min-width: 1rem; min-height: 1rem; }
+  :where(th, td) { text-align: start; }
+  :where(table) { font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--color-primary); color: var(--color-on-primary); }
+}
+
+/* Keep focus visible even on controls with utility-level outline resets. */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .tf-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    transition: background-color 150ms, border-color 150ms;
+  }
+
+  .tf-button:hover:not(:disabled) { background: var(--color-primary-hover); }
+  .tf-button:active:not(:disabled) { background: var(--color-primary-active); }
+  .tf-button:disabled { opacity: 0.6; }
+  .tf-button-secondary {
+    background: transparent;
+    border-color: var(--color-control);
+    color: var(--color-foreground);
+  }
+
+  .tf-button-secondary:hover:not(:disabled),
+  .tf-button-secondary:active:not(:disabled) {
+    background: var(--color-elevated);
+    border-color: var(--color-heading);
+  }
+
+  .tf-field {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-control);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-foreground);
+    font-size: 1rem;
+  }
+
+  .tf-field:focus-within { border-color: var(--color-focus); }
+  .tf-field[aria-invalid="true"] { border-color: var(--color-danger); }
+
+  .tf-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--color-heading);
+    font-size: 1.625rem;
+    font-weight: 750;
+    letter-spacing: -.055em;
+    line-height: 1.25;
+  }
+
+  .tf-wordmark::before {
+    content: "";
+    width: .32em;
+    height: .86em;
+    margin-inline: .34em;
+    background: currentColor;
+    border-radius: .12em;
+    transform: skew(-13deg);
+    box-shadow: -.36em .18em 0 -.055em currentColor, .36em -.18em 0 -.055em currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(html) { scroll-behavior: auto; }
+  .tf-button { transition: none; }
 }

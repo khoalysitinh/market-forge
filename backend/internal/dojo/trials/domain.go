@@ -1,4 +1,4 @@
-// Package trials implements the Trading Dojo practice loop:
+// Package trials implements TraFyn practice loop:
 // a Trial replays a synthetic dataset; each Round lets members commit a
 // sealed decision, review each other blind, then reveal what happened.
 //

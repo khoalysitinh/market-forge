@@ -1,4 +1,4 @@
-# API Samples — response THẬT từ MARKET FORGE v0.1
+# API Samples — response THẬT từ TraFyn v0.1
 
 > Ghi lại ngày 2026-11-11 bằng cách chạy một round thật với hai user (An = OWNER, Bình = MEMBER) trên API + MariaDB.
 > Dùng làm tham chiếu khi dựng UI và làm fixture cho test (**ghi rõ là mock** nếu hiển thị — luật F14).

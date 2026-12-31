@@ -1,4 +1,4 @@
-# MARKET FORGE — Architecture (v0.1 Foundation)
+# TraFyn — Architecture (v0.1 Foundation)
 
 Tài liệu này giải thích **tại sao** hệ thống được xây như hiện tại. Đọc cùng source code: mỗi mục đều chỉ ra file liên quan.
 

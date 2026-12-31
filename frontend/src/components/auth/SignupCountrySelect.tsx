@@ -76,17 +76,17 @@ export function SignupCountrySelect({ countries, value, onChange }: {
         if (!open) setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0);
         setOpen(value => !value);
       }} onKeyDown={handleTriggerKeyDown}
-      className="flex min-h-14 w-full items-center gap-3 rounded-[10px] border border-tech-ice/25 bg-tech-dark px-3.5 text-left text-base text-tech-ice hover:border-tech-ice/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-blue">
-      {selected ? <><CountryFlag code={selected[0]} /><span className="min-w-0 flex-1 truncate">{selected[1]} ({selected[2]})</span></> : <span className="flex-1 text-tech-ice/55">Chọn quốc gia</span>}
-      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={`size-4 shrink-0 text-tech-ice/70 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>
+      className="flex min-h-14 w-full items-center gap-3 rounded-[10px] border border-foreground/25 bg-background px-3.5 text-left text-base text-foreground hover:border-foreground/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      {selected ? <><CountryFlag code={selected[0]} /><span className="min-w-0 flex-1 truncate">{selected[1]} ({selected[2]})</span></> : <span className="flex-1 text-muted">Chọn quốc gia</span>}
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={`size-4 shrink-0 text-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>
         <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </button>
-    {open && <ul id="signup-country-options" role="listbox" aria-label="Quốc gia" className="absolute inset-x-0 top-[calc(100%+0.4rem)] z-30 max-h-64 overflow-y-auto rounded-xl border border-tech-ice/20 bg-[#101315] p-1 shadow-2xl">
+    {open && <ul id="signup-country-options" role="listbox" aria-label="Quốc gia" className="absolute inset-x-0 top-[calc(100%+0.4rem)] z-30 max-h-64 overflow-y-auto rounded-xl border border-foreground/20 bg-surface p-1 shadow-2xl">
       {countries.map(([code, name, prefix], index) => <li key={code} ref={node => { optionRefs.current[index] = node; }} role="option" aria-selected={code === value} tabIndex={index === activeIndex ? 0 : -1}
         onFocus={() => setActiveIndex(index)} onKeyDown={event => handleOptionKeyDown(event, index)}
         onClick={() => { onChange(countries[index]!); closeAndFocusTrigger(); }}
-        className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 text-sm text-tech-ice outline-none transition-colors ${code === value ? 'bg-tech-blue/20' : ''} ${index === activeIndex ? 'bg-tech-ice/10' : 'hover:bg-tech-ice/10'} focus-visible:ring-2 focus-visible:ring-tech-blue`}>
+        className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 text-sm text-foreground outline-none transition-colors ${code === value ? 'bg-primary/20' : ''} ${index === activeIndex ? 'bg-foreground/10' : 'hover:bg-foreground/10'} focus-visible:ring-2 focus-visible:ring-primary`}>
         <CountryFlag code={code} /><span>{name} ({prefix})</span>
       </li>)}
     </ul>}

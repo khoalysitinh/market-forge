@@ -5,7 +5,7 @@
 
 ## Context
 
-Frontend của MARKET FORGE cần được phát triển từ bản giao diện tối thiểu hiện tại thành giao diện **Trading Dojo** hoàn chỉnh (dark theme kiểu trading terminal, responsive tới 360px, nhiều trạng thái Loading / Empty / Error / Success cho 4 màn hình chính). Việc mở rộng UI chỉ bằng một file CSS thuần (`styles.css`) dễ dẫn đến trùng lặp class và khó bảo trì khi nhiều thành viên cùng làm việc trên các component.
+Frontend của TraFyn cần được phát triển từ bản giao diện tối thiểu hiện tại thành giao diện **TraFyn** hoàn chỉnh (dark theme kiểu trading terminal, responsive tới 360px, nhiều trạng thái Loading / Empty / Error / Success cho 4 màn hình chính). Việc mở rộng UI chỉ bằng một file CSS thuần (`styles.css`) dễ dẫn đến trùng lặp class và khó bảo trì khi nhiều thành viên cùng làm việc trên các component.
 
 ## Decision
 
