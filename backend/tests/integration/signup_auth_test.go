@@ -33,7 +33,7 @@ func TestSignupProofAndResume(t *testing.T) {
 		t.Fatal(err)
 	}
 	cookie := "mf_signup=" + token
-	password := "correct horse battery staple"
+	password := "Correct-Horse-Battery-9"
 	// A fresh session cannot inherit the registration's older email proof.
 	expectError(t, anon.do("POST", "/api/v1/auth/signup/password", map[string]string{"password": password}, "Cookie", cookie), 401, "SIGNUP_SESSION_INVALID")
 	status := anon.do("GET", "/api/v1/auth/signup/status", nil, "Cookie", cookie)
@@ -96,7 +96,7 @@ func TestSignupProofAndResume(t *testing.T) {
 		profile["phone_e164"] != "+84912345678" || profile["phone_verified"] != false || profile["country_code"] != "VN" || profile["birthday"] != "1995-04-23" {
 		t.Fatalf("profile does not reflect signup: %+v", profile)
 	}
-	if id, ok := profile["public_id"].(string); !ok || id == "" || len(profile) != 7 {
+	if id, ok := profile["public_id"].(string); !ok || id == "" || len(profile) != 8 {
 		t.Fatalf("unexpected profile payload: %+v", profile)
 	}
 	// Email login works; a phone must first be verified.

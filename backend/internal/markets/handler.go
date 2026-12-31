@@ -1,15 +1,15 @@
 package markets
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"regexp"
 	"strings"
 	"time"
-	"context"
-	"io"
 
 	"github.com/khoalysitinh/market-forge/backend/internal/platform/apperr"
 	"github.com/khoalysitinh/market-forge/backend/internal/platform/httpserver"
@@ -18,15 +18,15 @@ import (
 var validSymbol = regexp.MustCompile(`^[A-Z0-9]{3,20}$`)
 
 type Handler struct {
-	client *http.Client
+	client  *http.Client
 	baseURL string
 }
 
 type binanceTicker struct {
-	Symbol 						 	string `json:"symbol"`
-	LastPrice					 	string `json:"lastPrice"`
-	PriceChangePercent 	string `json:"priceChangePercent"`
-	Volume 							string `json:"volume"`
+	Symbol             string `json:"symbol"`
+	LastPrice          string `json:"lastPrice"`
+	PriceChangePercent string `json:"priceChangePercent"`
+	Volume             string `json:"volume"`
 }
 
 type tickerResponse struct {
@@ -35,6 +35,7 @@ type tickerResponse struct {
 	PriceChangePercent string `json:"priceChangePercent"`
 	Volume             string `json:"volume"`
 }
+
 func NewHandler(client *http.Client, baseURL string) *Handler {
 	return &Handler{
 		client:  client,
@@ -44,9 +45,9 @@ func NewHandler(client *http.Client, baseURL string) *Handler {
 
 func (h *Handler) GetTicker(w http.ResponseWriter, r *http.Request) {
 	symbol := strings.ToUpper(r.PathValue("symbol"))
-	
+
 	if !validSymbol.MatchString(symbol) {
-				err := apperr.New(
+		err := apperr.New(
 			apperr.KindInvalid,
 			"INVALID_MARKET_SYMBOL",
 			"Market symbol is invalid",
@@ -60,8 +61,8 @@ func (h *Handler) GetTicker(w http.ResponseWriter, r *http.Request) {
 
 	upstreamURL := h.baseURL + "/fapi/v1/ticker/24hr?" + query.Encode()
 
-ctx, cancel := context.WithTimeout(r.Context(), 4*time.Second)
-defer cancel()
+	ctx, cancel := context.WithTimeout(r.Context(), 4*time.Second)
+	defer cancel()
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, upstreamURL, nil)
 	if err != nil {
@@ -95,6 +96,7 @@ defer cancel()
 	})
 
 }
+
 type exchangeSymbol struct {
 	Symbol       string `json:"symbol"`
 	BaseAsset    string `json:"baseAsset"`
@@ -108,6 +110,7 @@ type marketSummary struct {
 	BaseAsset  string `json:"baseAsset"`
 	QuoteAsset string `json:"quoteAsset"`
 }
+
 func (h *Handler) ListMarkets(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 4*time.Second)
 	defer cancel()

@@ -128,14 +128,15 @@ func TestCommitRacingLock(t *testing.T) {
 	_, roundID := owner.startedTrial(room.Room.ID)
 	expectStatus(t, owner.commit(roundID, "WAIT"), 201)
 
-	members := make([]*client, parallel)
+	// Owner + members must fit the register limit (10 per minute per IP).
+	members := make([]*client, parallel-1)
 	for i := range members {
 		members[i] = e.newUser(fmt.Sprintf("m%d", i))
 		members[i].join(room.Room.InviteCode)
 	}
 	var wg sync.WaitGroup
 	start := make(chan struct{})
-	results := make([]resp, parallel)
+	results := make([]resp, len(members))
 	for i, m := range members {
 		wg.Add(1)
 		go func() {
